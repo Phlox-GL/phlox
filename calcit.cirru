@@ -1064,7 +1064,7 @@
                 fill $ phlox.util/prop-or props :fill $ hslx 0 0 60
                 alpha $ decode-map-as (phlox.util/prop-or props :alpha 1) Number
                 on-change $ .unwrap-or (get props :on-change)
-                  fn (pos d!) nil
+                  fn (pos d!) &unit
                 hide-text? $ decode-map-as (phlox.util/prop-or props :hide-text? false) Bool
               let
                   position $ phlox.util/prop-or props :position $ [] 0 0
@@ -1371,7 +1371,7 @@
                   phlox.util/prop-or props :position $ [] 0 0
                   List Number
                 on-move $ .unwrap-or (get props :on-move)
-                  fn (pos d!) nil
+                  fn (pos d!) &unit
                 border-color $ phlox.util/prop-or props :border-color $ hslx 240 80 80
                 border-width $ phlox.util/prop-or props :border-width 4
               container
@@ -2815,7 +2815,7 @@
                 js/console.log "|unknown tree for handling event:" tree
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Tag Dynamic (Map Tag EventValue) Dynamic (-> Unit) (:generics EventValue) (:features :js-ffi)
+          :schema $ quote $ Fn Tag Dynamic (Map Tag EventValue) Dynamic (-> Unit) (:generics EventValue) (:features :js-ffi) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |struct-tree-parent-child-keyboard-dispatch)
             :code $ quote $ let
                 calls $ ref $ [] :start
@@ -3078,7 +3078,7 @@
                     {}
               js/console.error "|Unknown element:" element
           :examples $ []
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :io :js-ffi)
+          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :io :js-ffi) (:open :reflect)
         'render-graphics $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-graphics (element dispatch!)
             let
@@ -3380,7 +3380,7 @@
               true $ js/console.warn "|Unknown case:" element old-element
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic Number Dynamic (Map Tag Dynamic) (-> Unit) (:features :io :js-ffi)
+          :schema $ quote $ Fn Dynamic Dynamic Dynamic Number Dynamic (Map Tag Dynamic) (-> Unit) (:features :io :js-ffi) (:open :reflect)
         'update-filters $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-filters (target filters-option filters-option0)
             let
@@ -3730,7 +3730,7 @@
               (:none) &unit
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic (Option Dynamic) Dynamic (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn Dynamic (Option Dynamic) Dynamic (-> Unit) (:features :js-ffi) (:open :reflect)
         'init-line-style $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn init-line-style (target line-style-option)
             match line-style-option
@@ -3845,7 +3845,7 @@
                   set! (.-eventMode target) |none
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic (Option Dynamic) (Option Dynamic) Dynamic (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn Dynamic (Option Dynamic) (Option Dynamic) Dynamic (-> Unit) (:features :js-ffi) (:open :reflect)
         'update-pivot $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-pivot (target point-option point-option0)
             when
@@ -3967,6 +3967,7 @@
           :schema $ quote $ Fn Input
             -> $ Option Dynamic
             :generics Input
+            :open :reflect
         'camel-case $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn camel-case (x)
             js-ffi.contract/expect-string |String.replace $ .!replace x (new js/RegExp |-[a-z])
@@ -4031,7 +4032,7 @@
                       fn? $ .unwrap $ last pair
                 , true $ recur $ rest params
           :examples $ []
-          :schema $ quote $ Fn (List T) (-> Bool) (:generics T)
+          :schema $ quote $ Fn (List T) (-> Bool) (:generics T) (:open :reflect)
         'element? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn element? (x)
             and (struct? x)
@@ -4039,7 +4040,7 @@
                 (:some definition) (= definition schema/PhloxElement)
                 (:none) false
           :examples $ []
-          :schema $ quote $ Fn T (-> Bool) (:generics T)
+          :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :reflect)
         'index-items $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn index-items (xs)
             -> xs $ map-indexed $ fn (idx x) ([] idx x)
@@ -4073,6 +4074,7 @@
           :schema $ quote $ Fn M Tag
             -> $ Option Dynamic
             :generics M
+            :open :reflect
         'prop-or $ %{} 'CodeEntry
           :doc "|Read a prop of an untyped map, or default when it is absent or nil."
           :code $ quote $ defn prop-or (props key default)
@@ -4095,6 +4097,7 @@
             List $ List T
             -> $ List $ List T
             :generics T
+            :open :reflect
           :tests $ [] $ %{} 'TestEntry (:name |nil-filter-keeps-false-and-keys)
             :code $ quote $ assert=
               [] ([] 1 false) ([] 2 |a)
