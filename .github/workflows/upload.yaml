@@ -63,7 +63,7 @@ jobs:
 
     - name: Keep unresolved weak types from growing
       env:
-        UNRESOLVED_LIMIT: "94"
+        UNRESOLVED_LIMIT: "90"
       run: |
         set -euo pipefail
         actual="$(calcit calcit.cirru analyze weak-types --summary-only --format json | jq -e '.data.summary.intents.unresolved')"
@@ -93,12 +93,13 @@ jobs:
         cp calcit.cirru deps.cirru "$consumer/.calcit/modules/phlox/"
         # Unpublished candidate: explicit local copy, not a Caps-resolved release.
         cd "$consumer"
-        # Temporary until circling-tree upgrades to Calcit 0.48.0.
-        sed -i 's/0.44.0/0.48.0/' deps.cirru
-        yarn up @calcit/procs@0.48.0
+        # Temporary until circling-tree upgrades to Calcit 0.52.0.
+        sed -i 's/0.44.0/0.52.0/' deps.cirru
+        yarn up @calcit/procs@0.52.0
         yarn install --immutable
         calcit calcit.cirru tree wrap app.comp.cycloid-demo/comp-numbers-control --path @3.1.2.1 --code 'quote $ decode-map-as self Bool'
         calcit calcit.cirru tree replace app.comp.cycloid-demo/comp-numbers-control --path @3.2.3.1.4.1.2.1.3 --code 'quote $ assoc state :round? (not is-round?)'
+        calcit calcit.cirru tree replace-leaf app.main/reload! --pattern 'nil?' --code 'quote js-nullish?'
         calcit calcit.cirru --check-only --all-defs --format json
         calcit calcit.cirru fix --workflow strict --verify --format json > "$RUNNER_TEMP/consumer-strict.json"
         jq -e '.data.workflow.status == "passed" and (.diagnostics | length == 0)' "$RUNNER_TEMP/consumer-strict.json"
