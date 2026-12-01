@@ -1447,6 +1447,7 @@
                     text $ {} (:text label) (:alpha 0.8) (:align :center)
                       :position $ complex/add position $ [] 0 -20
                       :style $ {} (:fill color) (:font-size 13) (:font-family "|Josefin Sans, sans-serif")
+                    container $ {}
           :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic (-> phlox.schema/PhloxElement) (:features :js-ffi :state)
         'lilac-cursor $ %{} 'CodeEntry (:doc |)
