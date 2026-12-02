@@ -2026,7 +2026,7 @@
           :schema $ quote $ Fn PixiAnchoredHost (-> PixiAnchorHost) (:features :js-ffi)
         'ffi-append-child $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-append-child (parent child)
-            .!appendChild (unsafe-coerce parent AppendableHost) child
+            .!appendChild (js-cast parent AppendableHost) child
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Unit) (:features :js-ffi)
