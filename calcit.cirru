@@ -1828,6 +1828,18 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'GeometryAttributeHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait GeometryAttributeHost
+            .addAttribute $ Fn GeometryAttributeHost Dynamic Dynamic Dynamic $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'GeometryIndexHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait GeometryIndexHost
+            .addIndex $ Fn GeometryIndexHost Dynamic $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
         'HsluvHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait HsluvHost (:hsluv_h 'Number) (:hsluv_s 'Number) (:hsluv_l 'Number) (:rgb_r 'Number) (:rgb_g 'Number) (:rgb_b 'Number)
             .hsluvToRgb $ Fn HsluvHost $ -> Unit
@@ -2112,13 +2124,13 @@
             :features :js-ffi
         'ffi-geometry-add-attribute! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-attribute! (target id buffer size)
-            .!addAttribute (unsafe-coerce target PixiGeometryHost) id buffer size
+            .!addAttribute (js-cast target GeometryAttributeHost) id buffer size
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Dynamic (-> Unit) (:features :js-ffi)
         'ffi-geometry-add-index! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-index! (target index)
-            .!addIndex (unsafe-coerce target PixiGeometryHost) index
+            .!addIndex (js-cast target GeometryIndexHost) index
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Unit) (:features :js-ffi)
