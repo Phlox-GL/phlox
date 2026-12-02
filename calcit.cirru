@@ -1770,6 +1770,12 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'ArrayPushHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait ArrayPushHost
+            .push $ Fn ArrayPushHost Dynamic $ -> Number
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
         'CanvasContextHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait CanvasContextHost (:font 'String)
             .measureText $ Fn CanvasContextHost String $ -> phlox.core/TextMetricsHost
@@ -1825,6 +1831,18 @@
         'FontFaceObserverHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait FontFaceObserverHost
             .load $ Fn FontFaceObserverHost $ -> phlox.core/PromiseHost
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'GeometryAttributeHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait GeometryAttributeHost
+            .addAttribute $ Fn GeometryAttributeHost Dynamic Dynamic Dynamic $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'GeometryIndexHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait GeometryIndexHost
+            .addIndex $ Fn GeometryIndexHost Dynamic $ -> Unit
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
@@ -2026,7 +2044,7 @@
           :schema $ quote $ Fn PixiAnchoredHost (-> PixiAnchorHost) (:features :js-ffi)
         'ffi-append-child $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-append-child (parent child)
-            .!appendChild (unsafe-coerce parent AppendableHost) child
+            .!appendChild (js-cast parent AppendableHost) child
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Unit) (:features :js-ffi)
@@ -2112,13 +2130,13 @@
             :features :js-ffi
         'ffi-geometry-add-attribute! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-attribute! (target id buffer size)
-            .!addAttribute (unsafe-coerce target PixiGeometryHost) id buffer size
+            .!addAttribute (js-cast target GeometryAttributeHost) id buffer size
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Dynamic (-> Unit) (:features :js-ffi)
         'ffi-geometry-add-index! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-index! (target index)
-            .!addIndex (unsafe-coerce target PixiGeometryHost) index
+            .!addIndex (js-cast target GeometryIndexHost) index
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Unit) (:features :js-ffi)
@@ -2171,7 +2189,7 @@
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
         'ffi-push-array! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-push-array! (xs x)
-            js-ffi.contract/expect-number |Array.push $ .!push (unsafe-coerce xs JsArrayHost) x
+            js-ffi.contract/expect-number |Array.push $ .!push (js-cast xs ArrayPushHost) x
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Number) (:features :js-ffi)
         'ffi-random $ %{} 'CodeEntry (:doc |)
