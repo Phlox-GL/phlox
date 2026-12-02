@@ -1770,6 +1770,12 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'ArrayPushHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait ArrayPushHost
+            .push $ Fn ArrayPushHost Dynamic $ -> Number
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
         'CanvasContextHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait CanvasContextHost (:font 'String)
             .measureText $ Fn CanvasContextHost String $ -> phlox.core/TextMetricsHost
@@ -2183,7 +2189,7 @@
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
         'ffi-push-array! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-push-array! (xs x)
-            js-ffi.contract/expect-number |Array.push $ .!push (unsafe-coerce xs JsArrayHost) x
+            js-ffi.contract/expect-number |Array.push $ .!push (js-cast xs ArrayPushHost) x
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Number) (:features :js-ffi)
         'ffi-random $ %{} 'CodeEntry (:doc |)
