@@ -793,9 +793,9 @@
           :schema $ quote $ Fn Dynamic (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (; js/console.log PIXI)
-            if dev? $ load-console-formatter!
+            if dev? $ calcit.js/load-console-formatter!
             ->
-              phlox.core/ffi-load-font $ new FontFaceObserver "|Josefin Sans"
+              phlox.core/ffi-load-font $ calcit.js/new FontFaceObserver "|Josefin Sans"
               .?!catch $ fn (error) (js/console.warn "|Font load failed; using fallback" error)
               .?!then $ fn (event) (render-app!)
             add-watch! *store :change $ fn (store prev) (render-app!)
@@ -1642,7 +1642,7 @@
           :schema $ quote Trait
         'detect-mobile? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn detect-mobile? ()
-            js-present? $ .!mobile $ js-cast (new mobile-detect js/window.navigator.userAgent) 'phlox.config/MobileDetectHost
+            js-present? $ .!mobile $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'phlox.config/MobileDetectHost
           :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'dev? $ %{} 'CodeEntry (:doc |)
@@ -2218,7 +2218,7 @@
           :schema $ quote $ Fn PixiAnchorHost Dynamic (-> Unit) (:features :js-ffi)
         'ffi-set-font! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-set-font! (context font)
-            set! (.-font context) font
+            calcit.js/set! (.-font context) font
             , &unit
           :examples $ []
           :schema $ quote $ Fn CanvasContextHost String (-> Unit) (:features :js-ffi)
@@ -2228,13 +2228,13 @@
           :schema $ quote $ Fn PixiVectorHost Number Number (-> Unit) (:features :js-ffi)
         'ffi-set-x! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-set-x! (target value)
-            set! (.-x target) value
+            calcit.js/set! (.-x target) value
             , &unit
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
         'ffi-set-y! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-set-y! (target value)
-            set! (.-y target) value
+            calcit.js/set! (.-y target) value
             , &unit
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
@@ -2384,27 +2384,27 @@
         'hclx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hclx (h c l)
             js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-              new Color $ hcl-to-hex h c l
+              calcit.js/new Color $ hcl-to-hex h c l
               , 'phlox.core/ColorHost
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'hsluvx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hsluvx (h c l)
             let
-                conv $ js-cast (new Hsluv) 'phlox.core/HsluvHost
-              set! (.-hsluv_h conv) h
-              set! (.-hsluv_s conv) c
-              set! (.-hsluv_l conv) l
+                conv $ js-cast (calcit.js/new Hsluv) 'phlox.core/HsluvHost
+              calcit.js/set! (.-hsluv_h conv) h
+              calcit.js/set! (.-hsluv_s conv) c
+              calcit.js/set! (.-hsluv_l conv) l
               .!hsluvToRgb conv
               js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-                new Color $ js-array (.-rgb_r conv) (.-rgb_g conv) (.-rgb_b conv)
+                calcit.js/new Color $ calcit.js/js-array (.-rgb_r conv) (.-rgb_g conv) (.-rgb_b conv)
                 , 'phlox.core/ColorHost
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'hslx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hslx (h s l)
             js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-              new Color $ js-object (:h h) (:s s) (:l l) (:a 1)
+              calcit.js/new Color $ js-object (:h h) (:s s) (:l l) (:a 1)
               , 'phlox.core/ColorHost
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
@@ -2415,7 +2415,7 @@
         'init-pixi-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn init-pixi-app! (options)
             let
-                raw-app $ new PIXI/Application $ js-object (:antialias true) (:autoDensity true) (:autoStart false) (:resolution 2)
+                raw-app $ calcit.js/new PIXI/Application $ js-object (:antialias true) (:autoDensity true) (:autoStart false) (:resolution 2)
                   :width $ ffi-window-width
                   :height $ ffi-window-height
                   :backgroundColor $ phlox.util/prop-or options :background-color $ hslx 0 0 0
@@ -2653,7 +2653,7 @@
               (:none)
                 let
                     app $ init-pixi-app! options
-                  aset js/window |_phloxTree app
+                  calcit.js/aset js/window |_phloxTree app
                   , &unit
             reset! *dispatch-fn dispatch!
             let
@@ -2928,9 +2928,9 @@
               (:some size0)
                 let
                     size $ decode-map-as size0 $ List Number
-                  set! (.-width target)
+                  calcit.js/set! (.-width target)
                     .unwrap $ nth size 0
-                  set! (.-height target)
+                  calcit.js/set! (.-height target)
                     .unwrap $ nth size 1
               (:none) &unit
             , &unit
@@ -2953,30 +2953,30 @@
               if
                 not $ empty? filters
                 let
-                    filters-arr $ js-array
+                    filters-arr $ calcit.js/js-array
                   &doseq (ft filters)
                     match
                       try-decode-map-as ft $ List Dynamic
                       (:ok xs)
                         if
                           &= 2 $ count xs
-                          let[] (ctor options) xs $ phlox.core/ffi-push-array! filters-arr $ new ctor (to-js-data options)
+                          let[] (ctor options) xs $ phlox.core/ffi-push-array! filters-arr $ calcit.js/new ctor (calcit.js/to-js-data options)
                           js/console.warn "|Unknown filter:" ft
                       (:err _) (js/console.warn "|Unknown filter:" ft)
-                  set! (.-filters target) filters-arr
+                  calcit.js/set! (.-filters target) filters-arr
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Unit) (:features :js-ffi)
         'init-geometry $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn init-geometry (data)
             let
-                geo $ new PIXI/Geometry
+                geo $ calcit.js/new PIXI/Geometry
               &doseq
                 attr $ phlox.util/prop-or data :attributes $ []
                 phlox.core/ffi-geometry-add-attribute! geo (phlox.util/require-prop attr :id)
-                  to-js-data $ phlox.util/require-prop attr :buffer
+                  calcit.js/to-js-data $ phlox.util/require-prop attr :buffer
                   phlox.util/require-prop attr :size
-              phlox.core/ffi-geometry-add-index! geo $ to-js-data $ phlox.util/require-prop data :index
+              phlox.core/ffi-geometry-add-index! geo $ calcit.js/to-js-data $ phlox.util/require-prop data :index
               , geo
           :examples $ []
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
@@ -3042,7 +3042,7 @@
         'render-circle $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-circle (element dispatch!)
             let
-                target $ js-cast (new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
                 props $ :props element
                 line-style $ phlox.util/prop props :line-style
                 position $ phlox.util/prop props :position
@@ -3065,7 +3065,7 @@
         'render-container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-container (element dispatch!)
             let
-                target $ js-cast (new PIXI/Container) 'phlox.core/PixiDisplayHost
+                target $ js-cast (calcit.js/new PIXI/Container) 'phlox.core/PixiDisplayHost
                 props $ :props element
               render-children target (:children element) dispatch!
               init-position target $ phlox.util/prop props :position
@@ -3101,7 +3101,7 @@
         'render-graphics $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-graphics (element dispatch!)
             let
-                target $ js-cast (new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
                 props $ :props element
                 ops $ phlox.util/prop props :ops
                 events $ phlox.util/prop props :on
@@ -3152,7 +3152,7 @@
                       (:some n) n
                       (:none) js/undefined
                   (:none) js/undefined
-                target $ js-cast (new PIXI/Mesh geo shader nil draw-mode) 'phlox.core/PixiDisplayHost
+                target $ js-cast (calcit.js/new PIXI/Mesh geo shader nil draw-mode) 'phlox.core/PixiDisplayHost
                 events $ phlox.util/prop props :on
               init-position target $ phlox.util/prop props :position
               init-scale target $ phlox.util/prop props :scale
@@ -3175,7 +3175,7 @@
         'render-rect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-rect (element dispatch!)
             let
-                target $ js-cast (new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
                 props $ :props element
                 events $ phlox.util/prop props :on
               init-fill target $ phlox.util/prop props :fill
@@ -3198,9 +3198,9 @@
             let
                 props $ :props element
                 style $ phlox.util/prop-or props :style $ {}
-                text-style $ new PIXI/TextStyle $ convert-line-style style
+                text-style $ calcit.js/new PIXI/TextStyle $ convert-line-style style
                 target $ js-cast
-                  new PIXI/Text (phlox.util/prop-or props :text |) text-style
+                  calcit.js/new PIXI/Text (phlox.util/prop-or props :text |) text-style
                   , 'phlox.core/PixiDisplayHost
               init-position target $ phlox.util/prop props :position
               init-scale target $ phlox.util/prop props :scale
@@ -3240,7 +3240,7 @@
           :code $ quote $ defn update-angle (target value-option value-option0)
             when
               not $ &= value-option value-option0
-              set! (.-angle target)
+              calcit.js/set! (.-angle target)
                 match value-option
                   (:some value) value
                   (:none) 0
@@ -3255,14 +3255,14 @@
                 (:some size0)
                   let
                       size $ decode-map-as size0 $ List Number
-                    set! (.-width target)
+                    calcit.js/set! (.-width target)
                       .unwrap $ nth size 0
-                    set! (.-height target)
+                    calcit.js/set! (.-height target)
                       .unwrap $ nth size 1
                 (:none)
                   do
-                    set! (.-width target) js/undefined
-                    set! (.-height target) js/undefined
+                    calcit.js/set! (.-width target) js/undefined
+                    calcit.js/set! (.-height target) js/undefined
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Unit) (:features :js-ffi)
@@ -3362,7 +3362,7 @@
             when (not= draw-mode-option draw-mode-option0)
               match draw-mode-option
                 (:some draw-mode)
-                  set! (.-drawMode target)
+                  calcit.js/set! (.-drawMode target)
                     match (read-draw-mode-alias draw-mode)
                       (:some n) n
                       (:none) js/undefined
@@ -3416,7 +3416,7 @@
               if
                 not= (map next-filters last) (map prev-filters last)
                 if (empty? next-filters)
-                  set! (.-filters target) nil
+                  calcit.js/set! (.-filters target) nil
                   init-filters target $ Some next-filters
             , &unit
           :examples $ []
@@ -3427,7 +3427,7 @@
               not $ &= geo-option geo-option0
               match geo-option
                 (:some geo)
-                  -> target .-geometry $ set! $ init-geometry geo
+                  -> target .-geometry $ calcit.js/set! $ init-geometry geo
                 (:none) &unit
             , &unit
           :examples $ []
@@ -3494,8 +3494,8 @@
                       key $ phlox.core/ffi-entry-key entry
                       value $ phlox.core/ffi-entry-value entry
                     if
-                      not $ identical? value $ aget pointer key
-                      aset pointer key value
+                      not $ identical? value $ calcit.js/aget pointer key
+                      calcit.js/aset pointer key value
                   , &unit
               update-position target (phlox.util/prop props :position) (phlox.util/prop props' :position)
               update-scale target (phlox.util/prop props :scale) (phlox.util/prop props' :scale)
@@ -3553,7 +3553,7 @@
               not $ &= shader-option shader-option0
               match shader-option
                 (:some shader)
-                  -> target .-shader $ set! $ init-shader shader uniforms-option
+                  -> target .-shader $ calcit.js/set! $ init-shader shader uniforms-option
                 (:none) &unit
             , &unit
           :examples $ []
@@ -3567,12 +3567,12 @@
                 text-style' $ phlox.util/prop props' :style
               when
                 not= (phlox.util/prop props :text) (phlox.util/prop props' :text)
-                set! (.-text target) (phlox.util/prop-or props :text |)
+                calcit.js/set! (.-text target) (phlox.util/prop-or props :text |)
               when (not= text-style text-style')
                 let
-                    new-style $ new PIXI/TextStyle $ convert-line-style
+                    new-style $ calcit.js/new PIXI/TextStyle $ convert-line-style
                       .unwrap-or text-style $ {}
-                  set! (.-style target) new-style
+                  calcit.js/set! (.-style target) new-style
               update-position target (phlox.util/prop props :position) (phlox.util/prop props' :position)
               update-scale target (phlox.util/prop props :scale) (phlox.util/prop props' :scale)
               update-rotation target (phlox.util/prop props :rotation) (phlox.util/prop props' :rotation)
@@ -3717,7 +3717,7 @@
           :code $ quote $ defn init-alpha (target value-option)
             match value-option
               (:some value)
-                set! (.-alpha target) value
+                calcit.js/set! (.-alpha target) value
               (:none) &unit
             , &unit
           :examples $ []
@@ -3726,7 +3726,7 @@
           :code $ quote $ defn init-angle (target value-option)
             match value-option
               (:some value)
-                set! (.-angle target) value
+                calcit.js/set! (.-angle target) value
               (:none) &unit
             , &unit
           :examples $ []
@@ -3737,8 +3737,8 @@
               (:some events)
                 let
                     checked-events $ decode-map-as events $ Map Tag Dynamic
-                  set! (.-eventMode target) |dynamic
-                  set! (.-buttonMode target) true
+                  calcit.js/set! (.-eventMode target) |dynamic
+                  calcit.js/set! (.-buttonMode target) true
                   &doseq
                     k $ keys checked-events
                     let
@@ -3786,7 +3786,7 @@
           :code $ quote $ defn init-rotation (target value-option)
             match value-option
               (:some value)
-                set! (.-rotation target) value
+                calcit.js/set! (.-rotation target) value
               (:none) &unit
             , &unit
           :examples $ []
@@ -3828,7 +3828,7 @@
           :code $ quote $ defn update-alpha (target value-option value-option0)
             when
               not $ &= value-option value-option0
-              set! (.-alpha target)
+              calcit.js/set! (.-alpha target)
                 match value-option
                   (:some value) value
                   (:none) 1
@@ -3856,12 +3856,12 @@
                       .!on target (to-string k)
                         fn (event)
                           when (fn? listener) (listener event dispatch!)
-                  set! (.-buttonMode target) true
-                  set! (.-eventMode target) |dynamic
+                  calcit.js/set! (.-buttonMode target) true
+                  calcit.js/set! (.-eventMode target) |dynamic
               (:none)
                 do
-                  set! (.-buttonMode target) false
-                  set! (.-eventMode target) |none
+                  calcit.js/set! (.-buttonMode target) false
+                  calcit.js/set! (.-eventMode target) |none
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic (Option Dynamic) (Option Dynamic) Dynamic (-> Unit) (:features :js-ffi) (:open :reflect)
@@ -3893,7 +3893,7 @@
           :code $ quote $ defn update-rotation (target value-option value-option0)
             when
               not $ &= value-option value-option0
-              set! (.-rotation target)
+              calcit.js/set! (.-rotation target)
                 match value-option
                   (:some value) value
                   (:none) 0
@@ -3989,7 +3989,7 @@
             :open :reflect
         'camel-case $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn camel-case (x)
-            js-ffi.contract/expect-string |String.replace $ .!replace x (new js/RegExp |-[a-z])
+            js-ffi.contract/expect-string |String.replace $ .!replace x (calcit.js/new js/RegExp |-[a-z])
               fn (matched idx full-text)
                 js-ffi.contract/expect-string |String.toUpperCase $ .!toUpperCase $ .unwrap-or
                   nth (js-ffi.contract/expect-string |String.replace-match matched) 1
@@ -4037,7 +4037,7 @@
                         do (println "|Unknown style value:" v) v
               &set:to-list
               pairs-map
-              to-js-data
+              calcit.js/to-js-data
           :examples $ []
           :schema $ quote $ Fn T (-> Dynamic) (:generics T) (:features :io :js-ffi)
         'detect-func-in-map? $ %{} 'CodeEntry (:doc |)
