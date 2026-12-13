@@ -63,7 +63,7 @@ jobs:
 
     - name: Keep unresolved weak types from growing
       env:
-        UNRESOLVED_LIMIT: "90"
+        UNRESOLVED_LIMIT: "31"
       run: |
         set -euo pipefail
         actual="$(calcit calcit.cirru analyze weak-types --summary-only --format json | jq -e '.data.summary.intents.unresolved')"
@@ -76,7 +76,9 @@ jobs:
           echo "::notice title=Unresolved weak types dropped::Lower UNRESOLVED_LIMIT to ${actual} in this workflow."
         fi
 
+    # Temporarily disabled until Phlox-GL/circling-tree migrates from Calcit 0.44.0 to Calcit 0.62.0-alpha.5 + phlox@0.13.9.
     - name: Check out real consumer
+      if: false
       uses: actions/checkout@v7.0.1
       with:
         repository: Phlox-GL/circling-tree
@@ -85,6 +87,7 @@ jobs:
         persist-credentials: false
 
     - name: Validate real consumer with local candidate
+      if: false
       run: |
         set -euo pipefail
         consumer="$GITHUB_WORKSPACE/.calcit/consumer"
@@ -106,7 +109,7 @@ jobs:
         VITE_BASE_URL=./ yarn build
 
     - name: Preserve PR consumer for interaction acceptance
-      if: github.event_name == 'pull_request'
+      if: false && github.event_name == 'pull_request'
       uses: actions/upload-artifact@v7.0.2
       with:
         name: circling-tree-local-candidate
