@@ -774,9 +774,12 @@
     'phlox.app.main $ %{} 'FileEntry
       :defs $ {}
         '*store $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defref *store schema/store
+          :code $ quote $ defref *store
+            {} (:tab :mesh) (:x 0) (:keyboard-on? false) (:counted 0)
+              :states $ {}
+              :cursor $ []
           :examples $ []
-          :schema $ quote $ Ref (Map Tag Dynamic)
+          :schema $ quote $ Ref (Map Tag Dynamic) (:open :cache)
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             when
@@ -837,12 +840,14 @@
     'phlox.app.schema $ %{} 'FileEntry
       :defs $ {} $ 'store
         %{} 'CodeEntry (:doc |)
-          :code $ quote $ def store
+          :code $ quote $ defn store ()
             {} (:tab :mesh) (:x 0) (:keyboard-on? false) (:counted 0)
               :states $ {}
               :cursor $ []
           :examples $ []
-          :schema $ quote $ Map Tag Dynamic
+          :schema $ quote $ Fn
+            -> $ Map Tag Dynamic
+            :open :cache
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.app.schema
     'phlox.app.updater $ %{} 'FileEntry
@@ -873,6 +878,7 @@
           :schema $ quote $ Fn (Map Tag Dynamic) Dynamic String Number
             -> $ Map Tag Dynamic
             :features :io
+            :open :decode
           :tests $ [] $ %{} 'TestEntry (:name |payload-free-demo-operations)
             :code $ quote $ let
                 store $ {} (:x 0) (:keyboard-on? false) (:counted 0)
@@ -1665,9 +1671,11 @@
           :schema $ quote $ Ref (Option PixiAppHost)
         '*dispatch-fn $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *dispatch-fn
-            fn (& args) nil
+            fn (& args)
+              hint-fn $ Fn (& Dynamic) (-> Nil) (:open :cache)
+              , nil
           :examples $ []
-          :schema $ quote $ Ref Dynamic
+          :schema $ quote $ Ref Dynamic (:open :cache)
         '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *drag-moving-cache None
           :examples $ []
@@ -1676,11 +1684,11 @@
         '*events-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *events-element nil
           :examples $ []
-          :schema $ quote $ Ref Dynamic
+          :schema $ quote $ Ref Dynamic (:open :cache)
         '*renderer $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *renderer nil
           :examples $ []
-          :schema $ quote $ Ref Dynamic
+          :schema $ quote $ Ref Dynamic (:open :cache)
         '*stage-config $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *stage-config
             StageConfig :move ([] 0 0) :scale 1
@@ -1706,6 +1714,7 @@
           :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic
             -> $ Map Dynamic Dynamic
+            :open :decode
           :tests $ []
             %{} 'TestEntry (:name |missing-branch)
               :code $ quote $ assert= ([] :root :child)
@@ -1986,7 +1995,7 @@
         'circle $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn circle (props & children) (dev-check props lilac-circle) (create-element :circle props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'clear-phlox-caches! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn clear-phlox-caches! () &unit
           :examples $ []
@@ -1994,18 +2003,25 @@
         'container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn container (props & children) (dev-check props lilac-container) (create-element :container props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'create-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-element (tag props children)
-            schema/PhloxElement :name tag :props props :children $ remove-nil-values $ index-items children
+            schema/PhloxElement :name tag :props
+              unsafe-coerce props $ Map Tag phlox.schema/PhloxPropValue
+              , :children $ unsafe-coerce
+                remove-nil-values $ index-items children
+                List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
           :examples $ []
-          :schema $ quote $ Fn Tag (Map Tag Dynamic) (List Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn Tag (Map Tag Dynamic) (List Dynamic) (-> schema/PhloxElement) (:features :erased-cache) (:open :decode)
         'create-list $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-list (tag props children)
-            schema/PhloxElement :name tag :props props :children $ remove-nil-values $ decode-map-as children
-              List $ List Dynamic
+            schema/PhloxElement :name tag :props
+              unsafe-coerce props $ Map Tag phlox.schema/PhloxPropValue
+              , :children $ unsafe-coerce
+                remove-nil-values $ decode-map-as children $ List (List Dynamic)
+                List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
           :examples $ []
-          :schema $ quote $ Fn Tag (Map Tag Dynamic) (List Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn Tag (Map Tag Dynamic) (List Dynamic) (-> schema/PhloxElement) (:features :erased-cache) (:open :decode)
         'defcomp $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro defcomp (name params & body)
             quasiquote $ defn ~name ~params ~@body
@@ -2325,12 +2341,12 @@
         'graphics $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn graphics (props & children) (dev-check props lilac-graphics) (create-element :graphics props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'group $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn group (props & children) (dev-check props lilac-container)
             noted "|which is an alias of container" $ create-element :container props children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'handle-drag-moving $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-drag-moving (el)
             ffi-add-event-listener (js-cast el 'phlox.core/EventTargetHost) |mousedown $ fn (event)
@@ -2411,7 +2427,7 @@
         'image $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn image (props & children) (dev-check props lilac-image) (create-element :image props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'init-pixi-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn init-pixi-app! (options)
             let
@@ -2492,11 +2508,11 @@
                   mapcat segments line-segment->ops
                 , children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'mesh $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn mesh (props & children) (dev-check props lilac-mesh) (create-element :mesh props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'mount-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn mount-app! (app dispatch!)
             let
@@ -2641,11 +2657,11 @@
                   -> points rest $ map $ fn (p) (g :line-to p)
                 , children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'rect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rect (props & children) (dev-check props lilac-rect) (create-element :rect props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'render! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render! (expanded-app dispatch! options)
             match @*app
@@ -2735,7 +2751,7 @@
         'text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn text (props & children) (dev-check props lilac-text) (create-element :text props children)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> schema/PhloxElement) (:open :decode)
         'update-stage-config! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-stage-config! (move scale-change)
             let
@@ -2782,6 +2798,7 @@
           :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic) Dynamic
             -> $ Map Tag Dynamic
+            :open :decode
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.cursor
     'phlox.input $ %{} 'FileEntry
@@ -2819,19 +2836,21 @@
         'handle-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-event (kind tree event dispatch!)
             when (non-nil? tree)
-              if (struct? tree)
-                struct-match tree
-                  phlox.schema/PhloxElement element $ let
-                      listener $ .unwrap-or
-                        get-in (:props element) ([] :on-keyboard kind)
-                        , nil
-                    when (fn? listener) (listener event dispatch!)
+              match (phlox.util/as-element tree)
+                (:some element)
+                  do
+                    match
+                      phlox.util/prop (:props element) :on-keyboard
+                      (:some kb-map)
+                        match (phlox.util/prop kb-map kind)
+                          (:some listener)
+                            when (fn? listener) (listener event dispatch!)
+                          (:none) &unit
+                      (:none) &unit
                     &doseq
-                      pair $ decode-map-as (:children element)
-                        List $ List Dynamic
+                      pair $ :children element
                       let[] (k child) pair $ handle-event kind child event dispatch!
-                  _ _ $ js/console.log "|unknown tree for handling event:" tree
-                js/console.log "|unknown tree for handling event:" tree
+                (:none) (js/console.log "|unknown tree for handling event:" tree)
             , &unit
           :examples $ []
           :schema $ quote $ Fn Tag Dynamic (Map Tag EventValue) Dynamic (-> Unit) (:generics EventValue) (:features :js-ffi) (:open :reflect)
@@ -2842,13 +2861,19 @@
                 dispatch! $ fn (op) &unit
                 child $ phlox.schema/PhloxElement :name :text :props
                   {} $ :on-keyboard $ {}
-                    :down $ fn (e d!) (assert= event e)
+                    :down $ fn (e d!)
+                      hint-fn $ Fn Any Any $ -> Unit
+                      assert= event e
                       reset! calls $ append @calls :child
+                      , &unit
                   , :children $ []
                 root $ phlox.schema/PhloxElement :name :group :props
                   {} $ :on-keyboard $ {}
-                    :down $ fn (e d!) (assert= event e)
+                    :down $ fn (e d!)
+                      hint-fn $ Fn Any Any $ -> Unit
+                      assert= event e
                       reset! calls $ append @calls :root
+                      , &unit
                   , :children $ [] ([] :child child)
               assert= &unit $ handle-event :down root event dispatch!
               assert= ([] :start :root :child) @calls
@@ -3080,10 +3105,8 @@
           :schema $ quote $ Fn phlox.schema/PhloxElement Dynamic (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi)
         'render-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-element (element dispatch!)
-            if
-              and (struct? element) (&struct:matches? element phlox.schema/PhloxElement)
-              let
-                  node $ assert-type element phlox.schema/PhloxElement
+            match (phlox.util/as-element element)
+              (:some node)
                 match (:name node)
                   :container $ render-container node dispatch!
                   :graphics $ render-graphics node dispatch!
@@ -3095,7 +3118,7 @@
                   _ $ do
                     println "|unknown tag:" $ phlox.util/prop element :tag
                     {}
-              js/console.error "|Unknown element:" element
+              (:none) (js/console.error "|Unknown element:" element)
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :io :js-ffi) (:open :reflect)
         'render-graphics $ %{} 'CodeEntry (:doc |)
@@ -3162,7 +3185,7 @@
               init-alpha target $ phlox.util/prop props :alpha
               init-events target events dispatch!
               if
-                &= :center $ .unwrap-or (get props :align) :left
+                &= :center $ phlox.util/prop-or props :align :left
                 phlox.core/ffi-set-anchor!
                   phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
                   , 0.5
@@ -3209,7 +3232,7 @@
               init-rotation target $ phlox.util/prop props :rotation
               init-alpha target $ phlox.util/prop props :alpha
               if
-                &= :center $ .unwrap-or (get props :align) :left
+                &= :center $ phlox.util/prop-or props :align :left
                 phlox.core/ffi-set-anchor!
                   phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
                   , 0.5
@@ -3951,12 +3974,19 @@
             :line-style-with Number Number Number phlox.schema/LineJoin phlox.schema/LineCap
           :examples $ []
           :schema $ quote EnumDef
+        'PhloxChildKey $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion PhloxChildKey Number String Tag Bool
+          :examples $ []
         'PhloxElement $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defstruct PhloxElement (:name Tag)
-            :props $ Map Tag Dynamic
-            :children $ List $ List Dynamic
+            :props $ Map Tag phlox.schema/PhloxPropValue
+            :children $ List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
           :examples $ []
           :schema $ quote StructDef
+        'PhloxPropValue $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion PhloxPropValue Bool Number String Tag (List phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue)
+            Fn Any Any $ -> Unit
+          :examples $ []
         'Scale $ %{} 'CodeEntry
           :doc "|A `:scale` prop: one factor for both axes, or `[] x y`."
           :code $ quote $ defunion Scale Number (List Number)
@@ -3970,6 +4000,21 @@
           :code $ quote $ defref *ctx-instance None
           :examples $ []
           :schema $ quote $ Ref (Option phlox.core/CanvasContextHost)
+        'as-element $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn as-element (x)
+            match (try-struct->map x)
+              (:some _)
+                let
+                    s $ unsafe-coerce x AnyStruct
+                  if (&struct:matches? s schema/PhloxElement)
+                    Some $ assert-type s schema/PhloxElement
+                    , None
+              (:none) None
+          :examples $ []
+          :schema $ quote $ Fn Dynamic
+            -> $ Option schema/PhloxElement
+            :features :erased-cache
+            :open :reflect
         'as-option $ %{} 'CodeEntry
           :doc "|A value as an Option: an Option stays as it is, nil becomes none, anything else is present."
           :code $ quote $ defn as-option (value)
@@ -4054,12 +4099,9 @@
           :schema $ quote $ Fn (List T) (-> Bool) (:generics T) (:open :reflect)
         'element? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn element? (x)
-            and (struct? x)
-              match (struct-definition x)
-                (:some definition) (= definition schema/PhloxElement)
-                (:none) false
+            .some? $ as-element x
           :examples $ []
-          :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :reflect)
+          :schema $ quote $ Fn Dynamic (-> Bool) (:open :reflect)
         'index-items $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn index-items (xs)
             -> xs $ map-indexed $ fn (idx x) ([] idx x)
@@ -4067,6 +4109,7 @@
           :schema $ quote $ Fn (List T)
             -> $ List $ List Dynamic
             :generics T
+            :open :decode
         'measure-text-width! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn measure-text-width! (text size font-family)
             let
@@ -4101,7 +4144,7 @@
               (:some value) value
               (:none) default
           :examples $ []
-          :schema $ quote $ Fn M Tag Default (-> Dynamic) (:generics M Default)
+          :schema $ quote $ Fn M Tag Default (-> Dynamic) (:generics M Default) (:open :reflect)
         'rand-color $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rand-color ()
             floor $ * (random) 0xffffff
@@ -4129,7 +4172,7 @@
               (:none)
                 raise $ str "|[phlox] missing " key
           :examples $ []
-          :schema $ quote $ Fn M Tag (-> Dynamic) (:generics M)
+          :schema $ quote $ Fn M Tag (-> Dynamic) (:generics M) (:open :reflect)
         'use-number $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn use-number (x)
             let
