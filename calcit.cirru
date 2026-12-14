@@ -776,7 +776,7 @@
               :states $ {}
               :cursor $ []
           :examples $ []
-          :schema $ quote $ Ref (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (:open :cache)
+          :schema $ quote $ Ref (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue)
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             when
@@ -789,6 +789,7 @@
                 op-id $ gen-id
                 op-time $ phlox.core/ffi-number $ js/Date.now
               reset! *store $ updater @*store op op-id op-time
+              render-app!
               , &unit
           :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
@@ -806,7 +807,6 @@
               .then p1 $ fn (event)
                 hint-fn $ Fn JsObject $ -> Unit
                 render-app!
-            add-watch! *store :change $ fn (store prev) (render-app!)
             render-app!
             when true (render-control!) (start-control-loop! 8 on-control-event)
             println "|App Started"
@@ -815,9 +815,7 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (clear-phlox-caches!) (remove-watch! *store :change)
-                add-watch! *store :change $ fn (store prev) (render-app!)
-                render-app!
+              do (clear-phlox-caches!) (render-app!)
                 when true $ replace-control-loop! 8 on-control-event
                 let
                     hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
@@ -1685,7 +1683,6 @@
           :examples $ []
           :schema $ quote $ Ref
             Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
-            :open :cache
         '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *drag-moving-cache None
           :examples $ []
@@ -1707,7 +1704,7 @@
         '*tree-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *tree-element None
           :examples $ []
-          :schema $ quote $ Ref (Option schema/PhloxElement) (:open :cache)
+          :schema $ quote $ Ref (Option schema/PhloxElement)
         '>> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn >> (states k)
             let
@@ -2923,7 +2920,7 @@
               phlox.core/ffi-add-event-listener target |keypress $ fn (event) (handle! :press event)
           :examples $ []
           :schema $ quote $ Fn
-            Ref (Option phlox.schema/PhloxElement) (:open :cache)
+            Ref $ Option phlox.schema/PhloxElement
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
         'wrap-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn wrap-event (event)
