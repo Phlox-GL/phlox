@@ -4256,8 +4256,8 @@
                   (:some ctx) ctx
                   (:none)
                     let
-                        document $ js-cast js/document 'phlox.core/DocumentHost
-                        el $ js-cast (phlox.core/ffi-create-element document |canvas) 'phlox.core/CanvasHost
+                        doc $ js-cast js/document 'phlox.core/DocumentHost
+                        el $ js-cast (phlox.core/ffi-create-element doc |canvas) 'phlox.core/CanvasHost
                         created $ js-cast (phlox.core/ffi-get-context el |2d) 'phlox.core/CanvasContextHost
                       reset! *ctx-instance $ Some created
                       , created
