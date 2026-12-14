@@ -776,7 +776,7 @@
               :states $ {}
               :cursor $ []
           :examples $ []
-          :schema $ quote $ Ref (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue)
+          :schema $ quote $ Ref (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (:open :cache)
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             when
@@ -1685,6 +1685,7 @@
           :examples $ []
           :schema $ quote $ Ref
             Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
+            :open :cache
         '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *drag-moving-cache None
           :examples $ []
@@ -1706,7 +1707,7 @@
         '*tree-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *tree-element None
           :examples $ []
-          :schema $ quote $ Ref (Option schema/PhloxElement)
+          :schema $ quote $ Ref (Option schema/PhloxElement) (:open :cache)
         '>> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn >> (states k)
             let
@@ -2922,7 +2923,7 @@
               phlox.core/ffi-add-event-listener target |keypress $ fn (event) (handle! :press event)
           :examples $ []
           :schema $ quote $ Fn
-            Ref $ Option phlox.schema/PhloxElement
+            Ref (Option phlox.schema/PhloxElement) (:open :cache)
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
         'wrap-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn wrap-event (event)
