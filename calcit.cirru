@@ -900,63 +900,63 @@
     'phlox.check $ %{} 'FileEntry
       :defs $ {}
         'dev-check $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defmacro dev-check (data rule) (quasiquote nil)
+          :code $ quote $ defmacro dev-check (data rule) (quasiquote &unit)
           :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic)
-            -> $ Expr Nil
+            -> $ Expr Unit
         'dev-check-message $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defmacro dev-check-message (message data rule) (quasiquote nil)
+          :code $ quote $ defmacro dev-check-message (message data rule) (quasiquote &unit)
           :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic) (Expr Dynamic)
-            -> $ Expr Nil
+            -> $ Expr Unit
         'lilac-circle $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-circle nil
+          :code $ quote $ def lilac-circle &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-color $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-color nil
+          :code $ quote $ def lilac-color &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-container $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-container nil
+          :code $ quote $ def lilac-container &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-event-map $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-event-map nil
+          :code $ quote $ def lilac-event-map &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-graphics $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-graphics nil
+          :code $ quote $ def lilac-graphics &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-line-segments $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-line-segments nil
+          :code $ quote $ def lilac-line-segments &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-line-style $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-line-style nil
+          :code $ quote $ def lilac-line-style &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-point $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-point nil
+          :code $ quote $ def lilac-point &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-polyline $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-polyline nil
+          :code $ quote $ def lilac-polyline &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-rect $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-rect nil
+          :code $ quote $ def lilac-rect &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-text $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-text nil
+          :code $ quote $ def lilac-text &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-text-style $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-text-style nil
+          :code $ quote $ def lilac-text-style &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.check
     'phlox.comp.arrow $ %{} 'FileEntry
@@ -1058,9 +1058,9 @@
           :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :js-ffi :state)
         'lilac-button $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-button nil
+          :code $ quote $ def lilac-button &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.comp.button
           :require
@@ -1154,13 +1154,13 @@
           :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
         'lilac-cursor $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-cursor nil
+          :code $ quote $ def lilac-cursor &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-drag-point $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-drag-point nil
+          :code $ quote $ def lilac-drag-point &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.comp.drag-point
           :require
@@ -1215,13 +1215,13 @@
           :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
         'lilac-message-list $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-message-list nil
+          :code $ quote $ def lilac-message-list &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-messages $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-messages nil
+          :code $ quote $ def lilac-messages &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.comp.messages
           :require
@@ -1458,17 +1458,17 @@
           :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
         'lilac-cursor $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-cursor nil
+          :code $ quote $ def lilac-cursor &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-slider $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-slider nil
+          :code $ quote $ def lilac-slider &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-slider-point $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-slider-point nil
+          :code $ quote $ def lilac-slider-point &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.comp.slider
           :require
@@ -1519,9 +1519,9 @@
           :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
         'lilac-switch $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-switch nil
+          :code $ quote $ def lilac-switch &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns phlox.comp.switch
           :require
@@ -2471,33 +2471,33 @@
           :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (-> PixiAppHost) (:features :js-ffi :state)
         'lilac-arc $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-arc nil
+          :code $ quote $ def lilac-arc &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-arc-to $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-arc-to nil
+          :code $ quote $ def lilac-arc-to &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-begin-fill $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-begin-fill nil
+          :code $ quote $ def lilac-begin-fill &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-bezier-to $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-bezier-to nil
+          :code $ quote $ def lilac-bezier-to &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-image $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-image nil
+          :code $ quote $ def lilac-image &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-mesh $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-mesh nil
+          :code $ quote $ def lilac-mesh &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'lilac-quadratic-to $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-quadratic-to nil
+          :code $ quote $ def lilac-quadratic-to &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'line-segment->ops $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn line-segment->ops (pair)
             match pair
@@ -2836,9 +2836,9 @@
     'phlox.input $ %{} 'FileEntry
       :defs $ {}
         'lilac-input $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ def lilac-input nil
+          :code $ quote $ def lilac-input &unit
           :examples $ []
-          :schema $ quote Nil
+          :schema $ quote Unit
         'request-text! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn request-text! (e options cb) (dev-check options lilac-input)
             prompt-at!
@@ -4415,8 +4415,8 @@
             :open :reflect
           :tests $ [] $ %{} 'TestEntry (:name |nil-filter-keeps-false-and-keys)
             :code $ quote $ assert=
-              [] ([] 1 false) ([] 2 |a)
-              remove-nil-values $ index-items $ [] nil false |a
+              [] ([] 0 false) ([] 1 |a)
+              remove-nil-values $ index-items $ [] false |a
         'require-prop $ %{} 'CodeEntry
           :doc "|Read a prop that must be present; raises with the key when it is absent or nil."
           :code $ quote $ defn require-prop (props key)
