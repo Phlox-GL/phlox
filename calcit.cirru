@@ -26,7 +26,7 @@
                 :on $ {} $ :pointertap
                   fn (event dispatch!)
                     hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-                    dispatch! :add-x
+                    dispatch! :add-x None
               rect
                 {}
                   :position $ [] 40 40
@@ -38,7 +38,7 @@
                   :on $ {} $ :pointertap
                     fn (e dispatch!)
                       hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-                      dispatch! :add-x
+                      dispatch! :add-x None
                   :rotation $ + 1 $ * 0.1 x
                   :pivot $ [] 0 0
                 text $ {}
@@ -113,7 +113,7 @@
             let
                 kb-events $ if on?
                   {}
-                    :down $ phlox.core/on-fn $ fn (e d!) (d! :counted)
+                    :down $ phlox.core/on-fn $ fn (e d!) (d! :counted None)
                     :up $ phlox.core/on-fn $ fn (e d!) (println :up)
                   assert-type ({}) (Map Tag phlox.schema/PhloxEventHandler)
               container
@@ -125,7 +125,7 @@
                     :size $ [] 160 40
                     :fill $ hslx 0 0 50
                     :on $ {} $ :pointertap
-                      phlox.core/on-fn $ fn (e d!) (d! :toggle-keyboard)
+                      phlox.core/on-fn $ fn (e d!) (d! :toggle-keyboard None)
                   text $ {}
                     :text $ str "|Toggle: " on?
                     :position $ [] 4 8
@@ -726,11 +726,12 @@
             -> $ List $ List Number
         'inline-file $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro inline-file (name)
-            read-file $ str |assets/ name
+            let
+                path $ str |assets/ name
+              quasiquote $ include-text ~path
           :examples $ []
           :schema $ quote $ Macro (Expr String)
             -> $ Expr String
-            :capabilities :fs-read
         'load-sample-texture $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-sample-texture ()
             .!from PIXI/Texture |https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/1a2af589827261.5e022908ed0b1.jpg
@@ -1607,14 +1608,21 @@
           :schema $ quote $ Fn Number Number
             -> $ List Number
         'rand-point $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn rand-point (n & xs)
+          :code $ quote $ defmacro rand-point (n & xs)
+            quasiquote $ phlox.complex/rand-point-list ~n $ [] ~@xs
+          :examples $ []
+          :schema $ quote $ Macro (Expr Number)
+            & $ Expr Number
+            -> $ Expr $ List Number
+        'rand-point-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn rand-point-list (n xs)
             let
                 m0 $ .unwrap-or (first xs) n
               []
                 - n $ floor $ * (random) (* 2 n)
                 - m0 $ floor $ * (random) (* 2 m0)
           :examples $ []
-          :schema $ quote $ Fn Number (& Number)
+          :schema $ quote $ Fn Number (List Number)
             -> $ List Number
             :features :js-ffi
         'rebase $ %{} 'CodeEntry (:doc |)
@@ -2004,17 +2012,33 @@
           :schema $ quote $ Fn schema/PhloxChildKey schema/PhloxChild
             -> $ Tuple schema/PhloxChildKey schema/PhloxChild
         'circle $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn circle (props & children) (dev-check props lilac-circle) (create-element :circle props children)
+          :code $ quote $ defmacro circle (props & children)
+            quasiquote $ phlox.core/circle-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'circle-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn circle-list (props children) (dev-check props lilac-circle) (create-element :circle props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'clear-phlox-caches! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn clear-phlox-caches! () &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit)
         'container $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn container (props & children) (dev-check props lilac-container) (create-element :container props children)
+          :code $ quote $ defmacro container (props & children)
+            quasiquote $ phlox.core/container-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'container-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn container-list (props children) (dev-check props lilac-container) (create-element :container props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'create-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-element (tag props children)
             schema/PhloxElement :name tag :props props :children $ phlox.util/index-children children
@@ -2317,7 +2341,14 @@
           :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
         'g $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn g (op & args)
+          :code $ quote $ defmacro g (op & args)
+            quasiquote $ phlox.core/g-list ~op $ [] ~@args
+          :examples $ []
+          :schema $ quote $ Macro (Expr Tag)
+            & $ Expr schema/PhloxPropValue
+            -> $ Expr $ List schema/PhloxPropValue
+        'g-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn g-list (op args)
             match (first args)
               (:none)
                 let
@@ -2343,7 +2374,7 @@
                       op-val $ assert-type op schema/PhloxPropValue
                     [] op-val data
           :examples $ []
-          :schema $ quote $ Fn Tag (& schema/PhloxPropValue)
+          :schema $ quote $ Fn Tag (List schema/PhloxPropValue)
             -> $ List schema/PhloxPropValue
             :features :js-ffi
         'get-app $ %{} 'CodeEntry
@@ -2352,14 +2383,30 @@
           :examples $ []
           :schema $ quote $ Fn (-> PixiAppHost) (:features :js-ffi :state)
         'graphics $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn graphics (props & children) (dev-check props lilac-graphics) (create-element :graphics props children)
+          :code $ quote $ defmacro graphics (props & children)
+            quasiquote $ phlox.core/graphics-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'graphics-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn graphics-list (props children) (dev-check props lilac-graphics) (create-element :graphics props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'group $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn group (props & children) (dev-check props lilac-container)
+          :code $ quote $ defmacro group (props & children)
+            quasiquote $ phlox.core/group-list ~props $ [] ~@children
+          :examples $ []
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'group-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn group-list (props children) (dev-check props lilac-container)
             noted "|which is an alias of container" $ create-element :container props children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'handle-drag-moving $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-drag-moving (el)
             ffi-add-event-listener (js-cast el 'phlox.core/EventTargetHost) |mousedown $ fn (event)
@@ -2442,9 +2489,17 @@
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'image $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn image (props & children) (dev-check props lilac-image) (create-element :image props children)
+          :code $ quote $ defmacro image (props & children)
+            quasiquote $ phlox.core/image-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'image-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn image-list (props children) (dev-check props lilac-image) (create-element :image props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'init-pixi-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn init-pixi-app! (options)
             let
@@ -2511,7 +2566,15 @@
             -> $ List $ List schema/PhloxPropValue
             :features :js-ffi
         'line-segments $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn line-segments (props & children) (dev-check props lilac-line-segments)
+          :code $ quote $ defmacro line-segments (props & children)
+            quasiquote $ phlox.core/line-segments-list ~props $ [] ~@children
+          :examples $ []
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'line-segments-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn line-segments-list (props children) (dev-check props lilac-line-segments)
             let
                 line-style $ phlox.util/prop props :style
                 segments $ phlox.util/prop-list-or props :segments $ []
@@ -2523,11 +2586,19 @@
                 assoc props :ops $ concat head-ops $ mapcat segments line-segment->ops
                 , children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
         'mesh $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn mesh (props & children) (dev-check props lilac-mesh) (create-element :mesh props children)
+          :code $ quote $ defmacro mesh (props & children)
+            quasiquote $ phlox.core/mesh-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'mesh-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn mesh-list (props children) (dev-check props lilac-mesh) (create-element :mesh props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'mount-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn mount-app! (app dispatch!)
             let
@@ -2660,7 +2731,15 @@
                     g :end-fill
                   .unwrap $ get (:props shape) :ops
         'polyline $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn polyline (props & children) (dev-check props lilac-polyline)
+          :code $ quote $ defmacro polyline (props & children)
+            quasiquote $ phlox.core/polyline-list ~props $ [] ~@children
+          :examples $ []
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'polyline-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn polyline-list (props children) (dev-check props lilac-polyline)
             let
                 line-style $ phlox.util/prop props :style
                 points $ phlox.util/prop-list-or props :points $ []
@@ -2678,11 +2757,19 @@
                 assoc props :ops $ concat head-ops move-ops line-ops
                 , children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
         'rect $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn rect (props & children) (dev-check props lilac-rect) (create-element :rect props children)
+          :code $ quote $ defmacro rect (props & children)
+            quasiquote $ phlox.core/rect-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'rect-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn rect-list (props children) (dev-check props lilac-rect) (create-element :rect props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'render! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render! (expanded-app dispatch! options)
             match @*app
@@ -2694,15 +2781,17 @@
                   , &unit
             reset! *dispatch-fn dispatch!
             let
-                wrap-dispatch $ fn (op & args)
-                  hint-fn $ Fn schema/PhloxDispatchOp (& schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
+                wrap-dispatch $ fn (op data)
+                  hint-fn $ Fn schema/PhloxDispatchOp schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
                   let
-                      data $ first args
+                      opt-data $ match data
+                        (Option opt) opt
+                        _ $ Some data
                     match op
                       (List cursor)
-                        @*dispatch-fn $ schema/PhloxOp :states cursor data
+                        @*dispatch-fn $ schema/PhloxOp :states cursor opt-data
                       (Tag op-tag)
-                        @*dispatch-fn $ schema/PhloxOp :op op-tag data
+                        @*dispatch-fn $ schema/PhloxOp :op op-tag opt-data
                       (schema/PhloxOp direct-op) (@*dispatch-fn direct-op)
               match @*tree-element
                 (:none)
@@ -2770,9 +2859,17 @@
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'text $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn text (props & children) (dev-check props lilac-text) (create-element :text props children)
+          :code $ quote $ defmacro text (props & children)
+            quasiquote $ phlox.core/text-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (& schema/PhloxChild) (-> schema/PhloxElement)
+          :schema $ quote $ Macro
+            Expr $ Map Tag schema/PhloxPropValue
+            & $ Expr schema/PhloxChild
+            -> $ Expr schema/PhloxElement
+        'text-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn text-list (props children) (dev-check props lilac-text) (create-element :text props children)
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'update-stage-config! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-stage-config! (move scale-change)
             let
@@ -4056,7 +4153,7 @@
           :schema $ quote UnionDef
         'PhloxDispatch $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftype PhloxDispatch
-            Fn phlox.schema/PhloxDispatchOp (& phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
+            Fn phlox.schema/PhloxDispatchOp phlox.schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
           :examples $ []
         'PhloxDispatchOp $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defunion PhloxDispatchOp Tag (List phlox.schema/PhloxChildKey) phlox.schema/PhloxOp
