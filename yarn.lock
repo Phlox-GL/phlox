@@ -12,15 +12,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@calcit/procs@npm:0.66.0-rc.2":
-  version: 0.66.0-rc.2
-  resolution: "@calcit/procs@npm:0.66.0-rc.2"
+"@calcit/procs@npm:0.66.0":
+  version: 0.66.0
+  resolution: "@calcit/procs@npm:0.66.0"
   dependencies:
     "@calcit/finger-vec": "npm:0.1.1"
     "@calcit/ternary-tree": "npm:0.0.26"
     "@cirru/parser.ts": "npm:0.0.10"
     "@cirru/writer.ts": "npm:^0.1.9"
-  checksum: 10c0/3517324251a5462adea71c131623c1adcc24e8a1718eb017c2673088212b6c43b96e43cc2ec2b64dc0e0161feef9c2b2e497482fc70ca5fe3495aaecaec93d97
+  checksum: 10c0/e2d4b0e691ad4aa783d01aa0ced8e68da02f8a32f4417b7472bed502b817fc4ca9070ace00e32e62494159a4b450271652ae316cfae25e3ecebe2c19ed4e28fe
   languageName: node
   linkType: hard
 
@@ -1567,7 +1567,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@calcit/procs": "npm:0.66.0-rc.2"
+    "@calcit/procs": "npm:0.66.0"
     "@pixi/core": "npm:7.4.0"
     "@pixi/filter-drop-shadow": "npm:^5.2.0"
     "@quamolit/phlox-utils": "npm:^0.0.2"
