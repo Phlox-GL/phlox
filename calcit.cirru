@@ -25,7 +25,7 @@
                 :fill $ hslx 160 80 70
                 :on $ {} $ :pointertap
                   fn (event dispatch!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     dispatch! :add-x None
               rect
                 {}
@@ -37,7 +37,7 @@
                   :fill $ hslx 200 80 80
                   :on $ {} $ :pointertap
                     fn (e dispatch!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       dispatch! :add-x None
                   :rotation $ + 1 $ * 0.1 x
                   :pivot $ [] 0 0
@@ -88,7 +88,7 @@
                 :alpha 0.5
                 :on $ {} $ :pointertap
                   fn (e dispatch!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     println |clicked
               rect $ {}
                 :position $ [] 400 40
@@ -99,7 +99,7 @@
                 :position $ [] 400 -100
                 :on $ {} $ :pointertap
                   fn (e d!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     println "|click on image"
           :examples $ []
           :schema $ quote $ Fn Number (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
@@ -317,7 +317,7 @@
                 :position $ [] 100 0
                 :on $ {} $ :pointertap
                   fn (e d!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     js/console.log |clicked e d!
                     , &unit
               comp-button $ {} (:text |Blue)
@@ -327,7 +327,7 @@
               comp-button $ {} (:text "|Short hand pointertap")
                 :position $ [] 100 120
                 :on-pointertap $ fn (e d!)
-                  hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                  fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                   println |clicked
           :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
@@ -477,7 +477,7 @@
                         :fill $ hslx 200 80 80
                         :on $ {} $ :pointerover
                           fn (e d!)
-                            hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                            fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                             println |hover: x y
           :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :io :js-ffi)
@@ -681,7 +681,7 @@
                     :fill $ hslx 0 0 20
                     :on $ {} $ :pointertap
                       fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         request-text! e
                           {}
                             :initial $ phlox.util/prop-string-or state :text |
@@ -701,7 +701,7 @@
                     :fill $ hslx 0 0 20
                     :on $ {} $ :pointertap
                       fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         request-text! e
                           {}
                             :initial $ phlox.util/prop-string-or state :long-text |
@@ -801,12 +801,12 @@
                 p $ phlox.core/ffi-load-font $ calcit.js/new FontFaceObserver "|Josefin Sans"
                 p1 $ js-cast
                   .catch p $ fn (error)
-                    hint-fn $ Fn JsObject $ -> Unit
+                    fn-type $ Fn JsObject $ -> Unit
                     js/console.warn "|Font load failed; using fallback" error
                     , &unit
                   , 'phlox.core/PromiseHost
               .then p1 $ fn (event)
-                hint-fn $ Fn JsObject $ -> Unit
+                fn-type $ Fn JsObject $ -> Unit
                 render-app!
             render-app!
             when true (render-control!) (start-control-loop! 8 on-control-event)
@@ -1085,7 +1085,7 @@
                 alpha $ phlox.util/prop-number-or props :alpha 1
                 on-change $ .unwrap-or (phlox.util/prop-fn props :on-change)
                   fn (pos d!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     , &unit
                 hide-text? $ phlox.util/prop-bool-or props :hide-text? false
                 position $ phlox.util/prop-numbers-or props :position $ [] 0 0
@@ -1101,7 +1101,7 @@
                       :alpha alpha
                       :on $ {}
                         :pointerdown $ fn (e d!)
-                          hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                           let
                               x $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
                               y $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-y
@@ -1110,7 +1110,7 @@
                                 , :p0 position
                             d! cursor next-state
                         :globalpointermove $ fn (e d!)
-                          hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                           when (phlox.util/prop-bool-or state :dragging? false)
                             let
                                 x $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
@@ -1123,10 +1123,10 @@
                                   * unit $ - y $ .unwrap-or (last x0) 0
                                 , d!
                         :pointerup $ fn (e d!)
-                          hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                           d! cursor $ assoc state :dragging? false
                         :pointerupoutside $ fn (e d!)
-                          hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                          fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                           d! cursor $ assoc state :dragging? false
                   if hide-text? empty-pairs $ [] $ phlox.core/child-pair 1
                     text $ {}
@@ -1190,7 +1190,7 @@
                     - 16 $ * 0.5 $ phlox.core/ffi-window-width
                 on-pointertap $ .unwrap-or (phlox.util/prop-fn options :on-pointertap)
                   fn (x d!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                     println "|missing message handler:" x
               create-list :container
                 {} $ :position base-position
@@ -1211,7 +1211,7 @@
                       :fill $ phlox.util/prop options :fill
                       :align-right? true
                       :on-pointertap $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         on-pointertap raw-message d!
           :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
@@ -1262,12 +1262,12 @@
                     :fill fill
                     :on $ {}
                       :pointerdown $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         let
                             x1 $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
                           d! cursor $ {} (:dragging? true) (:v0 value) (:x0 x1)
                       :globalpointermove $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         when (phlox.util/prop-bool-or state :dragging? false)
                           let
                               x2 $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
@@ -1286,10 +1286,10 @@
                                   handler v3 d!
                               (:none) (js/console.log "|[slider] missing :on-change listener")
                       :pointerup $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                       :pointerupoutside $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                   text $ {}
                     :text $ str "|◀ "
@@ -1332,12 +1332,12 @@
                     :radius 4
                     :on $ {}
                       :pointerdown $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         let
                             x1 $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
                           d! cursor $ {} (:dragging? true) (:v0 value) (:x0 x1)
                       :globalpointermove $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         when (phlox.util/prop-bool-or state :dragging? false)
                           let
                               x2 $ -> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x
@@ -1356,10 +1356,10 @@
                                   handler v3 d!
                               (:none) (js/console.log "|[slider] missing :on-change listener")
                       :pointerup $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                       :pointerupoutside $ fn (e d!)
-                        hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                        fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                   text $ {}
                     :text $ str $ .!toFixed value (if rounded? 0 4)
@@ -1495,7 +1495,7 @@
                   :radius 3
                   :on $ {} $ :pointertap
                     fn (e d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                       match on-change
                         (:some handler)
                           handler (not value) d!
@@ -1547,7 +1547,7 @@
                       :fill $ if (&= selected tab) (hsluvx 180 50 50) (hsluvx 180 50 30)
                       :on $ {} $ :pointertap
                         fn (event d!)
-                          hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                          fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                           on-select tab d!
                     text $ {} (:text title)
                       :style $ {}
@@ -1686,7 +1686,7 @@
         '*dispatch-fn $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *dispatch-fn
             fn (op)
-              hint-fn $ Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
+              fn-type $ Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
               , &unit
           :examples $ []
           :schema $ quote $ Ref
@@ -2782,7 +2782,7 @@
             reset! *dispatch-fn dispatch!
             let
                 wrap-dispatch $ fn (op data)
-                  hint-fn $ Fn schema/PhloxDispatchOp schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
+                  fn-type $ Fn schema/PhloxDispatchOp schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
                   let
                       opt-data $ match data
                         (Option opt) opt
@@ -2981,12 +2981,12 @@
                 calls $ ref $ [] :start
                 event $ {} (:key |Enter) (:key-code 13)
                 dispatch! $ fn (op & args)
-                  hint-fn $ Fn phlox.schema/PhloxDispatchOp (& phlox.schema/PhloxPropValue) (-> Unit)
+                  fn-type $ Fn phlox.schema/PhloxDispatchOp (& phlox.schema/PhloxPropValue) (-> Unit)
                   , &unit
                 child $ phlox.schema/PhloxElement :name :text :props
                   {} $ :on-keyboard $ {}
                     :down $ fn (e d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                       assert= event e
                       reset! calls $ append @calls :child
                       , &unit
@@ -2994,7 +2994,7 @@
                 root $ phlox.schema/PhloxElement :name :group :props
                   {} $ :on-keyboard $ {}
                     :down $ fn (e d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                       assert= event e
                       reset! calls $ append @calls :root
                       , &unit
@@ -3007,7 +3007,7 @@
             let
                 target $ js-cast js/window 'phlox.core/EventTargetHost
                 handle! $ fn (kind event)
-                  hint-fn $ Fn Tag phlox.core/DomEventHost $ -> Unit
+                  fn-type $ Fn Tag phlox.core/DomEventHost $ -> Unit
                   match @*tree-element
                     (:none) &unit
                     (:some tree)
@@ -3538,7 +3538,7 @@
                 next-filters $ .unwrap-or filters-option $ []
                 prev-filters $ .unwrap-or filters-option0 $ []
                 filter-opts $ fn (xs)
-                  hint-fn $ Fn (List phlox.schema/PhloxPropValue)
+                  fn-type $ Fn (List phlox.schema/PhloxPropValue)
                     -> $ List $ Option phlox.schema/PhloxPropValue
                   map xs $ fn (ft)
                     match (phlox.util/val->list ft)
@@ -3627,7 +3627,7 @@
                         js/Object.entries $ js-object
                     , 'phlox.core/JsEntriesHost
                 .forEach entries $ fn (entry)
-                  hint-fn $ Fn phlox.core/JsEntryHost $ -> Unit
+                  fn-type $ Fn phlox.core/JsEntryHost $ -> Unit
                   let
                       key $ phlox.core/ffi-entry-key entry
                       value $ phlox.core/ffi-entry-value entry
@@ -3909,7 +3909,7 @@
                             (Number n) (str n)
                             (Bool b) (str b)
                           fn (event)
-                            hint-fn $ Fn JsObject $ -> Unit
+                            fn-type $ Fn JsObject $ -> Unit
                             listener (js-cast event 'phlox.schema/PhloxHostObject) dispatch!
                       (:none) &unit
               (:none) &unit
@@ -4034,7 +4034,7 @@
                             (Number n) (str n)
                             (Bool b) (str b)
                           fn (event)
-                            hint-fn $ Fn JsObject $ -> Unit
+                            fn-type $ Fn JsObject $ -> Unit
                             listener (js-cast event 'phlox.schema/PhloxHostObject) dispatch!
                       (:none) &unit
                   calcit.js/set! (.-buttonMode target) true
@@ -4221,7 +4221,7 @@
           :code $ quote $ defn camel-case (x)
             js-ffi.contract/expect-string |String.replace $ .!replace x (calcit.js/new js/RegExp |-[a-z])
               fn (matched idx full-text)
-                hint-fn $ Fn String Number String $ -> String
+                fn-type $ Fn String Number String $ -> String
                 js-ffi.contract/expect-string |String.toUpperCase $ .!toUpperCase $ .unwrap-or (nth matched 1) |
           :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
@@ -4573,7 +4573,7 @@
                 let
                     init $ assert-type ([]) (List schema/PhloxChildKey)
                     out $ foldl xs init $ fn (acc item)
-                      hint-fn $ Fn (List schema/PhloxChildKey) schema/PhloxPropValue $ -> (List schema/PhloxChildKey)
+                      fn-type $ Fn (List schema/PhloxChildKey) schema/PhloxPropValue $ -> (List schema/PhloxChildKey)
                       match (val->child-key item)
                         (:some k) (append acc k)
                         (:none) acc
@@ -4629,7 +4629,7 @@
                 let
                     init $ assert-type ([]) (List Number)
                     nums $ foldl xs init $ fn (acc item)
-                      hint-fn $ Fn (List Number) schema/PhloxPropValue $ -> (List Number)
+                      fn-type $ Fn (List Number) schema/PhloxPropValue $ -> (List Number)
                       match item
                         (Number n) (append acc n)
                         _ acc
