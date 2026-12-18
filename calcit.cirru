@@ -800,14 +800,9 @@
             let
                 p $ phlox.core/ffi-load-font $ calcit.js/new FontFaceObserver "|Josefin Sans"
                 p1 $ js-cast
-                  .catch p $ fn (error)
-                    fn-type $ Fn JsObject $ -> Unit
-                    js/console.warn "|Font load failed; using fallback" error
-                    , &unit
+                  .catch p $ fn (error) (js/console.warn "|Font load failed; using fallback" error) &unit
                   , 'phlox.core/PromiseHost
-              .then p1 $ fn (event)
-                fn-type $ Fn JsObject $ -> Unit
-                render-app!
+              .then p1 $ fn (event) (render-app!)
             render-app!
             when true (render-control!) (start-control-loop! 8 on-control-event)
             println "|App Started"
@@ -1084,9 +1079,7 @@
                 fill $ phlox.util/prop-number-or props :fill $ hslx 0 0 60
                 alpha $ phlox.util/prop-number-or props :alpha 1
                 on-change $ .unwrap-or (phlox.util/prop-fn props :on-change)
-                  fn (pos d!)
-                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-                    , &unit
+                  fn (pos d!) &unit
                 hide-text? $ phlox.util/prop-bool-or props :hide-text? false
                 position $ phlox.util/prop-numbers-or props :position $ [] 0 0
                 empty-pairs $ assert-type ([])
@@ -1745,13 +1738,10 @@
                 assert= 7 $ .unwrap $ get child :value
                 assert= ([] :root :child)
                   .unwrap $ get child :cursor
-            %{} 'TestEntry (:name |rejects-non-map-branch)
-              :code $ quote $ assert= true
-                try
-                  >>
-                    {} $ :child 7
-                    , :child
-                  fn (e) true
+            %{} 'TestEntry (:expect-trap |expected-child-state-map) (:name |rejects-non-map-branch)
+              :code $ quote $ >>
+                {} $ :child 7
+                , :child
             %{} 'TestEntry (:name |numeric-child-state-roundtrip)
               :code $ quote $ let
                   store $ phlox.cursor/update-states
@@ -2169,7 +2159,7 @@
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
         'ffi-for-each $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-for-each (items callback)
-            .!forEach (unsafe-coerce items JsArrayHost) callback
+            .forEach (js-cast items JsArrayHost) callback
             , &unit
           :examples $ []
           :schema $ quote $ Fn JsObject
@@ -4573,7 +4563,6 @@
                 let
                     init $ assert-type ([]) (List schema/PhloxChildKey)
                     out $ foldl xs init $ fn (acc item)
-                      fn-type $ Fn (List schema/PhloxChildKey) schema/PhloxPropValue $ -> (List schema/PhloxChildKey)
                       match (val->child-key item)
                         (:some k) (append acc k)
                         (:none) acc
@@ -4629,7 +4618,6 @@
                 let
                     init $ assert-type ([]) (List Number)
                     nums $ foldl xs init $ fn (acc item)
-                      fn-type $ Fn (List Number) schema/PhloxPropValue $ -> (List Number)
                       match item
                         (Number n) (append acc n)
                         _ acc
