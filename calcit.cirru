@@ -734,7 +734,9 @@
             -> $ Expr String
         'load-sample-texture $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-sample-texture ()
-            .!from PIXI/Texture |https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/1a2af589827261.5e022908ed0b1.jpg
+            .from
+              js-cast PIXI/Texture $ quote phlox.core/PixiTextureClassHost
+              , |https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/1a2af589827261.5e022908ed0b1.jpg
           :examples $ []
           :schema $ quote $ Fn
             -> $ JsNullish JsObject
@@ -1124,11 +1126,11 @@
                   if hide-text? empty-pairs $ [] $ phlox.core/child-pair 1
                     text $ {}
                       :text $ str "|("
-                        .!toFixed
+                        &number:format
                           .unwrap-or (first position) 0
                           , 1
                         , "|, "
-                          .!toFixed
+                          &number:format
                             .unwrap-or (last position) 0
                             , 1
                           , "|)➤" $ str unit
@@ -1286,7 +1288,7 @@
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                   text $ {}
                     :text $ str "|◀ "
-                      .!toFixed value $ if rounded? 0 4
+                      &number:format value $ if rounded? 0 4
                       , "| ▶"
                     :position $ [] 4 4
                     :style $ {} (:fill color) (:font-size 12) (:font-family "|Menlo, monospace")
@@ -1355,7 +1357,7 @@
                         fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         d! cursor $ {} (:v0 value) (:x0 0) (:dragging? false)
                   text $ {}
-                    :text $ str $ .!toFixed value (if rounded? 0 4)
+                    :text $ str $ &number:format value (if rounded? 0 4)
                     :position $ [] 20 3
                     :style $ {} (:fill color) (:font-size 10) (:font-family "|Menlo, monospace")
           :examples $ []
@@ -1429,7 +1431,7 @@
                 text $ {}
                   :text $ match (phlox.util/prop-number props :value)
                     (:some n)
-                      js-ffi.contract/expect-string |toFixed $ .!toFixed n $ phlox.util/prop-number-or props :fraction 1
+                      &number:format n $ phlox.util/prop-number-or props :fraction 1
                     (:none) |-
                   :position $ complex/add position $ [] 0 -10
                   :style $ {} (:fill color) (:font-size font-size) (:font-family "|Source code pro, Menlo, Roboto Mono, monospace")
@@ -1655,7 +1657,7 @@
           :schema $ quote Trait
         'detect-mobile? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn detect-mobile? ()
-            js-present? $ .!mobile $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'phlox.config/MobileDetectHost
+            js-present? $ .mobile $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'phlox.config/MobileDetectHost
           :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'dev? $ %{} 'CodeEntry (:doc |)
@@ -1860,6 +1862,7 @@
             .hsluvToRgb $ Fn HsluvHost $ -> Unit
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :hsluv_h :hsluv_l :hsluv_s
           :schema $ quote Trait
         'JsArrayHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait JsArrayHost
@@ -1910,10 +1913,19 @@
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
         'PixiDisplayHost $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ deftrait PixiDisplayHost (:alpha 'Number) (:angle 'Number) (:rotation 'Number) (:pivot 'PixiVectorHost) (:position 'PixiVectorHost) (:scale 'PixiVectorHost)
+          :code $ quote $ deftrait PixiDisplayHost (:alpha 'Number) (:angle 'Number) (:rotation 'Number) (:pivot 'PixiVectorHost) (:position 'PixiVectorHost) (:scale 'PixiVectorHost) (:width 'Number) (:height 'Number) (:eventMode 'String) (:buttonMode 'Bool)
+            :filters $ JsNullish JsObject
+            .addChild $ Fn PixiDisplayHost phlox.core/PixiDisplayHost $ -> Unit
+            .addChildAt $ Fn PixiDisplayHost phlox.core/PixiDisplayHost Number $ -> Unit
+            .getChildAt $ Fn PixiDisplayHost Number $ -> phlox.core/PixiDisplayHost
+            .removeChildAt $ Fn PixiDisplayHost Number $ -> Unit
+            .on $ Fn PixiDisplayHost String
+              Fn JsObject $ -> Unit
+              -> Unit
+            .off $ Fn PixiDisplayHost String $ -> Unit
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
-            :writable $ #{} :alpha :angle :rotation
+            :writable $ #{} :alpha :angle :buttonMode :eventMode :filters :height :rotation :width
           :schema $ quote Trait
         'PixiEventDataHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait PixiEventDataHost (:global 'PixiVectorHost)
@@ -1924,6 +1936,43 @@
           :code $ quote $ deftrait PixiGeometryHost
             .addAttribute $ Fn PixiGeometryHost Dynamic Dynamic Dynamic $ -> Unit
             .addIndex $ Fn PixiGeometryHost Dynamic $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiGraphicsHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiGraphicsHost
+            .clear $ Fn PixiGraphicsHost $ -> Unit
+            .beginFill $ Fn PixiGraphicsHost Number Number $ -> Unit
+            .endFill $ Fn PixiGraphicsHost $ -> Unit
+            .closePath $ Fn PixiGraphicsHost $ -> Unit
+            .beginHole $ Fn PixiGraphicsHost $ -> Unit
+            .endHole $ Fn PixiGraphicsHost $ -> Unit
+            .moveTo $ Fn PixiGraphicsHost Number Number $ -> Unit
+            .lineTo $ Fn PixiGraphicsHost Number Number $ -> Unit
+            .arc $ Fn PixiGraphicsHost Number Number Number Number Number Bool $ -> Unit
+            .arcTo $ Fn PixiGraphicsHost Number Number Number Number Number $ -> Unit
+            .bezierCurveTo $ Fn PixiGraphicsHost Number Number Number Number Number Number $ -> Unit
+            .quadraticCurveTo $ Fn PixiGraphicsHost Number Number Number Number $ -> Unit
+            .drawCircle $ Fn PixiGraphicsHost Number Number Number $ -> Unit
+            .drawRect $ Fn PixiGraphicsHost Number Number Number Number $ -> Unit
+            .drawRoundedRect $ Fn PixiGraphicsHost Number Number Number Number Number $ -> Unit
+            .lineStyle $ Fn PixiGraphicsHost JsObject $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiLineCapHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiLineCapHost
+            :BUTT $ JsNullish JsObject
+            :ROUND $ JsNullish JsObject
+            :SQUARE $ JsNullish JsObject
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiLineJoinHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiLineJoinHost
+            :BEVEL $ JsNullish JsObject
+            :MITER $ JsNullish JsObject
+            :ROUND $ JsNullish JsObject
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
@@ -1956,8 +2005,36 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'PixiShaderClassHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiShaderClassHost
+            .from $ Fn PixiShaderClassHost String String (JsNullish schema/PhloxHostObject) (-> JsObject)
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
         'PixiShaderHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait PixiShaderHost (:uniforms 'JsObject)
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiSpriteClassHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiSpriteClassHost
+            .from $ Fn PixiSpriteClassHost String $ -> phlox.core/PixiDisplayHost
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiTextGradientHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiTextGradientHost (:LINEAR_HORIZONTAL 'Number) (:LINEAR_VERTICAL 'Number)
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiTextureClassHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiTextureClassHost
+            .from $ Fn PixiTextureClassHost String $ -> (JsNullish JsObject)
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PixiTickerClassHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PixiTickerClassHost (:shared 'PixiTickerHost) (:system 'PixiTickerHost)
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
@@ -1972,6 +2049,7 @@
             .set $ Fn PixiVectorHost Number Number $ -> Unit
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :x :y
           :schema $ quote Trait
         'PromiseHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait PromiseHost
@@ -1995,6 +2073,22 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'as-host-object $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn as-host-object (raw) (js-cast raw 'phlox.schema/PhloxHostObject)
+          :examples $ []
+          :schema $ quote $ Fn T (-> schema/PhloxHostObject) (:generics T) (:features :js-ffi)
+        'as-pixi-anchored $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn as-pixi-anchored (target) (js-cast target 'phlox.core/PixiAnchoredHost)
+          :examples $ []
+          :schema $ quote $ Fn PixiDisplayHost (-> PixiAnchoredHost) (:features :js-ffi)
+        'as-pixi-display $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn as-pixi-display (raw) (js-cast raw 'phlox.core/PixiDisplayHost)
+          :examples $ []
+          :schema $ quote $ Fn JsObject (-> PixiDisplayHost) (:features :js-ffi)
+        'as-pixi-graphics $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn as-pixi-graphics (target) (js-cast target 'phlox.core/PixiGraphicsHost)
+          :examples $ []
+          :schema $ quote $ Fn PixiDisplayHost (-> PixiGraphicsHost) (:features :js-ffi)
         'child-pair $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn child-pair (k el)
             assert-type ([] k el) (Tuple schema/PhloxChildKey schema/PhloxChild)
@@ -2017,6 +2111,11 @@
           :code $ quote $ defn clear-phlox-caches! () &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit)
+        'color->number $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn color->number (raw-color)
+            .toNumber $ js-cast raw-color 'phlox.core/ColorHost
+          :examples $ []
+          :schema $ quote $ Fn JsObject (-> Number) (:features :js-ffi)
         'container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro container (props & children)
             quasiquote $ phlox.core/container-list ~props $ [] ~@children
@@ -2053,7 +2152,7 @@
           :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
         'ffi-accessibility $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-accessibility (plugins) (.-accessibility plugins)
+          :code $ quote $ defn ffi-accessibility (plugins) (plugins :accessibility)
           :examples $ []
           :schema $ quote $ Fn PixiPluginsHost (-> DestroyableHost) (:features :js-ffi)
         'ffi-add-child $ %{} 'CodeEntry (:doc |)
@@ -2074,12 +2173,12 @@
             Fn DomEventHost $ -> Unit
             , JsObject (-> Unit) (:features :js-ffi)
         'ffi-anchor $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-anchor (target) (.-anchor target)
+          :code $ quote $ defn ffi-anchor (target) (target :anchor)
           :examples $ []
           :schema $ quote $ Fn PixiAnchoredHost (-> PixiAnchorHost) (:features :js-ffi)
         'ffi-append-child $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-append-child (parent child)
-            .!appendChild (js-cast parent AppendableHost) child
+            .appendChild (js-cast parent AppendableHost) child
             , &unit
           :examples $ []
           :schema $ quote $ Fn JsObject JsObject (-> Unit) (:features :js-ffi)
@@ -2105,28 +2204,32 @@
           :code $ quote $ defn ffi-destroy (target) (.destroy target) &unit
           :examples $ []
           :schema $ quote $ Fn DestroyableHost (-> Unit) (:features :js-ffi)
+        'ffi-document $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn ffi-document () (js-cast js/document 'phlox.core/DocumentHost)
+          :examples $ []
+          :schema $ quote $ Fn (-> DocumentHost) (:features :js-ffi)
         'ffi-document-body $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-document-body (document) (.-body document)
+          :code $ quote $ defn ffi-document-body (document) (document :body)
           :examples $ []
           :schema $ quote $ Fn DocumentHost (-> JsObject) (:features :js-ffi)
         'ffi-entry-key $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-entry-key (entry) (.-0 entry)
+          :code $ quote $ defn ffi-entry-key (entry) (entry :0)
           :examples $ []
           :schema $ quote $ Fn JsEntryHost (-> String) (:features :js-ffi)
         'ffi-entry-value $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-entry-value (entry) (.-1 entry)
+          :code $ quote $ defn ffi-entry-value (entry) (entry :1)
           :examples $ []
           :schema $ quote $ Fn JsEntryHost (-> JsObject) (:features :js-ffi)
         'ffi-event-client-x $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-client-x (event) (.-clientX event)
+          :code $ quote $ defn ffi-event-client-x (event) (event :clientX)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
         'ffi-event-client-y $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-client-y (event) (.-clientY event)
+          :code $ quote $ defn ffi-event-client-y (event) (event :clientY)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
         'ffi-event-ctrl? $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-ctrl? (event) (.-ctrlKey event)
+          :code $ quote $ defn ffi-event-ctrl? (event) (event :ctrlKey)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
         'ffi-event-data $ %{} 'CodeEntry (:doc |)
@@ -2138,23 +2241,23 @@
           :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue (-> PixiEventDataHost) (:features :js-ffi)
         'ffi-event-delta-y $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-delta-y (event) (.-deltaY event)
+          :code $ quote $ defn ffi-event-delta-y (event) (event :deltaY)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
         'ffi-event-key $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-key (event) (.-key event)
+          :code $ quote $ defn ffi-event-key (event) (event :key)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> String) (:features :js-ffi)
         'ffi-event-key-code $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-key-code (event) (.-keyCode event)
+          :code $ quote $ defn ffi-event-key-code (event) (event :keyCode)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
         'ffi-event-meta? $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-meta? (event) (.-metaKey event)
+          :code $ quote $ defn ffi-event-meta? (event) (event :metaKey)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
         'ffi-event-shift? $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-event-shift? (event) (.-shiftKey event)
+          :code $ quote $ defn ffi-event-shift? (event) (event :shiftKey)
           :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
         'ffi-for-each $ %{} 'CodeEntry (:doc |)
@@ -2168,24 +2271,30 @@
             :features :js-ffi
         'ffi-geometry-add-attribute! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-attribute! (target id buffer size)
-            .!addAttribute (js-cast target GeometryAttributeHost) id buffer size
+            .addAttribute (js-cast target GeometryAttributeHost) id buffer size
             , &unit
           :examples $ []
-          :schema $ quote $ Fn JsObject String B Number (-> Unit) (:generics B) (:features :js-ffi)
+          :schema $ quote $ Fn JsObject String JsObject Number (-> Unit) (:features :js-ffi)
         'ffi-geometry-add-index! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-geometry-add-index! (target index)
-            .!addIndex (js-cast target GeometryIndexHost) index
+            .addIndex (js-cast target GeometryIndexHost) index
             , &unit
           :examples $ []
-          :schema $ quote $ Fn JsObject I (-> Unit) (:generics I) (:features :js-ffi)
+          :schema $ quote $ Fn JsObject JsObject (-> Unit) (:features :js-ffi)
         'ffi-get-context $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-get-context (element kind) (.getContext element kind)
           :examples $ []
           :schema $ quote $ Fn CanvasHost String (-> JsObject) (:features :js-ffi)
         'ffi-global $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-global (data) (.-global data)
+          :code $ quote $ defn ffi-global (data) (data :global)
           :examples $ []
           :schema $ quote $ Fn PixiEventDataHost (-> PixiVectorHost) (:features :js-ffi)
+        'ffi-graphics-clear! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn ffi-graphics-clear! (target)
+            .clear $ as-pixi-graphics target
+            , &unit
+          :examples $ []
+          :schema $ quote $ Fn PixiDisplayHost (-> Unit) (:features :js-ffi)
         'ffi-load-font $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-load-font (font)
             .load $ js-cast font 'phlox.core/FontFaceObserverHost
@@ -2204,30 +2313,28 @@
           :examples $ []
           :schema $ quote $ Fn T (-> Number) (:generics T) (:features :js-ffi)
         'ffi-object-x $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-object-x (value)
-            js-ffi.contract/expect-number |Pixi.global.x $ .-x value
+          :code $ quote $ defn ffi-object-x (value) (value :x)
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost (-> Number) (:features :js-ffi)
         'ffi-object-y $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-object-y (value)
-            js-ffi.contract/expect-number |Pixi.global.y $ .-y value
+          :code $ quote $ defn ffi-object-y (value) (value :y)
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost (-> Number) (:features :js-ffi)
         'ffi-pivot $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-pivot (target) (.-pivot target)
+          :code $ quote $ defn ffi-pivot (target) (target :pivot)
           :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
         'ffi-plugins $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-plugins (renderer) (.-plugins renderer)
+          :code $ quote $ defn ffi-plugins (renderer) (renderer :plugins)
           :examples $ []
           :schema $ quote $ Fn PixiRendererHost (-> PixiPluginsHost) (:features :js-ffi)
         'ffi-position $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-position (target) (.-position target)
+          :code $ quote $ defn ffi-position (target) (target :position)
           :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
         'ffi-push-array! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-push-array! (xs x)
-            js-ffi.contract/expect-number |Array.push $ .!push (js-cast xs ArrayPushHost) x
+            .push (js-cast xs ArrayPushHost) x
           :examples $ []
           :schema $ quote $ Fn JsObject JsObject (-> Number) (:features :js-ffi)
         'ffi-random $ %{} 'CodeEntry (:doc |)
@@ -2239,7 +2346,7 @@
           :examples $ []
           :schema $ quote $ Fn PixiRendererHost PixiDisplayHost (-> Unit) (:features :js-ffi)
         'ffi-renderer $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-renderer (app) (.-renderer app)
+          :code $ quote $ defn ffi-renderer (app) (app :renderer)
           :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiRendererHost) (:features :js-ffi)
         'ffi-resize $ %{} 'CodeEntry (:doc |)
@@ -2247,7 +2354,7 @@
           :examples $ []
           :schema $ quote $ Fn PixiRendererHost Number Number (-> Unit) (:features :js-ffi)
         'ffi-scale $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-scale (target) (.-scale target)
+          :code $ quote $ defn ffi-scale (target) (target :scale)
           :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
         'ffi-set-anchor! $ %{} 'CodeEntry (:doc |)
@@ -2266,18 +2373,18 @@
           :schema $ quote $ Fn PixiVectorHost Number Number (-> Unit) (:features :js-ffi)
         'ffi-set-x! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-set-x! (target value)
-            calcit.js/set! (.-x target) value
+            .set target value $ target :y
             , &unit
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
         'ffi-set-y! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-set-y! (target value)
-            calcit.js/set! (.-y target) value
+            .set target (target :x) value
             , &unit
           :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
         'ffi-shader $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-shader (target) (.-shader target)
+          :code $ quote $ defn ffi-shader (target) (target :shader)
           :examples $ []
           :schema $ quote $ Fn PixiMeshHost (-> PixiShaderHost) (:features :js-ffi)
         'ffi-sin $ %{} 'CodeEntry (:doc |)
@@ -2286,7 +2393,7 @@
           :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
         'ffi-stage $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-stage (app) (.-stage app)
+          :code $ quote $ defn ffi-stage (app) (app :stage)
           :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiDisplayHost) (:features :js-ffi)
         'ffi-stop $ %{} 'CodeEntry (:doc |)
@@ -2294,7 +2401,7 @@
           :examples $ []
           :schema $ quote $ Fn PixiTickerHost (-> Unit) (:features :js-ffi)
         'ffi-text-width $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-text-width (metrics) (.-width metrics)
+          :code $ quote $ defn ffi-text-width (metrics) (metrics :width)
           :examples $ []
           :schema $ quote $ Fn TextMetricsHost (-> Number) (:features :js-ffi)
         'ffi-then $ %{} 'CodeEntry (:doc |)
@@ -2305,15 +2412,15 @@
             -> JsObject
             :features :js-ffi
         'ffi-ticker $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-ticker (app) (.-ticker app)
+          :code $ quote $ defn ffi-ticker (app) (app :ticker)
           :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiTickerHost) (:features :js-ffi)
         'ffi-uniforms $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-uniforms (shader) (.-uniforms shader)
+          :code $ quote $ defn ffi-uniforms (shader) (shader :uniforms)
           :examples $ []
           :schema $ quote $ Fn PixiShaderHost (-> JsObject) (:features :js-ffi)
         'ffi-view $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn ffi-view (app) (.-view app)
+          :code $ quote $ defn ffi-view (app) (app :view)
           :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> JsObject) (:features :js-ffi)
         'ffi-window-height $ %{} 'CodeEntry (:doc |)
@@ -2323,6 +2430,10 @@
               viewport :height
           :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
+        'ffi-window-target $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn ffi-window-target () (js-cast js/window 'phlox.core/EventTargetHost)
+          :examples $ []
+          :schema $ quote $ Fn (-> EventTargetHost) (:features :js-ffi)
         'ffi-window-width $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ffi-window-width ()
             let
@@ -2369,7 +2480,10 @@
             :features :js-ffi
         'get-app $ %{} 'CodeEntry
           :doc "|the Pixi application created by render!, fails before the first render"
-          :code $ quote $ defn get-app () (.unwrap @*app)
+          :code $ quote $ defn get-app ()
+            match @*app
+              (:some app) app
+              (:none) (raise "|Phlox app not initialized before get-app")
           :examples $ []
           :schema $ quote $ Fn (-> PixiAppHost) (:features :js-ffi :state)
         'graphics $ %{} 'CodeEntry (:doc |)
@@ -2399,83 +2513,79 @@
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
         'handle-drag-moving $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-drag-moving (el)
-            ffi-add-event-listener (js-cast el 'phlox.core/EventTargetHost) |mousedown $ fn (event)
-              reset! *drag-moving-cache $ Some $ [] (ffi-event-client-x event) (ffi-event-client-y event)
-              , &unit
-            ffi-add-event-listener (js-cast el 'phlox.core/EventTargetHost) |mouseup $ fn (event) (reset! *drag-moving-cache None) &unit
-            ffi-add-event-listener (js-cast el 'phlox.core/EventTargetHost) |mousemove $ fn (event)
-              when
-                or (ffi-event-meta? event) (ffi-event-ctrl? event) (ffi-event-shift? event)
-                match @*drag-moving-cache
-                  (:none) &unit
-                  (:some prev)
-                    let
-                        current $ [] (ffi-event-client-x event) (ffi-event-client-y event)
-                        delta $ complex/minus current prev
-                      reset! *drag-moving-cache $ Some current
-                      let
-                          config @*stage-config
-                        reset! *stage-config $ struct-with config $ :move
-                          complex/add (:move config) delta
-                      render-stage-for-viewer!
-              , &unit
-            ffi-add-event-listener-options (js-cast el 'phlox.core/EventTargetWithOptionsHost) |wheel
-              fn (event)
-                if
-                  or (ffi-event-meta? event) (ffi-event-ctrl? event) (ffi-event-shift? event)
-                  let
-                      dy $ * 0.001 $ ffi-event-delta-y event
-                      config @*stage-config
-                      scale $ :scale config
-                      pointer $ complex/minus
-                        [] (ffi-event-client-x event) (ffi-event-client-y event)
-                        []
-                          * 0.5 $ ffi-window-width
-                          * 0.5 $ ffi-window-height
-                    when
-                      not $ or
-                        and (<= scale 0.1)
-                          < (ffi-event-delta-y event) 0
-                        and (>= scale 4)
-                          > (ffi-event-delta-y event) 0
-                      let
-                          next-scale $ + scale dy
-                          scale-ratio $ / next-scale scale
-                          move $ :move config
-                          next-move $ complex/add pointer $ complex/times (complex/minus move pointer) ([] scale-ratio 0)
-                        reset! *stage-config $ struct-with config (:scale next-scale) (:move next-move)
-                      render-stage-for-viewer!
+            let
+                target $ js-cast el 'phlox.core/EventTargetHost
+              ffi-add-event-listener target |mousedown $ fn (event)
+                reset! *drag-moving-cache $ Some $ [] (ffi-event-client-x event) (ffi-event-client-y event)
                 , &unit
-              js-object $ :passive true
+              ffi-add-event-listener target |mouseup $ fn (event) (reset! *drag-moving-cache None) &unit
+              ffi-add-event-listener target |mousemove $ fn (event)
+                when
+                  or (ffi-event-meta? event) (ffi-event-ctrl? event) (ffi-event-shift? event)
+                  match @*drag-moving-cache
+                    (:none) &unit
+                    (:some prev)
+                      let
+                          current $ [] (ffi-event-client-x event) (ffi-event-client-y event)
+                          delta $ complex/minus current prev
+                        reset! *drag-moving-cache $ Some current
+                        let
+                            config @*stage-config
+                          reset! *stage-config $ struct-with config $ :move
+                            complex/add (:move config) delta
+                        render-stage-for-viewer!
+                , &unit
+              ffi-add-event-listener-options (js-cast el 'phlox.core/EventTargetWithOptionsHost) |wheel
+                fn (event)
+                  if
+                    or (ffi-event-meta? event) (ffi-event-ctrl? event) (ffi-event-shift? event)
+                    let
+                        dy $ * 0.001 $ ffi-event-delta-y event
+                        config @*stage-config
+                        scale $ :scale config
+                        pointer $ complex/minus
+                          [] (ffi-event-client-x event) (ffi-event-client-y event)
+                          []
+                            * 0.5 $ ffi-window-width
+                            * 0.5 $ ffi-window-height
+                      when
+                        not $ or
+                          and (<= scale 0.1)
+                            < (ffi-event-delta-y event) 0
+                          and (>= scale 4)
+                            > (ffi-event-delta-y event) 0
+                        let
+                            next-scale $ + scale dy
+                            scale-ratio $ / next-scale scale
+                            move $ :move config
+                            next-move $ complex/add pointer $ complex/times (complex/minus move pointer) ([] scale-ratio 0)
+                          reset! *stage-config $ struct-with config (:scale next-scale) (:move next-move)
+                        render-stage-for-viewer!
+                  , &unit
+                js-object $ :passive true
           :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi :state)
         'hclx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hclx (h c l)
             let
                 to-hex $ js-cast hcl_to_hex $ Fn Number Number Number (-> String)
-              js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-                calcit.js/new Color $ to-hex h c l
-                , 'phlox.core/ColorHost
+              color->number $ calcit.js/new Color $ to-hex h c l
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'hsluvx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hsluvx (h c l)
             let
                 conv $ js-cast (calcit.js/new Hsluv) 'phlox.core/HsluvHost
-              calcit.js/set! (.-hsluv_h conv) h
-              calcit.js/set! (.-hsluv_s conv) c
-              calcit.js/set! (.-hsluv_l conv) l
-              .!hsluvToRgb conv
-              js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-                calcit.js/new Color $ calcit.js/js-array (.-rgb_r conv) (.-rgb_g conv) (.-rgb_b conv)
-                , 'phlox.core/ColorHost
+              calcit.js/js-set conv :hsluv_h h
+              calcit.js/js-set conv :hsluv_s c
+              calcit.js/js-set conv :hsluv_l l
+              .hsluvToRgb conv
+              color->number $ calcit.js/new Color $ calcit.js/js-array (conv :rgb_r) (conv :rgb_g) (conv :rgb_b)
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'hslx $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn hslx (h s l)
-            js-ffi.contract/expect-number |Color.toNumber $ .!toNumber $ js-cast
-              calcit.js/new Color $ js-object (:h h) (:s s) (:l l) (:a 1)
-              , 'phlox.core/ColorHost
+            color->number $ calcit.js/new Color $ js-object (:h h) (:s s) (:l l) (:a 1)
           :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
         'image $ %{} 'CodeEntry (:doc |)
@@ -2500,16 +2610,17 @@
                   :interactive $ phlox.util/prop-bool-or options :interactive true
                   :backgroundAlpha $ phlox.util/prop-number-or options :background-alpha 1
                 pixi-app $ js-cast raw-app 'phlox.core/PixiAppHost
+                ticker-class $ js-cast PIXI/Ticker 'phlox.core/PixiTickerClassHost
               ffi-stop $ ffi-ticker pixi-app
-              ffi-stop $ js-cast (.-shared PIXI/Ticker) 'phlox.core/PixiTickerHost
-              ffi-stop $ js-cast (.-system PIXI/Ticker) 'phlox.core/PixiTickerHost
+              ffi-stop $ ticker-class :shared
+              ffi-stop $ ticker-class :system
               reset! *app $ Some pixi-app
               let
                   el $ ffi-view pixi-app
-                -> (js-cast js/document 'phlox.core/DocumentHost) ffi-document-body $ ffi-append-child el
+                -> (ffi-document) ffi-document-body $ ffi-append-child el
                 handle-drag-moving el
               -> pixi-app ffi-renderer ffi-plugins ffi-accessibility $ ffi-destroy
-              ffi-add-event-listener (js-cast js/window 'phlox.core/EventTargetHost) |resize $ fn (event)
+              ffi-add-event-listener (ffi-window-target) |resize $ fn (event)
                 -> pixi-app ffi-renderer $ ffi-resize (ffi-window-width) (ffi-window-height)
                 render-stage-for-viewer!
               , pixi-app
@@ -2547,9 +2658,13 @@
           :code $ quote $ defn line-segment->ops (pair)
             match pair
               (List pair0)
-                []
-                  g :move-to $ .unwrap $ nth pair0 0
-                  g :line-to $ .unwrap $ nth pair0 1
+                match (nth pair0 0)
+                  (:some p0)
+                    match (nth pair0 1)
+                      (:some p1)
+                        [] (g :move-to p0) (g :line-to p1)
+                      (:none) ([])
+                  (:none) ([])
               _ $ []
           :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
@@ -2593,11 +2708,10 @@
           :code $ quote $ defn mount-app! (app dispatch!)
             let
                 element-tree $ render-element app dispatch!
-              ffi-add-child
-                js-cast
-                  ffi-stage $ get-app
-                  , 'phlox.core/PixiContainerHost
+              .addChild
+                ffi-stage $ get-app
                 , element-tree
+              , &unit
           :examples $ []
           :schema $ quote $ Fn schema/PhloxElement schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
         'on-control-event $ %{} 'CodeEntry (:doc |)
@@ -2817,11 +2931,15 @@
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'rerender-app! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rerender-app! (app dispatch! options) (; js/console.log "|rerender tree" app @*tree-element)
-            update-children
-              [] $ [] 0 app
-              [] $ [] 0 $ .unwrap @*tree-element
-              ffi-stage $ get-app
-              , dispatch! options
+            match @*tree-element
+              (:some prev-tree)
+                update-children
+                  [] $ [] 0 app
+                  [] $ [] 0 prev-tree
+                  ffi-stage $ get-app
+                  , dispatch! options
+              (:none)
+                raise "|Phlox tree element not initialized before rerender-app!"
           :examples $ []
           :schema $ quote $ Fn schema/PhloxElement schema/PhloxDispatch (Map Tag schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
         'reset-stage-config! $ %{} 'CodeEntry (:doc |)
@@ -2899,13 +3017,15 @@
       :defs $ {}
         'assoc-state-path $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn assoc-state-path (tree path data)
-            if (empty? path) tree $ let
-                k $ .unwrap $ first path
-                rest-path $ rest path
-              if (empty? rest-path) (assoc tree k data)
+            match (first path)
+              (:none) tree
+              (:some k)
                 let
-                    branch $ phlox.util/prop-map-or tree k $ {}
-                  assoc tree k $ assoc-state-path branch rest-path data
+                    rest-path $ rest path
+                  if (empty? rest-path) (assoc tree k data)
+                    let
+                        branch $ phlox.util/prop-map-or tree k $ {}
+                      assoc tree k $ assoc-state-path branch rest-path data
           :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (List phlox.schema/PhloxChildKey) phlox.schema/PhloxPropValue
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
@@ -2995,7 +3115,7 @@
         'handle-keyboard-events $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-keyboard-events (*tree-element dispatch!)
             let
-                target $ js-cast js/window 'phlox.core/EventTargetHost
+                target $ phlox.core/ffi-window-target
                 handle! $ fn (kind event)
                   fn-type $ Fn Tag phlox.core/DomEventHost $ -> Unit
                   match @*tree-element
@@ -3012,7 +3132,7 @@
         'wrap-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn wrap-event (event)
             {}
-              :event $ js-cast event 'phlox.schema/PhloxHostObject
+              :event $ phlox.core/as-host-object event
               :key $ phlox.core/ffi-event-key event
               :key-code $ phlox.core/ffi-event-key-code event
               :ctrl? $ phlox.core/ffi-event-ctrl? event
@@ -3060,7 +3180,9 @@
       :defs $ {}
         'first-value $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn first-value (items)
-            .unwrap $ first items
+            match (first items)
+              (:some x) x
+              (:none) (raise "|Expected non-empty list in first-value")
           :examples $ []
           :schema $ quote $ Fn (List T) (-> T) (:generics T)
         'init-box-size $ %{} 'CodeEntry (:doc |)
@@ -3080,10 +3202,13 @@
             -> Unit
             :features :js-ffi
         'init-fill $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn init-fill (target color-option) (.!endFill target)
-            match color-option
-              (:some color) (.!beginFill target color)
-              (:none) &unit
+          :code $ quote $ defn init-fill (target color-option)
+            let
+                g $ phlox.core/as-pixi-graphics target
+              .endFill g
+              match color-option
+                (:some color) (.beginFill g color 1)
+                (:none) &unit
             , &unit
           :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
@@ -3122,10 +3247,11 @@
                 match (phlox.util/val->map raw-attr)
                   (:some attr)
                     phlox.core/ffi-geometry-add-attribute! geo (phlox.util/prop-string-or attr :id |)
-                      calcit.js/to-js-data $ phlox.util/prop-list-or attr :buffer $ []
+                      js-ffi.contract/expect-object |PIXI.Geometry.buffer $ calcit.js/to-js-data $ phlox.util/prop-list-or attr :buffer ([])
                       phlox.util/prop-number-or attr :size 0
                   (:none) &unit
-              phlox.core/ffi-geometry-add-index! geo $ calcit.js/to-js-data $ phlox.util/prop-list-or data :index ([])
+              phlox.core/ffi-geometry-add-index! geo $ js-ffi.contract/expect-object |PIXI.Geometry.index $ calcit.js/to-js-data
+                phlox.util/prop-list-or data :index $ []
               , geo
           :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> JsObject) (:features :js-ffi)
@@ -3143,14 +3269,18 @@
             let
                 vert $ phlox.util/prop-string-or data :vertex-source |
                 frag $ phlox.util/prop-string-or data :fragment-source |
-              js-ffi.contract/expect-object |PIXI.Shader.from $ match uniforms-option
-                (:some uniforms) (.!from PIXI/Shader vert frag uniforms)
-                (:none) (.!from PIXI/Shader vert frag)
+                shader-class $ js-cast PIXI/Shader 'phlox.core/PixiShaderClassHost
+              match uniforms-option
+                (:some uniforms) (.from shader-class vert frag uniforms)
+                (:none)
+                  .from shader-class vert frag $ assert-type nil $ JsNullish phlox.schema/PhloxHostObject
           :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxHostObject) (-> JsObject) (:features :js-ffi)
         'last-value $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn last-value (items)
-            .unwrap $ last items
+            match (last items)
+              (:some x) x
+              (:none) (raise "|Expected non-empty list in last-value")
           :examples $ []
           :schema $ quote $ Fn (List T) (-> T) (:generics T)
         'read-draw-mode-alias $ %{} 'CodeEntry
@@ -3175,10 +3305,8 @@
             :features :js-ffi
         'render-children $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-children (target children dispatch!)
-            let
-                container $ js-cast target 'phlox.core/PixiContainerHost
-              &doseq (pair children)
-                let[] (_k child) pair $ phlox.core/ffi-add-child container $ render-element child dispatch!
+            &doseq (pair children)
+              let[] (_k child) pair $ .addChild target $ render-element child dispatch!
             , &unit
           :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
@@ -3187,7 +3315,7 @@
         'render-circle $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-circle (element dispatch!)
             let
-                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
                 props $ :props element
               init-fill target $ phlox.util/prop-number props :fill
               init-line-style target $ phlox.util/prop-map props :line-style
@@ -3207,7 +3335,7 @@
         'render-container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-container (element dispatch!)
             let
-                target $ js-cast (calcit.js/new PIXI/Container) 'phlox.core/PixiDisplayHost
+                target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Container
                 props $ :props element
               render-children target (:children element) dispatch!
               init-position target $ phlox.util/prop-numbers props :position
@@ -3232,13 +3360,13 @@
               :image $ render-image node dispatch!
               _ $ do
                 println "|unknown tag:" $ :name node
-                js-cast (calcit.js/new PIXI/Container) 'phlox.core/PixiDisplayHost
+                phlox.core/as-pixi-display $ calcit.js/new PIXI/Container
           :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
         'render-graphics $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-graphics (element dispatch!)
             let
-                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
                 props $ :props element
               call-graphics-ops target $ phlox.util/prop-list-or props :ops $ []
               init-rotation target $ phlox.util/prop-number props :rotation
@@ -3257,9 +3385,9 @@
           :code $ quote $ defn render-image (element dispatch!)
             let
                 props $ :props element
-                target $ js-cast
-                  .!from PIXI/Sprite $ phlox.util/prop-string-or props :url |
-                  , 'phlox.core/PixiDisplayHost
+                target $ .from
+                  js-cast PIXI/Sprite $ quote phlox.core/PixiSpriteClassHost
+                  phlox.util/prop-string-or props :url |
               init-position target $ phlox.util/prop-numbers props :position
               init-scale target $ phlox.util/prop props :scale
               init-pivot target $ phlox.util/prop-numbers props :pivot
@@ -3286,9 +3414,11 @@
                   (:none) None
                 target $ match draw-mode-opt
                   (:some n)
-                    js-cast (calcit.js/new PIXI/Mesh geo shader nil n) 'phlox.core/PixiDisplayHost
+                    phlox.core/as-pixi-display $ calcit.js/new PIXI/Mesh geo shader
+                      assert-type nil $ JsNullish JsObject
+                      , n
                   (:none)
-                    js-cast (calcit.js/new PIXI/Mesh geo shader) 'phlox.core/PixiDisplayHost
+                    phlox.core/as-pixi-display $ calcit.js/new PIXI/Mesh geo shader
               init-position target $ phlox.util/prop-numbers props :position
               init-scale target $ phlox.util/prop props :scale
               init-pivot target $ phlox.util/prop-numbers props :pivot
@@ -3299,7 +3429,7 @@
               if
                 &= :center $ phlox.util/prop-tag-or props :align :left
                 phlox.core/ffi-set-anchor!
-                  phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
+                  phlox.core/ffi-anchor $ phlox.core/as-pixi-anchored target
                   , 0.5
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
@@ -3309,7 +3439,7 @@
         'render-rect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-rect (element dispatch!)
             let
-                target $ js-cast (calcit.js/new PIXI/Graphics) 'phlox.core/PixiDisplayHost
+                target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
                 props $ :props element
               init-fill target $ phlox.util/prop-number props :fill
               init-line-style target $ phlox.util/prop-map props :line-style
@@ -3332,9 +3462,7 @@
                 props $ :props element
                 style $ phlox.util/prop-map-or props :style $ {}
                 text-style $ calcit.js/new PIXI/TextStyle $ convert-line-style style
-                target $ js-cast
-                  calcit.js/new PIXI/Text (phlox.util/prop-string-or props :text |) text-style
-                  , 'phlox.core/PixiDisplayHost
+                target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Text (phlox.util/prop-string-or props :text |) text-style
               init-position target $ phlox.util/prop-numbers props :position
               init-scale target $ phlox.util/prop props :scale
               init-pivot target $ phlox.util/prop-numbers props :pivot
@@ -3344,7 +3472,7 @@
               if
                 &= :center $ phlox.util/prop-tag-or props :align :left
                 phlox.core/ffi-set-anchor!
-                  phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
+                  phlox.core/ffi-anchor $ phlox.core/as-pixi-anchored target
                   , 0.5
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
@@ -3406,7 +3534,6 @@
         'update-children $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-children (children-dict old-children-dict parent-container dispatch! options)
             let
-                container $ js-cast parent-container 'phlox.core/PixiContainerHost
                 old-keys $ map old-children-dict $ fn (pair)
                   let[] (k _el) pair k
                 new-keys $ map children-dict $ fn (pair)
@@ -3431,11 +3558,11 @@
                         recur (inc idx) (rest ops) (rest xs) (rest ys)
                     :add $ let[] (xk xel) (first-value xs)
                       when dev? $ assert "|check key" $ &= (:key op) xk
-                      .addChildAt container (render-element xel dispatch!) idx
+                      .addChildAt parent-container (render-element xel dispatch!) idx
                       recur (inc idx) (rest ops) (rest xs) ys
                     :remove $ let[] (yk _yel) (first-value ys)
                       when dev? $ assert "|check key" $ &= (:key op) yk
-                      .removeChildAt container idx
+                      .removeChildAt parent-container idx
                       recur idx (rest ops) xs $ rest ys
                     _ $ println "|Unknown op:" op
             , &unit
@@ -3457,7 +3584,7 @@
                 fill' $ phlox.util/prop-number props' :fill
               when
                 or (not= radius radius') (not= line-style line-style') (not= fill fill')
-                .!clear target
+                phlox.core/ffi-graphics-clear! target
                 init-fill target fill
                 init-line-style target line-style
                 draw-circle target radius
@@ -3501,24 +3628,22 @@
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi)
         'update-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-element (element old-element parent-element idx dispatch! options)
-            let
-                container $ js-cast parent-element 'phlox.core/PixiContainerHost
-              if
-                &= (:name element) (:name old-element)
-                let
-                    target $ js-cast (.getChildAt container idx) 'phlox.core/PixiDisplayHost
-                  match (:name element)
-                    :container $ update-container element old-element target
-                    :circle $ update-circle element old-element target dispatch!
-                    :rect $ update-rect element old-element target dispatch!
-                    :text $ update-text element old-element target
-                    :graphics $ update-graphics element old-element target dispatch!
-                    :mesh $ update-mesh element old-element target dispatch!
-                    :image $ update-image element old-element target dispatch!
-                    _ $ eprintln "|not implement yet for updating:" $ :name element
-                  update-children (:children element) (:children old-element) target dispatch! options
-                do (.removeChildAt container idx)
-                  .addChildAt container (render-element element dispatch!) idx
+            if
+              &= (:name element) (:name old-element)
+              let
+                  target $ .getChildAt parent-element idx
+                match (:name element)
+                  :container $ update-container element old-element target
+                  :circle $ update-circle element old-element target dispatch!
+                  :rect $ update-rect element old-element target dispatch!
+                  :text $ update-text element old-element target
+                  :graphics $ update-graphics element old-element target dispatch!
+                  :mesh $ update-mesh element old-element target dispatch!
+                  :image $ update-image element old-element target dispatch!
+                  _ $ eprintln "|not implement yet for updating:" $ :name element
+                update-children (:children element) (:children old-element) target dispatch! options
+              do (.removeChildAt parent-element idx)
+                .addChildAt parent-element (render-element element dispatch!) idx
             , &unit
           :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost Number phlox.schema/PhloxDispatch (Map Tag phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
@@ -3537,7 +3662,8 @@
               if
                 not= (filter-opts next-filters) (filter-opts prev-filters)
                 if (empty? next-filters)
-                  calcit.js/set! (.-filters target) nil
+                  calcit.js/set! (.-filters target)
+                    assert-type nil $ JsNullish JsObject
                   init-filters target $ Some next-filters
             , &unit
           :examples $ []
@@ -3568,7 +3694,7 @@
                 props' $ :props old-element
                 ops $ phlox.util/prop-list props :ops
                 ops' $ phlox.util/prop-list props' :ops
-              when (not= ops ops') (.!clear target)
+              when (not= ops ops') (phlox.core/ffi-graphics-clear! target)
                 call-graphics-ops target $ .unwrap-or ops $ []
               update-position target (phlox.util/prop-numbers props :position) (phlox.util/prop-numbers props' :position)
               update-scale target (phlox.util/prop props :scale) (phlox.util/prop props' :scale)
@@ -3650,7 +3776,7 @@
                 fill' $ phlox.util/prop-number props' :fill
               when
                 or (not= size size') (not= radius radius') (not= line-style line-style') (not= fill fill')
-                .!clear target
+                phlox.core/ffi-graphics-clear! target
                 init-fill target fill
                 init-line-style target line-style
                 draw-rect target size radius
@@ -3713,14 +3839,11 @@
               update-alpha target (phlox.util/prop-number props :alpha) (phlox.util/prop-number props' :alpha)
               if
                 not $ &= (phlox.util/prop-tag-or props :align :left) (phlox.util/prop-tag-or props' :align :left)
-                if
-                  &= :center $ phlox.util/prop-tag-or props :align :left
-                  phlox.core/ffi-set-anchor!
-                    phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
-                    , 0.5
-                  phlox.core/ffi-set-anchor!
-                    phlox.core/ffi-anchor $ js-cast target 'phlox.core/PixiAnchoredHost
-                    , 0
+                phlox.core/ffi-set-anchor!
+                  phlox.core/ffi-anchor $ phlox.core/as-pixi-anchored target
+                  if
+                    &= :center $ phlox.util/prop-tag-or props :align :left
+                    , 0.5 0
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
           :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost (-> Unit) (:features :io :js-ffi)
@@ -3736,99 +3859,101 @@
       :defs $ {}
         'call-graphics-ops $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn call-graphics-ops (target ops)
-            &doseq (pair ops)
-              match (phlox.util/val->list pair)
-                (:some command)
-                  match (first command)
-                    (:some raw-op)
-                      match (phlox.util/val->tag raw-op)
-                        (:some op)
-                          match op
-                            :end-fill $ .!endFill target
-                            :close-path $ .!closePath target
-                            :begin-hole $ .!beginHole target
-                            :end-hole $ .!endHole target
-                            _ $ match (.get command 1)
-                              (:some data)
-                                match op
-                                  :move-to $ match (phlox.util/val->numbers data)
-                                    (:some pt)
-                                      .!moveTo target
-                                        .unwrap-or (first pt) 0
-                                        .unwrap-or (last pt) 0
-                                    (:none) &unit
-                                  :line-to $ match (phlox.util/val->numbers data)
-                                    (:some pt)
-                                      .!lineTo target
-                                        .unwrap-or (first pt) 0
-                                        .unwrap-or (last pt) 0
-                                    (:none) &unit
-                                  :line-style $ init-line-style target $ phlox.util/val->map data
-                                  :begin-fill $ match (phlox.util/val->map data)
-                                    (:some m)
-                                      .!beginFill target (phlox.util/prop-number-or m :color 0) (phlox.util/prop-number-or m :alpha 1)
-                                    (:none) &unit
-                                  :arc $ match (phlox.util/val->map data)
-                                    (:some m)
-                                      let
-                                          center $ phlox.util/prop-numbers-or m :center $ [] 0 0
-                                          radian $ match (phlox.util/prop-numbers m :radian)
-                                            (:some r) r
-                                            (:none)
-                                              match (phlox.util/prop-numbers m :angle)
-                                                (:some ang) (map ang angle->radian)
-                                                (:none)
-                                                  do (js/console.warn "|Unknown arc" m) ([] 0 0)
-                                        .!arc target
-                                          .unwrap-or (first center) 0
-                                          .unwrap-or (last center) 0
-                                          phlox.util/prop-number-or m :radius 0
-                                          .unwrap-or (first radian) 0
-                                          .unwrap-or (last radian) 0
-                                          phlox.util/prop-bool-or m :anticlockwise? false
-                                    (:none) &unit
-                                  :arc-to $ match (phlox.util/val->map data)
-                                    (:some m)
-                                      let
-                                          p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
-                                          p2 $ phlox.util/prop-numbers-or m :p2 $ [] 0 0
-                                        .!arcTo target
-                                          .unwrap-or (first p1) 0
-                                          .unwrap-or (last p1) 0
-                                          .unwrap-or (first p2) 0
-                                          .unwrap-or (last p2) 0
-                                          phlox.util/prop-number-or m :radius 0
-                                    (:none) &unit
-                                  :bezier-to $ match (phlox.util/val->map data)
-                                    (:some m)
-                                      let
-                                          p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
-                                          p2 $ phlox.util/prop-numbers-or m :p2 $ [] 0 0
-                                          to-p $ phlox.util/prop-numbers-or m :to-p $ [] 0 0
-                                        .!bezierCurveTo target
-                                          .unwrap-or (first p1) 0
-                                          .unwrap-or (last p1) 0
-                                          .unwrap-or (first p2) 0
-                                          .unwrap-or (last p2) 0
-                                          .unwrap-or (first to-p) 0
-                                          .unwrap-or (last to-p) 0
-                                    (:none) &unit
-                                  :quadratic-to $ match (phlox.util/val->map data)
-                                    (:some m)
-                                      let
-                                          p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
-                                          to-p $ phlox.util/prop-numbers-or m :to-p $ [] 0 0
-                                        .!quadraticCurveTo target
-                                          .unwrap-or (first p1) 0
-                                          .unwrap-or (last p1) 0
-                                          .unwrap-or (first to-p) 0
-                                          .unwrap-or (last to-p) 0
-                                    (:none) &unit
-                                  _ $ js/console.warn "|not supported op:" op data
-                              (:none) &unit
-                        (:none) &unit
-                    (:none) &unit
-                (:none) &unit
+            let
+                g $ phlox.core/as-pixi-graphics target
+              &doseq (pair ops)
+                match (phlox.util/val->list pair)
+                  (:some command)
+                    match (first command)
+                      (:some raw-op)
+                        match (phlox.util/val->tag raw-op)
+                          (:some op)
+                            match op
+                              :end-fill $ .endFill g
+                              :close-path $ .closePath g
+                              :begin-hole $ .beginHole g
+                              :end-hole $ .endHole g
+                              _ $ match (.get command 1)
+                                (:some data)
+                                  match op
+                                    :move-to $ match (phlox.util/val->numbers data)
+                                      (:some pt)
+                                        .moveTo g
+                                          .unwrap-or (first pt) 0
+                                          .unwrap-or (last pt) 0
+                                      (:none) &unit
+                                    :line-to $ match (phlox.util/val->numbers data)
+                                      (:some pt)
+                                        .lineTo g
+                                          .unwrap-or (first pt) 0
+                                          .unwrap-or (last pt) 0
+                                      (:none) &unit
+                                    :line-style $ init-line-style target $ phlox.util/val->map data
+                                    :begin-fill $ match (phlox.util/val->map data)
+                                      (:some m)
+                                        .beginFill g (phlox.util/prop-number-or m :color 0) (phlox.util/prop-number-or m :alpha 1)
+                                      (:none) &unit
+                                    :arc $ match (phlox.util/val->map data)
+                                      (:some m)
+                                        let
+                                            center $ phlox.util/prop-numbers-or m :center $ [] 0 0
+                                            radian $ match (phlox.util/prop-numbers m :radian)
+                                              (:some r) r
+                                              (:none)
+                                                match (phlox.util/prop-numbers m :angle)
+                                                  (:some ang) (map ang angle->radian)
+                                                  (:none)
+                                                    do (js/console.warn "|Unknown arc" m) ([] 0 0)
+                                          .arc g
+                                            .unwrap-or (first center) 0
+                                            .unwrap-or (last center) 0
+                                            phlox.util/prop-number-or m :radius 0
+                                            .unwrap-or (first radian) 0
+                                            .unwrap-or (last radian) 0
+                                            phlox.util/prop-bool-or m :anticlockwise? false
+                                      (:none) &unit
+                                    :arc-to $ match (phlox.util/val->map data)
+                                      (:some m)
+                                        let
+                                            p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
+                                            p2 $ phlox.util/prop-numbers-or m :p2 $ [] 0 0
+                                          .arcTo g
+                                            .unwrap-or (first p1) 0
+                                            .unwrap-or (last p1) 0
+                                            .unwrap-or (first p2) 0
+                                            .unwrap-or (last p2) 0
+                                            phlox.util/prop-number-or m :radius 0
+                                      (:none) &unit
+                                    :bezier-to $ match (phlox.util/val->map data)
+                                      (:some m)
+                                        let
+                                            p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
+                                            p2 $ phlox.util/prop-numbers-or m :p2 $ [] 0 0
+                                            to-p $ phlox.util/prop-numbers-or m :to-p $ [] 0 0
+                                          .bezierCurveTo g
+                                            .unwrap-or (first p1) 0
+                                            .unwrap-or (last p1) 0
+                                            .unwrap-or (first p2) 0
+                                            .unwrap-or (last p2) 0
+                                            .unwrap-or (first to-p) 0
+                                            .unwrap-or (last to-p) 0
+                                      (:none) &unit
+                                    :quadratic-to $ match (phlox.util/val->map data)
+                                      (:some m)
+                                        let
+                                            p1 $ phlox.util/prop-numbers-or m :p1 $ [] 0 0
+                                            to-p $ phlox.util/prop-numbers-or m :to-p $ [] 0 0
+                                          .quadraticCurveTo g
+                                            .unwrap-or (first p1) 0
+                                            .unwrap-or (last p1) 0
+                                            .unwrap-or (first to-p) 0
+                                            .unwrap-or (last to-p) 0
+                                      (:none) &unit
+                                    _ $ js/console.warn "|not supported op:" op data
+                                (:none) &unit
+                          (:none) &unit
+                      (:none) &unit
+                  (:none) &unit
             , &unit
           :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (List phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi)
@@ -3836,7 +3961,7 @@
           :code $ quote $ defn draw-circle (target radius-option)
             match radius-option
               (:some n)
-                .!drawCircle target 0 0 $ use-number n
+                .drawCircle (phlox.core/as-pixi-graphics target) 0 0 $ use-number n
               (:none) (js/console.warn "|Unknown radius" radius-option)
             , &unit
           :examples $ []
@@ -3845,16 +3970,18 @@
           :code $ quote $ defn draw-rect (target size-option radius-option)
             match size-option
               (:some xs)
-                match radius-option
-                  (:some radius)
-                    .!drawRoundedRect target 0 0
-                      use-number $ .unwrap-or (first xs) 0
-                      use-number $ .unwrap-or (last xs) 0
-                      , radius
-                  (:none)
-                    .!drawRect target 0 0
-                      use-number $ .unwrap-or (first xs) 0
-                      use-number $ .unwrap-or (last xs) 0
+                let
+                    g $ phlox.core/as-pixi-graphics target
+                  match radius-option
+                    (:some radius)
+                      .drawRoundedRect g 0 0
+                        use-number $ .unwrap-or (first xs) 0
+                        use-number $ .unwrap-or (last xs) 0
+                        , radius
+                    (:none)
+                      .drawRect g 0 0
+                        use-number $ .unwrap-or (first xs) 0
+                        use-number $ .unwrap-or (last xs) 0
               (:none) (js/console.warn "|Unknown size" size-option)
             , &unit
           :examples $ []
@@ -3892,7 +4019,7 @@
                     pair $ to-pairs events
                     let[] (k raw-listener) pair $ match (phlox.util/val->fn raw-listener)
                       (:some listener)
-                        .!on target
+                        .on target
                           match k
                             (Tag t) (to-string t)
                             (String s) s
@@ -3900,7 +4027,7 @@
                             (Bool b) (str b)
                           fn (event)
                             fn-type $ Fn JsObject $ -> Unit
-                            listener (js-cast event 'phlox.schema/PhloxHostObject) dispatch!
+                            listener (phlox.core/as-host-object event) dispatch!
                       (:none) &unit
               (:none) &unit
             , &unit
@@ -3912,12 +4039,13 @@
           :code $ quote $ defn init-line-style (target line-style-option)
             match line-style-option
               (:some line-style)
-                .!lineStyle target $ js-object
-                  :width $ use-number $ phlox.util/prop-number-or line-style :width 0
-                  :color $ use-number $ phlox.util/prop-number-or line-style :color 0
-                  :alpha $ phlox.util/prop-number-or line-style :alpha 1
-                  :join $ read-line-join $ phlox.util/prop-tag-or line-style :join :miter
-                  :cap $ read-line-cap $ phlox.util/prop-tag-or line-style :cap :butt
+                .lineStyle (phlox.core/as-pixi-graphics target)
+                  js-object
+                    :width $ use-number $ phlox.util/prop-number-or line-style :width 0
+                    :color $ use-number $ phlox.util/prop-number-or line-style :color 0
+                    :alpha $ use-number $ phlox.util/prop-number-or line-style :alpha 1
+                    :join $ read-line-join $ phlox.util/prop-tag-or line-style :join :miter
+                    :cap $ read-line-cap $ phlox.util/prop-tag-or line-style :cap :butt
               (:none) &unit
             , &unit
           :examples $ []
@@ -3960,22 +4088,26 @@
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
         'read-line-cap $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn read-line-cap (x)
-            match x
-              :butt $ .-BUTT PIXI/LINE_CAP
-              :round $ .-ROUND PIXI/LINE_CAP
-              :square $ .-SQUARE PIXI/LINE_CAP
-              _ $ do (println "|unknown line-cap:" x) (.-BUTT PIXI/LINE_CAP)
+            let
+                line-cap $ js-cast PIXI/LINE_CAP 'phlox.core/PixiLineCapHost
+              match x
+                :butt $ line-cap :BUTT
+                :round $ line-cap :ROUND
+                :square $ line-cap :SQUARE
+                _ $ do (println "|unknown line-cap:" x) (line-cap :BUTT)
           :examples $ []
           :schema $ quote $ Fn Tag
             -> $ JsNullish JsObject
             :features :io :js-ffi
         'read-line-join $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn read-line-join (x)
-            match x
-              :bevel $ .-BEVEL PIXI/LINE_JOIN
-              :miter $ .-MITER PIXI/LINE_JOIN
-              :round $ .-ROUND PIXI/LINE_JOIN
-              _ $ do (println "|unknown line-join value:" x) (.-MITER PIXI/LINE_JOIN)
+            let
+                line-join $ js-cast PIXI/LINE_JOIN 'phlox.core/PixiLineJoinHost
+              match x
+                :bevel $ line-join :BEVEL
+                :miter $ line-join :MITER
+                :round $ line-join :ROUND
+                _ $ do (println "|unknown line-join value:" x) (line-join :MITER)
           :examples $ []
           :schema $ quote $ Fn Tag
             -> $ JsNullish JsObject
@@ -4004,7 +4136,7 @@
               (:some old-events)
                 &doseq
                   k $ keys old-events
-                  .!off target $ match k
+                  .off target $ match k
                     (Tag t) (to-string t)
                     (String s) s
                     (Number n) (str n)
@@ -4017,7 +4149,7 @@
                     pair $ to-pairs events
                     let[] (k raw-listener) pair $ match (phlox.util/val->fn raw-listener)
                       (:some listener)
-                        .!on target
+                        .on target
                           match k
                             (Tag t) (to-string t)
                             (String s) s
@@ -4025,7 +4157,7 @@
                             (Bool b) (str b)
                           fn (event)
                             fn-type $ Fn JsObject $ -> Unit
-                            listener (js-cast event 'phlox.schema/PhloxHostObject) dispatch!
+                            listener (phlox.core/as-host-object event) dispatch!
                       (:none) &unit
                   calcit.js/set! (.-buttonMode target) true
                   calcit.js/set! (.-eventMode target) |dynamic
@@ -4209,10 +4341,25 @@
             -> $ Option schema/PhloxPropValue
         'camel-case $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn camel-case (x)
-            js-ffi.contract/expect-string |String.replace $ .!replace x (calcit.js/new js/RegExp |-[a-z])
-              fn (matched idx full-text)
-                fn-type $ Fn String Number String $ -> String
-                js-ffi.contract/expect-string |String.toUpperCase $ .!toUpperCase $ .unwrap-or (nth matched 1) |
+            let
+                parts $ split x |-
+              match (first parts)
+                (:none) |
+                (:some head)
+                  loop
+                      xs $ rest parts
+                      acc head
+                    match (first xs)
+                      (:none) acc
+                      (:some part)
+                        let
+                            next-acc $ match (nth part 0)
+                              (:none) (str acc |-)
+                              (:some ch)
+                                str acc
+                                  .to-upper-case $ js-string ch
+                                  &str:slice part 1
+                          recur (rest xs) next-acc
           :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
         'canvas-center! $ %{} 'CodeEntry (:doc |)
@@ -4227,58 +4374,64 @@
         'convert-line-style $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn convert-line-style (props)
             let
-                obj $ js-object
-              &doseq
-                pair $ to-pairs props
-                let[] (k v) pair $ let
-                    key-name $ camel-case $ match k
-                      (Tag t) (to-string t)
-                      (String s) s
-                      (Number n) (str n)
-                      (Bool b) (str b)
-                  match k
-                    (Tag t)
-                      if (&= t :fill-gradient-type)
-                        match v
-                          (Tag gv)
-                            match gv
-                              :h $ calcit.js/aset obj key-name $ .-LINEAR_HORIZONTAL PIXI/TEXT_GRADIENT
-                              :horizontal $ calcit.js/aset obj key-name $ .-LINEAR_HORIZONTAL PIXI/TEXT_GRADIENT
-                              :v $ calcit.js/aset obj key-name $ .-LINEAR_VERTICAL PIXI/TEXT_GRADIENT
-                              :vertical $ calcit.js/aset obj key-name $ .-LINEAR_VERTICAL PIXI/TEXT_GRADIENT
-                              _ $ println "|unknown gradient type:" gv
-                          _ $ println "|unknown gradient type:" v
-                        match v
-                          (Tag vt)
-                            calcit.js/aset obj key-name $ to-string vt
-                          (String s) (calcit.js/aset obj key-name s)
-                          (Number n) (calcit.js/aset obj key-name n)
-                          (Bool b) (calcit.js/aset obj key-name b)
-                          (List xs)
-                            calcit.js/aset obj key-name $ calcit.js/to-js-data xs
-                          _ $ println "|Unknown style value:" v
-                    _ $ match v
-                      (Tag vt)
-                        calcit.js/aset obj key-name $ to-string vt
-                      (String s) (calcit.js/aset obj key-name s)
-                      (Number n) (calcit.js/aset obj key-name n)
-                      (Bool b) (calcit.js/aset obj key-name b)
-                      (List xs)
-                        calcit.js/aset obj key-name $ calcit.js/to-js-data xs
-                      _ $ println "|Unknown style value:" v
-              , obj
+                gradient $ js-cast PIXI/TEXT_GRADIENT 'phlox.core/PixiTextGradientHost
+                entries $ loop
+                    xs $ .to-list $ to-pairs props
+                    acc $ assert-type ({}) (Map String schema/PhloxPropValue)
+                  match (first xs)
+                    (:none) acc
+                    (:some pair)
+                      let[] (k v) pair $ let
+                          key-name $ camel-case $ match k
+                            (Tag t) (to-string t)
+                            (String s) s
+                            (Number n) (str n)
+                            (Bool b) (str b)
+                          next-acc $ match k
+                            (Tag t)
+                              if (&= t :fill-gradient-type)
+                                match v
+                                  (Tag gv)
+                                    match gv
+                                      :h $ assoc acc key-name $ gradient :LINEAR_HORIZONTAL
+                                      :horizontal $ assoc acc key-name $ gradient :LINEAR_HORIZONTAL
+                                      :v $ assoc acc key-name $ gradient :LINEAR_VERTICAL
+                                      :vertical $ assoc acc key-name $ gradient :LINEAR_VERTICAL
+                                      _ $ do (println "|unknown gradient type:" gv) acc
+                                  _ $ do (println "|unknown gradient type:" v) acc
+                                match v
+                                  (Tag vt)
+                                    assoc acc key-name $ to-string vt
+                                  (String s) (assoc acc key-name s)
+                                  (Number n) (assoc acc key-name n)
+                                  (Bool b) (assoc acc key-name b)
+                                  (List list-v) (assoc acc key-name list-v)
+                                  _ $ do (println "|Unknown style value:" v) acc
+                            _ $ match v
+                              (Tag vt)
+                                assoc acc key-name $ to-string vt
+                              (String s) (assoc acc key-name s)
+                              (Number n) (assoc acc key-name n)
+                              (Bool b) (assoc acc key-name b)
+                              (List list-v) (assoc acc key-name list-v)
+                              _ $ do (println "|Unknown style value:" v) acc
+                        recur (rest xs) next-acc
+              js-ffi.contract/expect-object |PIXI.TextStyle $ calcit.js/to-js-data entries
           :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) (-> JsObject) (:features :io :js-ffi)
         'detect-func-in-map? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn detect-func-in-map? (params)
-            if (empty? params) false $ let
-                p0 $ .unwrap $ first params
-              if
-                and (map? p0)
-                  any? (to-pairs p0)
-                    fn (pair)
-                      fn? $ .unwrap $ last pair
-                , true $ recur $ rest params
+            match (first params)
+              (:none) false
+              (:some p0)
+                if
+                  and (map? p0)
+                    any? (to-pairs p0)
+                      fn (pair)
+                        match (last pair)
+                          (:some v) (fn? v)
+                          (:none) false
+                  , true $ recur $ rest params
           :examples $ []
           :schema $ quote $ Fn (List T) (-> Bool) (:generics T) (:open :reflect)
         'element? $ %{} 'CodeEntry (:doc |)
@@ -4292,16 +4445,17 @@
                 xs pairs
                 acc $ assert-type ([])
                   List $ Tuple schema/PhloxChildKey schema/PhloxElement
-              if (empty? xs) acc $ let[] (k child)
-                .unwrap $ first xs
-                let
-                    next-acc $ match (as-element child)
-                      (:some el)
-                        let
-                            pair $ assert-type ([] k el) (Tuple schema/PhloxChildKey schema/PhloxElement)
-                          append acc pair
-                      (:none) acc
-                  recur (rest xs) next-acc
+              match (first xs)
+                (:none) acc
+                (:some item)
+                  let[] (k child) item $ let
+                      next-acc $ match (as-element child)
+                        (:some el)
+                          let
+                              pair $ assert-type ([] k el) (Tuple schema/PhloxChildKey schema/PhloxElement)
+                            append acc pair
+                        (:none) acc
+                    recur (rest xs) next-acc
           :examples $ []
           :schema $ quote $ Fn
             List $ Tuple schema/PhloxChildKey schema/PhloxChild
@@ -4313,15 +4467,17 @@
                 xs children
                 acc $ assert-type ([])
                   List $ Tuple schema/PhloxChildKey schema/PhloxElement
-              if (empty? xs) acc $ let
-                  child $ .unwrap $ first xs
-                  next-acc $ match (as-element child)
-                    (:some el)
-                      let
-                          pair $ assert-type ([] idx el) (Tuple schema/PhloxChildKey schema/PhloxElement)
-                        append acc pair
-                    (:none) acc
-                recur (inc idx) (rest xs) next-acc
+              match (first xs)
+                (:none) acc
+                (:some child)
+                  let
+                      next-acc $ match (as-element child)
+                        (:some el)
+                          let
+                              pair $ assert-type ([] idx el) (Tuple schema/PhloxChildKey schema/PhloxElement)
+                            append acc pair
+                        (:none) acc
+                    recur (inc idx) (rest xs) next-acc
           :examples $ []
           :schema $ quote $ Fn (List schema/PhloxChild)
             -> $ List $ Tuple schema/PhloxChildKey schema/PhloxElement
@@ -4340,7 +4496,7 @@
                   (:some ctx) ctx
                   (:none)
                     let
-                        doc $ js-cast js/document 'phlox.core/DocumentHost
+                        doc $ phlox.core/ffi-document
                         el $ js-cast (phlox.core/ffi-create-element doc |canvas) 'phlox.core/CanvasHost
                         created $ js-cast (phlox.core/ffi-get-context el |2d) 'phlox.core/CanvasContextHost
                       reset! *ctx-instance $ Some created
@@ -4493,7 +4649,9 @@
         'remove-nil-values $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn remove-nil-values (dict)
             -> dict $ filter $ fn (pair)
-              non-nil? $ .unwrap $ last pair
+              match (last pair)
+                (:some v) (non-nil? v)
+                (:none) false
           :examples $ []
           :schema $ quote $ Fn
             List $ List T
@@ -4670,38 +4828,30 @@
             :generics K
         'find-minimal-ops $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn find-minimal-ops (state xs ys)
-            cond
-                and (empty? xs) (empty? ys)
-                , state
-              (empty? xs)
-                recur
-                  append-op state :add
-                    .unwrap $ first ys
-                    , 1
-                  , xs $ rest ys
-              (empty? ys)
-                recur
-                  append-op state :remove
-                    .unwrap $ first xs
-                    , 1
-                  rest xs
-                  , ys
-              true $ let
-                  x0 $ .unwrap $ first xs
-                  y0 $ .unwrap $ first ys
-                cond
-                    identical? x0 y0
-                    recur (append-op state :remains x0 0) (rest xs) (rest ys)
-                  (not (any? ys (fn (y) (identical? x0 y))))
-                    recur (append-op state :remove x0 1) (rest xs) ys
-                  (not (any? xs (fn (x) (identical? y0 x))))
+            match (first xs)
+              (:none)
+                match (first ys)
+                  (:none) state
+                  (:some y0)
                     recur (append-op state :add y0 1) xs $ rest ys
-                  true $ let
-                      solution-a $ find-minimal-ops (append-op state :remove x0 1) (rest xs) ys
-                      solution-b $ find-minimal-ops (append-op state :add y0 1) xs $ rest ys
-                    if
-                      <= (:step solution-a) (:step solution-b)
-                      , solution-a solution-b
+              (:some x0)
+                match (first ys)
+                  (:none)
+                    recur (append-op state :remove x0 1) (rest xs) ys
+                  (:some y0)
+                    cond
+                        identical? x0 y0
+                        recur (append-op state :remains x0 0) (rest xs) (rest ys)
+                      (not (any? ys (fn (y) (identical? x0 y))))
+                        recur (append-op state :remove x0 1) (rest xs) ys
+                      (not (any? xs (fn (x) (identical? y0 x))))
+                        recur (append-op state :add y0 1) xs $ rest ys
+                      true $ let
+                          solution-a $ find-minimal-ops (append-op state :remove x0 1) (rest xs) ys
+                          solution-b $ find-minimal-ops (append-op state :add y0 1) xs $ rest ys
+                        if
+                          <= (:step solution-a) (:step solution-b)
+                          , solution-a solution-b
           :examples $ []
           :schema $ quote $ Fn (LcsState K) (List K) (List K)
             -> $ LcsState K
