@@ -3,14 +3,12 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |phlox
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'phlox.app.main/main!) (:mode :js) (:reload-fn 'phlox.app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'phlox.app.main/main!) (:mode :js) (:reload-fn 'phlox.app.main/reload!) (:target :browser)
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'phlox.app.comp.drafts $ %{} 'FileEntry
       :defs $ {} $ 'comp-drafts
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn comp-drafts (x)
             container
               {}
@@ -101,14 +99,13 @@
                   fn (e d!)
                     fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     println "|click on image"
-          :examples $ []
           :schema $ quote $ Fn Number (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.comp.drafts
-          :require $ phlox.core :refer $ g hslx hclx rect circle text container graphics create-list image
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.comp.drafts $ :require
+          phlox.core :refer $ g hslx hclx rect circle text container graphics create-list image
     'phlox.app.comp.keyboard $ %{} 'FileEntry
       :defs $ {} $ 'comp-keyboard
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn comp-keyboard (on? counted)
             let
                 kb-events $ if on?
@@ -137,14 +134,13 @@
                   :style $ {} (:font-size 16)
                     :fill $ hslx 0 0 100
                   :on-keyboard kb-events
-          :examples $ []
           :schema $ quote $ Fn Bool Number (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.comp.keyboard
-          :require $ phlox.core :refer $ g hslx rect circle text container graphics create-list
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.comp.keyboard $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list
     'phlox.app.comp.slider-demo $ %{} 'FileEntry
       :defs $ {}
-        'comp-slider-demo $ %{} 'CodeEntry (:doc |)
+        'comp-slider-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-slider-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -199,9 +195,8 @@
                       d! cursor $ assoc state :f value
                     :title "|max 10"
                     :max 10
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-slider-point-demo $ %{} 'CodeEntry (:doc |)
+        'comp-slider-point-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-slider-point-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -252,9 +247,8 @@
                     :on-change $ phlox.core/on-fn $ fn (value d!)
                       d! cursor $ assoc state :f value
                     :max 10
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-spin-slider-demo $ %{} 'CodeEntry (:doc |)
+        'comp-spin-slider-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-spin-slider-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -273,20 +267,17 @@
                     :on-move $ phlox.core/on-fn $ fn (pos d!)
                       d! cursor $ assoc state :pos pos
                     :label |dgemo
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.comp.slider-demo
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list >>
-            phlox.comp.slider :refer $ comp-slider comp-slider-point comp-spin-slider
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.comp.slider-demo $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list >>
+          phlox.comp.slider :refer $ comp-slider comp-slider-point comp-spin-slider
     'phlox.app.container $ %{} 'FileEntry
       :defs $ {}
-        'TabField $ %{} 'CodeEntry (:doc |)
+        'TabField $ %{} 'CodeEntry
           :code $ quote $ defunion TabField Tag String
-          :examples $ []
           :schema $ quote UnionDef
-        'comp-arrows-demo $ %{} 'CodeEntry (:doc |)
+        'comp-arrows-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-arrows-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -307,9 +298,8 @@
                             to $ .unwrap-or (nth xs 1) ([] 200 200)
                           d! cursor $ assoc (assoc state :from from) :to to
                       (:none) &unit
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-buttons $ %{} 'CodeEntry (:doc |)
+        'comp-buttons $ %{} 'CodeEntry
           :code $ quote $ defn comp-buttons ()
             container
               {} $ :position $ [] 100 100
@@ -329,9 +319,8 @@
                 :on-pointertap $ fn (e d!)
                   fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                   println |clicked
-          :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defn comp-container (store)
             let
                 states $ phlox.util/prop-map-or store :states $ {}
@@ -367,9 +356,8 @@
                   :position $ [] 0 0
                   :radius 10
                   :fill 0xffffff
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-curves $ %{} 'CodeEntry (:doc |)
+        'comp-curves $ %{} 'CodeEntry
           :code $ quote $ defn comp-curves ()
             container ({})
               graphics $ {} $ :ops
@@ -443,9 +431,8 @@
                       []
                         + (* 8 idx) 10
                         , 80
-          :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :js-ffi)
-        'comp-gradients $ %{} 'CodeEntry (:doc |)
+        'comp-gradients $ %{} 'CodeEntry
           :code $ quote $ defn comp-gradients ()
             container ({})
               text $ {} (:text "|long long text")
@@ -461,9 +448,8 @@
               text $ {} (:text "|long long text")
                 :position $ [] 120 120
                 :style $ {} $ :fill (hslx 20 90 60)
-          :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :js-ffi)
-        'comp-grids $ %{} 'CodeEntry (:doc |)
+        'comp-grids $ %{} 'CodeEntry
           :code $ quote $ defn comp-grids () (echo "|calculating grids")
             container ({})
               create-list :container
@@ -479,9 +465,8 @@
                           fn (e d!)
                             fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                             println |hover: x y
-          :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :io :js-ffi)
-        'comp-mesh-demo $ %{} 'CodeEntry (:doc |)
+        'comp-mesh-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-mesh-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -541,9 +526,8 @@
                     :position $ [] 300 -40
                     :on-change $ phlox.core/on-fn $ fn (value d!)
                       d! cursor $ assoc state :zoom value
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-messages-demo $ %{} 'CodeEntry (:doc |)
+        'comp-messages-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-messages-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -580,9 +564,8 @@
                           let
                               item $ .unwrap-or (phlox.util/val->map raw-item) ({})
                             identical? (phlox.util/prop-string-or item :id |) clicked-id
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-points-demo $ %{} 'CodeEntry (:doc |)
+        'comp-points-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-points-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -627,9 +610,8 @@
                     :hide-text? true
                     :on-change $ phlox.core/on-fn $ fn (position d!)
                       d! cursor $ assoc state :p5 position
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-shadow-demo $ %{} 'CodeEntry (:doc |)
+        'comp-shadow-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-shadow-demo ()
             container
               {} $ :position $ canvas-center!
@@ -646,9 +628,8 @@
                     :alpha 1
                     :quality 4
                     :blur 6
-          :examples $ []
           :schema $ quote $ Fn (-> phlox.schema/PhloxElement) (:features :js-ffi)
-        'comp-switch-demo $ %{} 'CodeEntry (:doc |)
+        'comp-switch-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-switch-demo (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -666,9 +647,8 @@
                   :title "|Custom title"
                   :on-change $ phlox.core/on-fn $ fn (value d!)
                     d! cursor $ assoc state :value value
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-text-input $ %{} 'CodeEntry (:doc |)
+        'comp-text-input $ %{} 'CodeEntry
           :code $ quote $ defn comp-text-input (states)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -715,72 +695,64 @@
                     :position $ [] 6 4
                     :style $ {} (:font-size 14)
                       :fill $ hslx 0 0 80
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'grid-row $ %{} 'CodeEntry (:doc |)
+        'grid-row $ %{} 'CodeEntry
           :code $ quote $ defn grid-row (x)
             -> (range 40)
               map $ fn (y) ([] x y)
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List $ List Number
-        'inline-file $ %{} 'CodeEntry (:doc |)
+        'inline-file $ %{} 'CodeEntry
           :code $ quote $ defmacro inline-file (name)
             let
                 path $ str |assets/ name
               quasiquote $ include-text ~path
-          :examples $ []
           :schema $ quote $ Macro (Expr String)
             -> $ Expr String
-        'load-sample-texture $ %{} 'CodeEntry (:doc |)
+        'load-sample-texture $ %{} 'CodeEntry
           :code $ quote $ defn load-sample-texture ()
             .from
               js-cast PIXI/Texture $ quote phlox.core/PixiTextureClassHost
               , |https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/1a2af589827261.5e022908ed0b1.jpg
-          :examples $ []
           :schema $ quote $ Fn
             -> $ JsNullish JsObject
             :features :js-ffi
-        'sample-texture $ %{} 'CodeEntry (:doc |)
+        'sample-texture $ %{} 'CodeEntry
           :code $ quote $ def sample-texture (load-sample-texture)
-          :examples $ []
           :schema $ quote $ JsNullish JsObject
-        'tabs $ %{} 'CodeEntry (:doc |)
+        'tabs $ %{} 'CodeEntry
           :code $ quote $ def tabs
             [] ([] :drafts |Drafts) ([] :grids |Grids) ([] :curves |Curves) ([] :gradients |Gradients) ([] :keyboard |Keyboard) ([] :slider |Slider) ([] :buttons |Buttons) ([] :points |Points) ([] :switch |Switch) ([] :input |Input) ([] :messages |Messages) ([] :slider-point "|Slider Point") ([] :spin-slider "|Spin Slider") ([] :arrows |Arrows) ([] :shadow |Shadow) ([] :mesh |Mesh)
-          :examples $ []
           :schema $ quote $ List (Tuple Tag String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.container
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list polyline >> line-segments mesh group
-            phlox.app.comp.drafts :refer $ comp-drafts
-            phlox.app.comp.keyboard :refer $ comp-keyboard
-            phlox.comp.button :refer $ comp-button
-            phlox.comp.drag-point :refer $ comp-drag-point
-            phlox.comp.switch :refer $ comp-switch
-            phlox.comp.slider :refer $ comp-slider-point
-            phlox.app.comp.slider-demo :refer $ comp-slider-demo comp-slider-point-demo comp-spin-slider-demo
-            phlox.input :refer $ request-text!
-            phlox.comp.messages :refer $ comp-messages
-            |nanoid :refer $ nanoid
-            phlox.util.styles :refer $ font-code
-            phlox.comp.arrow :refer $ comp-arrow
-            phlox.complex :refer $ polar-point
-            phlox.util :refer $ canvas-center!
-            |@pixi/filter-drop-shadow :refer $ DropShadowFilter
-            |pixi.js :as PIXI
-            phlox.comp.tabs :refer $ comp-tabs
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.container $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list polyline >> line-segments mesh group
+          phlox.app.comp.drafts :refer $ comp-drafts
+          phlox.app.comp.keyboard :refer $ comp-keyboard
+          phlox.comp.button :refer $ comp-button
+          phlox.comp.drag-point :refer $ comp-drag-point
+          phlox.comp.switch :refer $ comp-switch
+          phlox.comp.slider :refer $ comp-slider-point
+          phlox.app.comp.slider-demo :refer $ comp-slider-demo comp-slider-point-demo comp-spin-slider-demo
+          phlox.input :refer $ request-text!
+          phlox.comp.messages :refer $ comp-messages
+          |nanoid :refer $ nanoid
+          phlox.util.styles :refer $ font-code
+          phlox.comp.arrow :refer $ comp-arrow
+          phlox.complex :refer $ polar-point
+          phlox.util :refer $ canvas-center!
+          |@pixi/filter-drop-shadow :refer $ DropShadowFilter
+          |pixi.js :as PIXI
+          phlox.comp.tabs :refer $ comp-tabs
     'phlox.app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store
             {} (:tab :mesh) (:x 0) (:keyboard-on? false) (:counted 0)
               :states $ {}
               :cursor $ []
-          :examples $ []
           :schema $ quote $ Ref (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue)
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             when
               and dev? $ match op
@@ -794,9 +766,8 @@
               reset! *store $ updater @*store op op-id op-time
               render-app!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             if dev? $ calcit.js/load-console-formatter!
             let
@@ -808,9 +779,8 @@
             render-app!
             when true (render-control!) (start-control-loop! 8 on-control-event)
             println "|App Started"
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-phlox-caches!) (render-app!)
@@ -822,41 +792,37 @@
                   hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
                 hud-err! |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render! (comp-container @*store) dispatch! $ {}
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.main
-          :require (|pixi.js :as PIXI)
-            phlox.core :refer $ render! clear-phlox-caches! on-control-event
-            phlox.app.container :refer $ comp-container
-            phlox.app.schema :as schema
-            phlox.config :refer $ dev? mobile?
-            |nanoid :refer $ nanoid
-            phlox.app.updater :refer $ updater
-            |fontfaceobserver-es :default FontFaceObserver
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.main $ :require (|pixi.js :as PIXI)
+          phlox.core :refer $ render! clear-phlox-caches! on-control-event
+          phlox.app.container :refer $ comp-container
+          phlox.app.schema :as schema
+          phlox.config :refer $ dev? mobile?
+          |nanoid :refer $ nanoid
+          phlox.app.updater :refer $ updater
+          |fontfaceobserver-es :default FontFaceObserver
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
     'phlox.app.schema $ %{} 'FileEntry
       :defs $ {} $ 'store
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn store ()
             {} (:tab :mesh) (:x 0) (:keyboard-on? false) (:counted 0)
               :states $ {}
               :cursor $ []
-          :examples $ []
           :schema $ quote $ Fn
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.schema
     'phlox.app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:states cursor s-opt)
@@ -878,7 +844,6 @@
                       .unwrap-or (phlox.util/val->map d) store
                     (:none) store
                   _ $ do (eprintln "|unknown op" op) store
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) phlox.schema/PhloxOp String Number
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             :features :io
@@ -892,74 +857,60 @@
               assert= (Some 1) (get counted :counted)
               assert= (Some 1) (get incremented :x)
             :tags $ #{} :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.app.updater
-          :require $ phlox.cursor :refer $ update-states
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.app.updater $ :require
+          phlox.cursor :refer $ update-states
     'phlox.check $ %{} 'FileEntry
       :defs $ {}
-        'dev-check $ %{} 'CodeEntry (:doc |)
+        'dev-check $ %{} 'CodeEntry
           :code $ quote $ defmacro dev-check (data rule) (quasiquote &unit)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic)
             -> $ Expr Unit
-        'dev-check-message $ %{} 'CodeEntry (:doc |)
+        'dev-check-message $ %{} 'CodeEntry
           :code $ quote $ defmacro dev-check-message (message data rule) (quasiquote &unit)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic) (Expr Dynamic)
             -> $ Expr Unit
-        'lilac-circle $ %{} 'CodeEntry (:doc |)
+        'lilac-circle $ %{} 'CodeEntry
           :code $ quote $ def lilac-circle &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-color $ %{} 'CodeEntry (:doc |)
+        'lilac-color $ %{} 'CodeEntry
           :code $ quote $ def lilac-color &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-container $ %{} 'CodeEntry (:doc |)
+        'lilac-container $ %{} 'CodeEntry
           :code $ quote $ def lilac-container &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-event-map $ %{} 'CodeEntry (:doc |)
+        'lilac-event-map $ %{} 'CodeEntry
           :code $ quote $ def lilac-event-map &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-graphics $ %{} 'CodeEntry (:doc |)
+        'lilac-graphics $ %{} 'CodeEntry
           :code $ quote $ def lilac-graphics &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-line-segments $ %{} 'CodeEntry (:doc |)
+        'lilac-line-segments $ %{} 'CodeEntry
           :code $ quote $ def lilac-line-segments &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-line-style $ %{} 'CodeEntry (:doc |)
+        'lilac-line-style $ %{} 'CodeEntry
           :code $ quote $ def lilac-line-style &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-point $ %{} 'CodeEntry (:doc |)
+        'lilac-point $ %{} 'CodeEntry
           :code $ quote $ def lilac-point &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-polyline $ %{} 'CodeEntry (:doc |)
+        'lilac-polyline $ %{} 'CodeEntry
           :code $ quote $ def lilac-polyline &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-rect $ %{} 'CodeEntry (:doc |)
+        'lilac-rect $ %{} 'CodeEntry
           :code $ quote $ def lilac-rect &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-text $ %{} 'CodeEntry (:doc |)
+        'lilac-text $ %{} 'CodeEntry
           :code $ quote $ def lilac-text &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-text-style $ %{} 'CodeEntry (:doc |)
+        'lilac-text-style $ %{} 'CodeEntry
           :code $ quote $ def lilac-text-style &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.check
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.check
     'phlox.comp.arrow $ %{} 'FileEntry
       :defs $ {} $ 'comp-arrow
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn comp-arrow (states props)
             let
                 color $ phlox.util/prop-number-or props :color $ hslx 0 0 100
@@ -1005,19 +956,17 @@
                     g :line-to $ complex/add to arm-left
                     g :move-to to
                     g :line-to $ complex/add to arm-right
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.arrow
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list >>
-            phlox.check :refer $ lilac-event-map dev-check
-            phlox.complex :as complex
-            phlox.comp.drag-point :refer $ comp-drag-point
-            phlox.math :refer $ vec-length
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.arrow $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list >>
+          phlox.check :refer $ lilac-event-map dev-check
+          phlox.complex :as complex
+          phlox.comp.drag-point :refer $ comp-drag-point
+          phlox.math :refer $ vec-length
     'phlox.comp.button $ %{} 'FileEntry
       :defs $ {}
-        'comp-button $ %{} 'CodeEntry (:doc |)
+        'comp-button $ %{} 'CodeEntry
           :code $ quote $ defn comp-button (props) (dev-check props lilac-button)
             let
                 button-text $ phlox.util/prop-string-or props :text |BUTTON
@@ -1053,21 +1002,18 @@
                 text $ {} (:text button-text)
                   :position $ [] 8 8
                   :style $ {} (:fill color) (:font-size size) (:font-family font-family)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :js-ffi :state)
-        'lilac-button $ %{} 'CodeEntry (:doc |)
+        'lilac-button $ %{} 'CodeEntry
           :code $ quote $ def lilac-button &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.button
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list
-            phlox.util :refer $ measure-text-width!
-            phlox.check :refer $ lilac-event-map dev-check
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.button $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list
+          phlox.util :refer $ measure-text-width!
+          phlox.check :refer $ lilac-event-map dev-check
     'phlox.comp.drag-point $ %{} 'FileEntry
       :defs $ {}
-        'comp-drag-point $ %{} 'CodeEntry (:doc |)
+        'comp-drag-point $ %{} 'CodeEntry
           :code $ quote $ defn comp-drag-point (states props)
             dev-check (phlox.util/prop-cursor states) lilac-cursor
             dev-check props lilac-drag-point
@@ -1147,25 +1093,21 @@
                         :position $ [] -12 6
                         :style $ {} (:fill color) (:font-size 10) (:line-height 10) (:font-family "|Menlo, monospace") (:align :center)
                     , empty-pairs
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'lilac-cursor $ %{} 'CodeEntry (:doc |)
+        'lilac-cursor $ %{} 'CodeEntry
           :code $ quote $ def lilac-cursor &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-drag-point $ %{} 'CodeEntry (:doc |)
+        'lilac-drag-point $ %{} 'CodeEntry
           :code $ quote $ def lilac-drag-point &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.drag-point
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list
-            phlox.check :refer $ lilac-event-map dev-check
-            phlox.complex :as complex
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.drag-point $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list
+          phlox.check :refer $ lilac-event-map dev-check
+          phlox.complex :as complex
     'phlox.comp.messages $ %{} 'FileEntry
       :defs $ {}
-        'comp-messages $ %{} 'CodeEntry (:doc |)
+        'comp-messages $ %{} 'CodeEntry
           :code $ quote $ defn comp-messages (options) (dev-check options lilac-messages)
             let
                 messages $ phlox.util/prop-list-or options :messages $ []
@@ -1208,34 +1150,28 @@
                       :on-pointertap $ fn (e d!)
                         fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
                         on-pointertap raw-message d!
-          :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'lilac-message-list $ %{} 'CodeEntry (:doc |)
+        'lilac-message-list $ %{} 'CodeEntry
           :code $ quote $ def lilac-message-list &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-messages $ %{} 'CodeEntry (:doc |)
+        'lilac-messages $ %{} 'CodeEntry
           :code $ quote $ def lilac-messages &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.messages
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list
-            phlox.check :refer $ lilac-event-map dev-check lilac-point
-            phlox.comp.button :refer $ comp-button
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.messages $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list
+          phlox.check :refer $ lilac-event-map dev-check lilac-point
+          phlox.comp.button :refer $ comp-button
     'phlox.comp.slider $ %{} 'FileEntry
       :defs $ {}
-        '*prev-spin-point $ %{} 'CodeEntry (:doc |)
+        '*prev-spin-point $ %{} 'CodeEntry
           :code $ quote $ defref *prev-spin-point None
-          :examples $ []
           :schema $ quote $ Ref
             Option $ List Number
-        '*spin-pivot $ %{} 'CodeEntry (:doc |)
+        '*spin-pivot $ %{} 'CodeEntry
           :code $ quote $ defref *spin-pivot ([] 0 0)
-          :examples $ []
           :schema $ quote $ Ref (List Number)
-        'comp-slider $ %{} 'CodeEntry (:doc |)
+        'comp-slider $ %{} 'CodeEntry
           :code $ quote $ defn comp-slider (states props)
             dev-check (phlox.util/prop-cursor states) lilac-cursor
             dev-check props lilac-slider
@@ -1303,9 +1239,8 @@
                       :fill $ hslx 0 0 80
                       :font-size 13
                       :font-family "|Arial, sans-serif"
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-slider-point $ %{} 'CodeEntry (:doc |)
+        'comp-slider-point $ %{} 'CodeEntry
           :code $ quote $ defn comp-slider-point (states props)
             dev-check (phlox.util/prop-cursor states) lilac-cursor
             dev-check props lilac-slider-point
@@ -1360,9 +1295,8 @@
                     :text $ str $ &number:format value (if rounded? 0 4)
                     :position $ [] 20 3
                     :style $ {} (:fill color) (:font-size 10) (:font-family "|Menlo, monospace")
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'comp-spin-slider $ %{} 'CodeEntry (:doc |)
+        'comp-spin-slider $ %{} 'CodeEntry
           :code $ quote $ defn comp-spin-slider (states props)
             let
                 cursor $ phlox.util/prop-cursor states
@@ -1451,32 +1385,27 @@
                         :style $ {} (:fill color) (:font-size 13) (:font-family "|Josefin Sans, sans-serif")
                     (:none)
                       container $ {}
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'lilac-cursor $ %{} 'CodeEntry (:doc |)
+        'lilac-cursor $ %{} 'CodeEntry
           :code $ quote $ def lilac-cursor &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-slider $ %{} 'CodeEntry (:doc |)
+        'lilac-slider $ %{} 'CodeEntry
           :code $ quote $ def lilac-slider &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-slider-point $ %{} 'CodeEntry (:doc |)
+        'lilac-slider-point $ %{} 'CodeEntry
           :code $ quote $ def lilac-slider-point &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.slider
-          :require
-            phlox.core :refer $ g >> hslx rect circle text container graphics create-list
-            phlox.check :refer $ lilac-event-map dev-check
-            phlox.math :refer $ vec-length bound-x
-            phlox.complex :refer $ rebase
-            phlox.complex :as complex
-            phlox.comp.drag-point :refer $ comp-drag-point
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.slider $ :require
+          phlox.core :refer $ g >> hslx rect circle text container graphics create-list
+          phlox.check :refer $ lilac-event-map dev-check
+          phlox.math :refer $ vec-length bound-x
+          phlox.complex :refer $ rebase
+          phlox.complex :as complex
+          phlox.comp.drag-point :refer $ comp-drag-point
     'phlox.comp.switch $ %{} 'FileEntry
       :defs $ {}
-        'comp-switch $ %{} 'CodeEntry (:doc |)
+        'comp-switch $ %{} 'CodeEntry
           :code $ quote $ defn comp-switch (props) (dev-check props lilac-switch)
             let
                 value $ phlox.util/prop-bool-or props :value false
@@ -1512,20 +1441,17 @@
                     :font-size 13
                     :font-family "|Arial, sans-serif"
                   :alpha 1
-          :examples $ []
           :schema $ quote $ Fn (Map Tag phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
-        'lilac-switch $ %{} 'CodeEntry (:doc |)
+        'lilac-switch $ %{} 'CodeEntry
           :code $ quote $ def lilac-switch &unit
-          :examples $ []
           :schema $ quote Unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.switch
-          :require
-            phlox.core :refer $ g hslx rect circle text container graphics create-list
-            phlox.check :refer $ lilac-event-map dev-check lilac-point
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.switch $ :require
+          phlox.core :refer $ g hslx rect circle text container graphics create-list
+          phlox.check :refer $ lilac-event-map dev-check lilac-point
     'phlox.comp.tabs $ %{} 'FileEntry
       :defs $ {} $ 'comp-tabs
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn comp-tabs (tabs selected options on-select)
             let
                 step $ phlox.util/prop-number-or options :step 36
@@ -1550,33 +1476,29 @@
                         :font-size 20
                         :font-family font-family
                       :position $ [] 10 2
-          :examples $ []
           :schema $ quote $ Fn
             List $ Tuple Tag String
             , Tag (Map Tag phlox.schema/PhloxPropValue)
               Fn Tag phlox.schema/PhloxDispatch $ -> Unit
               -> phlox.schema/PhloxElement
               :features :io :js-ffi :state
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.comp.tabs
-          :require
-            phlox.core :refer $ g hslx hsluvx rect circle text container graphics create-list
-            phlox.check :refer $ lilac-event-map dev-check lilac-point
-            phlox.complex :as complex
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.comp.tabs $ :require
+          phlox.core :refer $ g hslx hsluvx rect circle text container graphics create-list
+          phlox.check :refer $ lilac-event-map dev-check lilac-point
+          phlox.complex :as complex
     'phlox.complex $ %{} 'FileEntry
       :defs $ {}
-        'add $ %{} 'CodeEntry (:doc |)
+        'add $ %{} 'CodeEntry
           :code $ quote $ defn add (p1 p2)
             let[] (a b) p1 $ let[] (x y) p2 $ [] (+ a x) (+ b y)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'conjugate $ %{} 'CodeEntry (:doc |)
+        'conjugate $ %{} 'CodeEntry
           :code $ quote $ defn conjugate (pair) (update pair 1 negate)
-          :examples $ []
           :schema $ quote $ Fn (List Number)
             -> $ List Number
-        'divide-by $ %{} 'CodeEntry (:doc |)
+        'divide-by $ %{} 'CodeEntry
           :code $ quote $ defn divide-by (point x)
             []
               /
@@ -1585,130 +1507,110 @@
               /
                 .unwrap-or (last point) 0
                 , x
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number
             -> $ List Number
-        'minus $ %{} 'CodeEntry (:doc |)
+        'minus $ %{} 'CodeEntry
           :code $ quote $ defn minus (v1 v2)
             let[] (a b) v1 $ let[] (x y) v2 $ [] (- a x) (- b y)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'polar-point $ %{} 'CodeEntry (:doc |)
+        'polar-point $ %{} 'CodeEntry
           :code $ quote $ defn polar-point (angle r)
             []
               * r $ phlox.core/ffi-cos angle
               * r $ phlox.core/ffi-sin angle
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List Number
-        'rand-point $ %{} 'CodeEntry (:doc |)
+        'rand-point $ %{} 'CodeEntry
           :code $ quote $ defmacro rand-point (n & xs)
             quasiquote $ phlox.complex/rand-point-list ~n $ [] ~@xs
-          :examples $ []
           :schema $ quote $ Macro (Expr Number)
             & $ Expr Number
             -> $ Expr $ List Number
-        'rand-point-list $ %{} 'CodeEntry (:doc |)
+        'rand-point-list $ %{} 'CodeEntry
           :code $ quote $ defn rand-point-list (n xs)
             let
                 m0 $ .unwrap-or (first xs) n
               []
                 - n $ floor $ * (random) (* 2 n)
                 - m0 $ floor $ * (random) (* 2 m0)
-          :examples $ []
           :schema $ quote $ Fn Number (List Number)
             -> $ List Number
             :features :js-ffi
-        'rebase $ %{} 'CodeEntry (:doc |)
+        'rebase $ %{} 'CodeEntry
           :code $ quote $ defn rebase (value base) "|complex number division, renamed since naming collision"
             let[] (x y) value $ let[] (a b) base $ let
                 inverted $ / 1 $ + (* a a) (* b b)
               []
                 * inverted $ + (* x a) (* y b)
                 * inverted $ - (* y a) (* x b)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'scale $ %{} 'CodeEntry (:doc |)
+        'scale $ %{} 'CodeEntry
           :code $ quote $ defn scale (pair v)
             map pair $ fn (x) (* v x)
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number
             -> $ List Number
-        'times $ %{} 'CodeEntry (:doc |)
+        'times $ %{} 'CodeEntry
           :code $ quote $ defn times (v1 v2)
             let[] (a b) v1 $ let[] (x y) v2 $ []
               - (* a x) (* b y)
               + (* a y) (* b x)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.complex
-          :require $ js-ffi.browser :refer $ random
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.complex $ :require
+          js-ffi.browser :refer $ random
     'phlox.config $ %{} 'FileEntry
       :defs $ {}
-        'MobileDetectHost $ %{} 'CodeEntry (:doc |)
+        'MobileDetectHost $ %{} 'CodeEntry
           :code $ quote $ deftrait MobileDetectHost
             .mobile $ Fn MobileDetectHost $ -> (JsNullish String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'detect-mobile? $ %{} 'CodeEntry (:doc |)
+        'detect-mobile? $ %{} 'CodeEntry
           :code $ quote $ defn detect-mobile? ()
             js-present? $ .mobile $ js-cast (calcit.js/new mobile-detect js/window.navigator.userAgent) 'phlox.config/MobileDetectHost
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'mobile? $ %{} 'CodeEntry (:doc |)
+        'mobile? $ %{} 'CodeEntry
           :code $ quote $ def mobile? (detect-mobile?)
-          :examples $ []
           :schema $ quote Bool
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.config
-          :require $ |mobile-detect :default mobile-detect
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.config $ :require (|mobile-detect :default mobile-detect)
     'phlox.core $ %{} 'FileEntry
       :defs $ {}
-        '*app $ %{} 'CodeEntry (:doc |)
+        '*app $ %{} 'CodeEntry
           :code $ quote $ defref *app None
-          :examples $ []
           :schema $ quote $ Ref (Option PixiAppHost)
-        '*dispatch-fn $ %{} 'CodeEntry (:doc |)
+        '*dispatch-fn $ %{} 'CodeEntry
           :code $ quote $ defref *dispatch-fn
             fn (op)
               fn-type $ Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
               , &unit
-          :examples $ []
           :schema $ quote $ Ref
             Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
-        '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
+        '*drag-moving-cache $ %{} 'CodeEntry
           :code $ quote $ defref *drag-moving-cache None
-          :examples $ []
           :schema $ quote $ Ref
             Option $ List Number
-        '*events-element $ %{} 'CodeEntry (:doc |)
+        '*events-element $ %{} 'CodeEntry
           :code $ quote $ defref *events-element None
-          :examples $ []
           :schema $ quote $ Ref (Option JsObject)
-        '*renderer $ %{} 'CodeEntry (:doc |)
+        '*renderer $ %{} 'CodeEntry
           :code $ quote $ defref *renderer None
-          :examples $ []
           :schema $ quote $ Ref (Option JsObject)
-        '*stage-config $ %{} 'CodeEntry (:doc |)
+        '*stage-config $ %{} 'CodeEntry
           :code $ quote $ defref *stage-config
             StageConfig :move ([] 0 0) :scale 1
-          :examples $ []
           :schema $ quote $ Ref StageConfig
-        '*tree-element $ %{} 'CodeEntry (:doc |)
+        '*tree-element $ %{} 'CodeEntry
           :code $ quote $ defref *tree-element None
-          :examples $ []
           :schema $ quote $ Ref (Option schema/PhloxElement)
-        '>> $ %{} 'CodeEntry (:doc |)
+        '>> $ %{} 'CodeEntry
           :code $ quote $ defn >> (states k)
             let
                 parent-cursor $ phlox.util/prop-cursor states
@@ -1719,7 +1621,6 @@
                       _ $ raise |expected-child-state-map
                   (:none) ({})
               assoc branch :cursor $ conj parent-cursor k
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Map schema/PhloxChildKey schema/PhloxPropValue
           :tests $ []
@@ -1775,144 +1676,123 @@
                   {} $ :data 8
                   .unwrap $ get states 0
               :tags $ #{} :unit
-        'AppendableHost $ %{} 'CodeEntry (:doc |)
+        'AppendableHost $ %{} 'CodeEntry
           :code $ quote $ deftrait AppendableHost
             .appendChild $ Fn AppendableHost JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'ArrayPushHost $ %{} 'CodeEntry (:doc |)
+        'ArrayPushHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ArrayPushHost
             .push $ Fn ArrayPushHost JsObject $ -> Number
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'CanvasContextHost $ %{} 'CodeEntry (:doc |)
+        'CanvasContextHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasContextHost (:font 'String)
             .measureText $ Fn CanvasContextHost String $ -> phlox.core/TextMetricsHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :font
           :schema $ quote Trait
-        'CanvasHost $ %{} 'CodeEntry (:doc |)
+        'CanvasHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasHost
             .getContext $ Fn CanvasHost String $ -> JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'ColorHost $ %{} 'CodeEntry (:doc |)
+        'ColorHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ColorHost
             .toNumber $ Fn ColorHost $ -> Number
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'DestroyableHost $ %{} 'CodeEntry (:doc |)
+        'DestroyableHost $ %{} 'CodeEntry
           :code $ quote $ deftrait DestroyableHost
             .destroy $ Fn DestroyableHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'DocumentHost $ %{} 'CodeEntry (:doc |)
+        'DocumentHost $ %{} 'CodeEntry
           :code $ quote $ deftrait DocumentHost (:body 'JsObject)
             .createElement $ Fn DocumentHost String $ -> JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'DomEventHost $ %{} 'CodeEntry (:doc |)
+        'DomEventHost $ %{} 'CodeEntry
           :code $ quote $ deftrait DomEventHost (:clientX 'Number) (:clientY 'Number) (:data 'PixiEventDataHost) (:deltaY 'Number) (:key 'String) (:keyCode 'Number) (:ctrlKey 'Bool) (:metaKey 'Bool) (:shiftKey 'Bool)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'EventTargetHost $ %{} 'CodeEntry (:doc |)
+        'EventTargetHost $ %{} 'CodeEntry
           :code $ quote $ deftrait EventTargetHost
             .addEventListener $ Fn EventTargetHost String
               Fn phlox.core/DomEventHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'EventTargetWithOptionsHost $ %{} 'CodeEntry (:doc |)
+        'EventTargetWithOptionsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait EventTargetWithOptionsHost
             .addEventListener $ Fn EventTargetWithOptionsHost String
               Fn phlox.core/DomEventHost $ -> Unit
               , JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'FontFaceObserverHost $ %{} 'CodeEntry (:doc |)
+        'FontFaceObserverHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FontFaceObserverHost
             .load $ Fn FontFaceObserverHost $ -> phlox.core/PromiseHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'GeometryAttributeHost $ %{} 'CodeEntry (:doc |)
+        'GeometryAttributeHost $ %{} 'CodeEntry
           :code $ quote $ deftrait GeometryAttributeHost
             .addAttribute $ Fn GeometryAttributeHost String JsObject Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'GeometryIndexHost $ %{} 'CodeEntry (:doc |)
+        'GeometryIndexHost $ %{} 'CodeEntry
           :code $ quote $ deftrait GeometryIndexHost
             .addIndex $ Fn GeometryIndexHost JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'HsluvHost $ %{} 'CodeEntry (:doc |)
+        'HsluvHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HsluvHost (:hsluv_h 'Number) (:hsluv_s 'Number) (:hsluv_l 'Number) (:rgb_r 'Number) (:rgb_g 'Number) (:rgb_b 'Number)
             .hsluvToRgb $ Fn HsluvHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :hsluv_h :hsluv_l :hsluv_s
           :schema $ quote Trait
-        'JsArrayHost $ %{} 'CodeEntry (:doc |)
+        'JsArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait JsArrayHost
             .push $ Fn JsArrayHost JsObject $ -> Number
             .forEach $ Fn JsArrayHost
               Fn JsObject $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'JsEntriesHost $ %{} 'CodeEntry (:doc |)
+        'JsEntriesHost $ %{} 'CodeEntry
           :code $ quote $ deftrait JsEntriesHost
             .forEach $ Fn JsEntriesHost
               Fn phlox.core/JsEntryHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'JsEntryHost $ %{} 'CodeEntry (:doc |)
+        'JsEntryHost $ %{} 'CodeEntry
           :code $ quote $ deftrait JsEntryHost (:0 'String) (:1 'JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiAnchorHost $ %{} 'CodeEntry (:doc |)
+        'PixiAnchorHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiAnchorHost
             .set $ Fn PixiAnchorHost Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
         'PixiAnchoredHost $ %{} 'CodeEntry
           :doc "|A Pixi Sprite or Text: a display object that also has an anchor point."
           :code $ quote $ deftrait PixiAnchoredHost (:anchor 'PixiAnchorHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiAppHost $ %{} 'CodeEntry (:doc |)
+        'PixiAppHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiAppHost (:renderer 'PixiRendererHost) (:stage 'PixiDisplayHost) (:ticker 'PixiTickerHost) (:view 'JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiContainerHost $ %{} 'CodeEntry (:doc |)
+        'PixiContainerHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiContainerHost
             .addChild $ Fn PixiContainerHost phlox.core/PixiDisplayHost $ -> Unit
             .addChildAt $ Fn PixiContainerHost phlox.core/PixiDisplayHost Number $ -> Unit
             .getChildAt $ Fn PixiContainerHost Number $ -> JsObject
             .removeChildAt $ Fn PixiContainerHost Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiDisplayHost $ %{} 'CodeEntry (:doc |)
+        'PixiDisplayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiDisplayHost (:alpha 'Number) (:angle 'Number) (:rotation 'Number) (:pivot 'PixiVectorHost) (:position 'PixiVectorHost) (:scale 'PixiVectorHost) (:width 'Number) (:height 'Number) (:eventMode 'String) (:buttonMode 'Bool)
             :filters $ JsNullish JsObject
             .addChild $ Fn PixiDisplayHost phlox.core/PixiDisplayHost $ -> Unit
@@ -1923,23 +1803,20 @@
               Fn JsObject $ -> Unit
               -> Unit
             .off $ Fn PixiDisplayHost String $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :alpha :angle :buttonMode :eventMode :filters :height :rotation :width
           :schema $ quote Trait
-        'PixiEventDataHost $ %{} 'CodeEntry (:doc |)
+        'PixiEventDataHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiEventDataHost (:global 'PixiVectorHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiGeometryHost $ %{} 'CodeEntry (:doc |)
+        'PixiGeometryHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiGeometryHost
             .addAttribute $ Fn PixiGeometryHost Dynamic Dynamic Dynamic $ -> Unit
             .addIndex $ Fn PixiGeometryHost Dynamic $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiGraphicsHost $ %{} 'CodeEntry (:doc |)
+        'PixiGraphicsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiGraphicsHost
             .clear $ Fn PixiGraphicsHost $ -> Unit
             .beginFill $ Fn PixiGraphicsHost Number Number $ -> Unit
@@ -1957,101 +1834,85 @@
             .drawRect $ Fn PixiGraphicsHost Number Number Number Number $ -> Unit
             .drawRoundedRect $ Fn PixiGraphicsHost Number Number Number Number Number $ -> Unit
             .lineStyle $ Fn PixiGraphicsHost JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiLineCapHost $ %{} 'CodeEntry (:doc |)
+        'PixiLineCapHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiLineCapHost
             :BUTT $ JsNullish JsObject
             :ROUND $ JsNullish JsObject
             :SQUARE $ JsNullish JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiLineJoinHost $ %{} 'CodeEntry (:doc |)
+        'PixiLineJoinHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiLineJoinHost
             :BEVEL $ JsNullish JsObject
             :MITER $ JsNullish JsObject
             :ROUND $ JsNullish JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
         'PixiMeshHost $ %{} 'CodeEntry
           :doc "|A Pixi Mesh: a display object that also carries its shader."
           :code $ quote $ deftrait PixiMeshHost (:shader 'PixiShaderHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiPluginsHost $ %{} 'CodeEntry (:doc |)
+        'PixiPluginsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiPluginsHost (:accessibility 'DestroyableHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiPointerEventHost $ %{} 'CodeEntry (:doc |)
+        'PixiPointerEventHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiPointerEventHost (:global 'PixiVectorHost) (:ctrlKey 'Bool) (:metaKey 'Bool)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiRendererHost $ %{} 'CodeEntry (:doc |)
+        'PixiRendererHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiRendererHost (:plugins 'PixiPluginsHost)
             .render $ Fn PixiRendererHost phlox.core/PixiDisplayHost $ -> Unit
             .resize $ Fn PixiRendererHost Number Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiScaleHost $ %{} 'CodeEntry (:doc |)
+        'PixiScaleHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiScaleHost
             .set $ Fn PixiScaleHost Number Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiShaderClassHost $ %{} 'CodeEntry (:doc |)
+        'PixiShaderClassHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiShaderClassHost
             .from $ Fn PixiShaderClassHost String String (JsNullish schema/PhloxHostObject) (-> JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiShaderHost $ %{} 'CodeEntry (:doc |)
+        'PixiShaderHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiShaderHost (:uniforms 'JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiSpriteClassHost $ %{} 'CodeEntry (:doc |)
+        'PixiSpriteClassHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiSpriteClassHost
             .from $ Fn PixiSpriteClassHost String $ -> phlox.core/PixiDisplayHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiTextGradientHost $ %{} 'CodeEntry (:doc |)
+        'PixiTextGradientHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiTextGradientHost (:LINEAR_HORIZONTAL 'Number) (:LINEAR_VERTICAL 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiTextureClassHost $ %{} 'CodeEntry (:doc |)
+        'PixiTextureClassHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiTextureClassHost
             .from $ Fn PixiTextureClassHost String $ -> (JsNullish JsObject)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiTickerClassHost $ %{} 'CodeEntry (:doc |)
+        'PixiTickerClassHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiTickerClassHost (:shared 'PixiTickerHost) (:system 'PixiTickerHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiTickerHost $ %{} 'CodeEntry (:doc |)
+        'PixiTickerHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiTickerHost
             .stop $ Fn PixiTickerHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PixiVectorHost $ %{} 'CodeEntry (:doc |)
+        'PixiVectorHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiVectorHost (:x 'Number) (:y 'Number)
             .set $ Fn PixiVectorHost Number Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :x :y
           :schema $ quote Trait
-        'PromiseHost $ %{} 'CodeEntry (:doc |)
+        'PromiseHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PromiseHost
             .then $ Fn PromiseHost
               Fn JsObject $ -> Unit
@@ -2059,396 +1920,315 @@
             .catch $ Fn PromiseHost
               Fn JsObject $ -> Unit
               -> JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'StageConfig $ %{} 'CodeEntry (:doc |)
+        'StageConfig $ %{} 'CodeEntry
           :code $ quote $ defstruct StageConfig
             :move $ List Number
             :scale Number
-          :examples $ []
           :schema $ quote StructDef
-        'TextMetricsHost $ %{} 'CodeEntry (:doc |)
+        'TextMetricsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait TextMetricsHost (:width 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'as-host-object $ %{} 'CodeEntry (:doc |)
+        'as-host-object $ %{} 'CodeEntry
           :code $ quote $ defn as-host-object (raw) (js-cast raw 'phlox.schema/PhloxHostObject)
-          :examples $ []
           :schema $ quote $ Fn T (-> schema/PhloxHostObject) (:generics T) (:features :js-ffi)
-        'as-pixi-anchored $ %{} 'CodeEntry (:doc |)
+        'as-pixi-anchored $ %{} 'CodeEntry
           :code $ quote $ defn as-pixi-anchored (target) (js-cast target 'phlox.core/PixiAnchoredHost)
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiAnchoredHost) (:features :js-ffi)
-        'as-pixi-display $ %{} 'CodeEntry (:doc |)
+        'as-pixi-display $ %{} 'CodeEntry
           :code $ quote $ defn as-pixi-display (raw) (js-cast raw 'phlox.core/PixiDisplayHost)
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> PixiDisplayHost) (:features :js-ffi)
-        'as-pixi-graphics $ %{} 'CodeEntry (:doc |)
+        'as-pixi-graphics $ %{} 'CodeEntry
           :code $ quote $ defn as-pixi-graphics (target) (js-cast target 'phlox.core/PixiGraphicsHost)
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiGraphicsHost) (:features :js-ffi)
-        'child-pair $ %{} 'CodeEntry (:doc |)
+        'child-pair $ %{} 'CodeEntry
           :code $ quote $ defn child-pair (k el)
             assert-type ([] k el) (Tuple schema/PhloxChildKey schema/PhloxChild)
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxChildKey schema/PhloxChild
             -> $ Tuple schema/PhloxChildKey schema/PhloxChild
-        'circle $ %{} 'CodeEntry (:doc |)
+        'circle $ %{} 'CodeEntry
           :code $ quote $ defmacro circle (props & children)
             quasiquote $ phlox.core/circle-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'circle-list $ %{} 'CodeEntry (:doc |)
+        'circle-list $ %{} 'CodeEntry
           :code $ quote $ defn circle-list (props children) (dev-check props lilac-circle) (create-element :circle props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'clear-phlox-caches! $ %{} 'CodeEntry (:doc |)
+        'clear-phlox-caches! $ %{} 'CodeEntry
           :code $ quote $ defn clear-phlox-caches! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'color->number $ %{} 'CodeEntry (:doc |)
+        'color->number $ %{} 'CodeEntry
           :code $ quote $ defn color->number (raw-color)
             .toNumber $ js-cast raw-color 'phlox.core/ColorHost
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> Number) (:features :js-ffi)
-        'container $ %{} 'CodeEntry (:doc |)
+        'container $ %{} 'CodeEntry
           :code $ quote $ defmacro container (props & children)
             quasiquote $ phlox.core/container-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'container-list $ %{} 'CodeEntry (:doc |)
+        'container-list $ %{} 'CodeEntry
           :code $ quote $ defn container-list (props children) (dev-check props lilac-container) (create-element :container props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'create-element $ %{} 'CodeEntry (:doc |)
+        'create-element $ %{} 'CodeEntry
           :code $ quote $ defn create-element (tag props children)
             schema/PhloxElement :name tag :props props :children $ phlox.util/index-children children
-          :examples $ []
           :schema $ quote $ Fn Tag (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'create-list $ %{} 'CodeEntry (:doc |)
+        'create-list $ %{} 'CodeEntry
           :code $ quote $ defn create-list (tag props children)
             schema/PhloxElement :name tag :props props :children $ phlox.util/filter-children children
-          :examples $ []
           :schema $ quote $ Fn Tag (Map Tag schema/PhloxPropValue)
             List $ Tuple schema/PhloxChildKey schema/PhloxChild
             -> schema/PhloxElement
-        'defcomp $ %{} 'CodeEntry (:doc |)
+        'defcomp $ %{} 'CodeEntry
           :code $ quote $ defmacro defcomp (name params & body)
             quasiquote $ defn ~name ~params ~@body
-          :examples $ []
           :schema $ quote $ Macro SyntaxSymbol SyntaxList (& Syntax)
             -> $ Definition Fn
-        'ffi-abs $ %{} 'CodeEntry (:doc |)
+        'ffi-abs $ %{} 'CodeEntry
           :code $ quote $ defn ffi-abs (value)
             js-ffi.contract/expect-number |Math.abs $ js/Math.abs value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-        'ffi-accessibility $ %{} 'CodeEntry (:doc |)
+        'ffi-accessibility $ %{} 'CodeEntry
           :code $ quote $ defn ffi-accessibility (plugins) (plugins :accessibility)
-          :examples $ []
           :schema $ quote $ Fn PixiPluginsHost (-> DestroyableHost) (:features :js-ffi)
-        'ffi-add-child $ %{} 'CodeEntry (:doc |)
+        'ffi-add-child $ %{} 'CodeEntry
           :code $ quote $ defn ffi-add-child (parent child) (.addChild parent child) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiContainerHost PixiDisplayHost (-> Unit) (:features :js-ffi)
-        'ffi-add-event-listener $ %{} 'CodeEntry (:doc |)
+        'ffi-add-event-listener $ %{} 'CodeEntry
           :code $ quote $ defn ffi-add-event-listener (target event callback) (.addEventListener target event callback) &unit
-          :examples $ []
           :schema $ quote $ Fn EventTargetHost String
             Fn DomEventHost $ -> Unit
             -> Unit
             :features :js-ffi
-        'ffi-add-event-listener-options $ %{} 'CodeEntry (:doc |)
+        'ffi-add-event-listener-options $ %{} 'CodeEntry
           :code $ quote $ defn ffi-add-event-listener-options (target event callback options) (.addEventListener target event callback options) &unit
-          :examples $ []
           :schema $ quote $ Fn EventTargetWithOptionsHost String
             Fn DomEventHost $ -> Unit
             , JsObject (-> Unit) (:features :js-ffi)
-        'ffi-anchor $ %{} 'CodeEntry (:doc |)
+        'ffi-anchor $ %{} 'CodeEntry
           :code $ quote $ defn ffi-anchor (target) (target :anchor)
-          :examples $ []
           :schema $ quote $ Fn PixiAnchoredHost (-> PixiAnchorHost) (:features :js-ffi)
-        'ffi-append-child $ %{} 'CodeEntry (:doc |)
+        'ffi-append-child $ %{} 'CodeEntry
           :code $ quote $ defn ffi-append-child (parent child)
             .appendChild (js-cast parent AppendableHost) child
             , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject JsObject (-> Unit) (:features :js-ffi)
-        'ffi-atan2 $ %{} 'CodeEntry (:doc |)
+        'ffi-atan2 $ %{} 'CodeEntry
           :code $ quote $ defn ffi-atan2 (y x)
             js-ffi.contract/expect-number |Math.atan2 $ js/Math.atan2 y x
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number) (:features :js-ffi)
-        'ffi-bool $ %{} 'CodeEntry (:doc |)
+        'ffi-bool $ %{} 'CodeEntry
           :code $ quote $ defn ffi-bool (value) (js-ffi.contract/expect-bool |Phlox.boolean value)
-          :examples $ []
           :schema $ quote $ Fn T (-> Bool) (:generics T) (:features :js-ffi)
-        'ffi-cos $ %{} 'CodeEntry (:doc |)
+        'ffi-cos $ %{} 'CodeEntry
           :code $ quote $ defn ffi-cos (value)
             js-ffi.contract/expect-number |Math.cos $ js/Math.cos value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-        'ffi-create-element $ %{} 'CodeEntry (:doc |)
+        'ffi-create-element $ %{} 'CodeEntry
           :code $ quote $ defn ffi-create-element (document tag) (.createElement document tag)
-          :examples $ []
           :schema $ quote $ Fn DocumentHost String (-> JsObject) (:features :js-ffi)
-        'ffi-destroy $ %{} 'CodeEntry (:doc |)
+        'ffi-destroy $ %{} 'CodeEntry
           :code $ quote $ defn ffi-destroy (target) (.destroy target) &unit
-          :examples $ []
           :schema $ quote $ Fn DestroyableHost (-> Unit) (:features :js-ffi)
-        'ffi-document $ %{} 'CodeEntry (:doc |)
+        'ffi-document $ %{} 'CodeEntry
           :code $ quote $ defn ffi-document () (js-cast js/document 'phlox.core/DocumentHost)
-          :examples $ []
           :schema $ quote $ Fn (-> DocumentHost) (:features :js-ffi)
-        'ffi-document-body $ %{} 'CodeEntry (:doc |)
+        'ffi-document-body $ %{} 'CodeEntry
           :code $ quote $ defn ffi-document-body (document) (document :body)
-          :examples $ []
           :schema $ quote $ Fn DocumentHost (-> JsObject) (:features :js-ffi)
-        'ffi-entry-key $ %{} 'CodeEntry (:doc |)
+        'ffi-entry-key $ %{} 'CodeEntry
           :code $ quote $ defn ffi-entry-key (entry) (entry :0)
-          :examples $ []
           :schema $ quote $ Fn JsEntryHost (-> String) (:features :js-ffi)
-        'ffi-entry-value $ %{} 'CodeEntry (:doc |)
+        'ffi-entry-value $ %{} 'CodeEntry
           :code $ quote $ defn ffi-entry-value (entry) (entry :1)
-          :examples $ []
           :schema $ quote $ Fn JsEntryHost (-> JsObject) (:features :js-ffi)
-        'ffi-event-client-x $ %{} 'CodeEntry (:doc |)
+        'ffi-event-client-x $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-client-x (event) (event :clientX)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
-        'ffi-event-client-y $ %{} 'CodeEntry (:doc |)
+        'ffi-event-client-y $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-client-y (event) (event :clientY)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
-        'ffi-event-ctrl? $ %{} 'CodeEntry (:doc |)
+        'ffi-event-ctrl? $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-ctrl? (event) (event :ctrlKey)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
-        'ffi-event-data $ %{} 'CodeEntry (:doc |)
+        'ffi-event-data $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-data (event)
             match (phlox.util/val->host event)
               (:some host)
                 js-cast (js-ffi.contract/object-field |Pixi.event host |data) 'phlox.core/PixiEventDataHost
               (:none) (raise "|[phlox] expected pointer event host object")
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue (-> PixiEventDataHost) (:features :js-ffi)
-        'ffi-event-delta-y $ %{} 'CodeEntry (:doc |)
+        'ffi-event-delta-y $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-delta-y (event) (event :deltaY)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
-        'ffi-event-key $ %{} 'CodeEntry (:doc |)
+        'ffi-event-key $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-key (event) (event :key)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> String) (:features :js-ffi)
-        'ffi-event-key-code $ %{} 'CodeEntry (:doc |)
+        'ffi-event-key-code $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-key-code (event) (event :keyCode)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Number) (:features :js-ffi)
-        'ffi-event-meta? $ %{} 'CodeEntry (:doc |)
+        'ffi-event-meta? $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-meta? (event) (event :metaKey)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
-        'ffi-event-shift? $ %{} 'CodeEntry (:doc |)
+        'ffi-event-shift? $ %{} 'CodeEntry
           :code $ quote $ defn ffi-event-shift? (event) (event :shiftKey)
-          :examples $ []
           :schema $ quote $ Fn DomEventHost (-> Bool) (:features :js-ffi)
-        'ffi-for-each $ %{} 'CodeEntry (:doc |)
+        'ffi-for-each $ %{} 'CodeEntry
           :code $ quote $ defn ffi-for-each (items callback)
             .forEach (js-cast items JsArrayHost) callback
             , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject
             Fn JsObject $ -> Unit
             -> Unit
             :features :js-ffi
-        'ffi-geometry-add-attribute! $ %{} 'CodeEntry (:doc |)
+        'ffi-geometry-add-attribute! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-geometry-add-attribute! (target id buffer size)
             .addAttribute (js-cast target GeometryAttributeHost) id buffer size
             , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject String JsObject Number (-> Unit) (:features :js-ffi)
-        'ffi-geometry-add-index! $ %{} 'CodeEntry (:doc |)
+        'ffi-geometry-add-index! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-geometry-add-index! (target index)
             .addIndex (js-cast target GeometryIndexHost) index
             , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject JsObject (-> Unit) (:features :js-ffi)
-        'ffi-get-context $ %{} 'CodeEntry (:doc |)
+        'ffi-get-context $ %{} 'CodeEntry
           :code $ quote $ defn ffi-get-context (element kind) (.getContext element kind)
-          :examples $ []
           :schema $ quote $ Fn CanvasHost String (-> JsObject) (:features :js-ffi)
-        'ffi-global $ %{} 'CodeEntry (:doc |)
+        'ffi-global $ %{} 'CodeEntry
           :code $ quote $ defn ffi-global (data) (data :global)
-          :examples $ []
           :schema $ quote $ Fn PixiEventDataHost (-> PixiVectorHost) (:features :js-ffi)
-        'ffi-graphics-clear! $ %{} 'CodeEntry (:doc |)
+        'ffi-graphics-clear! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-graphics-clear! (target)
             .clear $ as-pixi-graphics target
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> Unit) (:features :js-ffi)
-        'ffi-load-font $ %{} 'CodeEntry (:doc |)
+        'ffi-load-font $ %{} 'CodeEntry
           :code $ quote $ defn ffi-load-font (font)
             .load $ js-cast font 'phlox.core/FontFaceObserverHost
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> PromiseHost) (:features :js-ffi)
-        'ffi-measure-text $ %{} 'CodeEntry (:doc |)
+        'ffi-measure-text $ %{} 'CodeEntry
           :code $ quote $ defn ffi-measure-text (context text) (.measureText context text)
-          :examples $ []
           :schema $ quote $ Fn CanvasContextHost String (-> TextMetricsHost) (:features :js-ffi)
-        'ffi-nullish? $ %{} 'CodeEntry (:doc |)
+        'ffi-nullish? $ %{} 'CodeEntry
           :code $ quote $ defn ffi-nullish? (value) (js-nullish? value)
-          :examples $ []
           :schema $ quote $ Fn T (-> Bool) (:generics T) (:features :js-ffi)
-        'ffi-number $ %{} 'CodeEntry (:doc |)
+        'ffi-number $ %{} 'CodeEntry
           :code $ quote $ defn ffi-number (value) (js-ffi.contract/expect-number |Phlox.number value)
-          :examples $ []
           :schema $ quote $ Fn T (-> Number) (:generics T) (:features :js-ffi)
-        'ffi-object-x $ %{} 'CodeEntry (:doc |)
+        'ffi-object-x $ %{} 'CodeEntry
           :code $ quote $ defn ffi-object-x (value) (value :x)
-          :examples $ []
           :schema $ quote $ Fn PixiVectorHost (-> Number) (:features :js-ffi)
-        'ffi-object-y $ %{} 'CodeEntry (:doc |)
+        'ffi-object-y $ %{} 'CodeEntry
           :code $ quote $ defn ffi-object-y (value) (value :y)
-          :examples $ []
           :schema $ quote $ Fn PixiVectorHost (-> Number) (:features :js-ffi)
-        'ffi-pivot $ %{} 'CodeEntry (:doc |)
+        'ffi-pivot $ %{} 'CodeEntry
           :code $ quote $ defn ffi-pivot (target) (target :pivot)
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
-        'ffi-plugins $ %{} 'CodeEntry (:doc |)
+        'ffi-plugins $ %{} 'CodeEntry
           :code $ quote $ defn ffi-plugins (renderer) (renderer :plugins)
-          :examples $ []
           :schema $ quote $ Fn PixiRendererHost (-> PixiPluginsHost) (:features :js-ffi)
-        'ffi-position $ %{} 'CodeEntry (:doc |)
+        'ffi-position $ %{} 'CodeEntry
           :code $ quote $ defn ffi-position (target) (target :position)
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
-        'ffi-push-array! $ %{} 'CodeEntry (:doc |)
+        'ffi-push-array! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-push-array! (xs x)
             .push (js-cast xs ArrayPushHost) x
-          :examples $ []
           :schema $ quote $ Fn JsObject JsObject (-> Number) (:features :js-ffi)
-        'ffi-random $ %{} 'CodeEntry (:doc |)
+        'ffi-random $ %{} 'CodeEntry
           :code $ quote $ defn ffi-random () (browser/random)
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'ffi-render $ %{} 'CodeEntry (:doc |)
+        'ffi-render $ %{} 'CodeEntry
           :code $ quote $ defn ffi-render (renderer stage) (.render renderer stage) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiRendererHost PixiDisplayHost (-> Unit) (:features :js-ffi)
-        'ffi-renderer $ %{} 'CodeEntry (:doc |)
+        'ffi-renderer $ %{} 'CodeEntry
           :code $ quote $ defn ffi-renderer (app) (app :renderer)
-          :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiRendererHost) (:features :js-ffi)
-        'ffi-resize $ %{} 'CodeEntry (:doc |)
+        'ffi-resize $ %{} 'CodeEntry
           :code $ quote $ defn ffi-resize (renderer width height) (.resize renderer width height) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiRendererHost Number Number (-> Unit) (:features :js-ffi)
-        'ffi-scale $ %{} 'CodeEntry (:doc |)
+        'ffi-scale $ %{} 'CodeEntry
           :code $ quote $ defn ffi-scale (target) (target :scale)
-          :examples $ []
           :schema $ quote $ Fn PixiDisplayHost (-> PixiVectorHost) (:features :js-ffi)
-        'ffi-set-anchor! $ %{} 'CodeEntry (:doc |)
+        'ffi-set-anchor! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-set-anchor! (anchor value) (.set anchor value) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiAnchorHost Number (-> Unit) (:features :js-ffi)
-        'ffi-set-font! $ %{} 'CodeEntry (:doc |)
+        'ffi-set-font! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-set-font! (context font)
             calcit.js/set! (.-font context) font
             , &unit
-          :examples $ []
           :schema $ quote $ Fn CanvasContextHost String (-> Unit) (:features :js-ffi)
-        'ffi-set-scale! $ %{} 'CodeEntry (:doc |)
+        'ffi-set-scale! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-set-scale! (target x y) (.set target x y) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number Number (-> Unit) (:features :js-ffi)
-        'ffi-set-x! $ %{} 'CodeEntry (:doc |)
+        'ffi-set-x! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-set-x! (target value)
             .set target value $ target :y
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
-        'ffi-set-y! $ %{} 'CodeEntry (:doc |)
+        'ffi-set-y! $ %{} 'CodeEntry
           :code $ quote $ defn ffi-set-y! (target value)
             .set target (target :x) value
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PixiVectorHost Number (-> Unit) (:features :js-ffi)
-        'ffi-shader $ %{} 'CodeEntry (:doc |)
+        'ffi-shader $ %{} 'CodeEntry
           :code $ quote $ defn ffi-shader (target) (target :shader)
-          :examples $ []
           :schema $ quote $ Fn PixiMeshHost (-> PixiShaderHost) (:features :js-ffi)
-        'ffi-sin $ %{} 'CodeEntry (:doc |)
+        'ffi-sin $ %{} 'CodeEntry
           :code $ quote $ defn ffi-sin (value)
             js-ffi.contract/expect-number |Math.sin $ js/Math.sin value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-        'ffi-stage $ %{} 'CodeEntry (:doc |)
+        'ffi-stage $ %{} 'CodeEntry
           :code $ quote $ defn ffi-stage (app) (app :stage)
-          :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiDisplayHost) (:features :js-ffi)
-        'ffi-stop $ %{} 'CodeEntry (:doc |)
+        'ffi-stop $ %{} 'CodeEntry
           :code $ quote $ defn ffi-stop (target) (.stop target) &unit
-          :examples $ []
           :schema $ quote $ Fn PixiTickerHost (-> Unit) (:features :js-ffi)
-        'ffi-text-width $ %{} 'CodeEntry (:doc |)
+        'ffi-text-width $ %{} 'CodeEntry
           :code $ quote $ defn ffi-text-width (metrics) (metrics :width)
-          :examples $ []
           :schema $ quote $ Fn TextMetricsHost (-> Number) (:features :js-ffi)
-        'ffi-then $ %{} 'CodeEntry (:doc |)
+        'ffi-then $ %{} 'CodeEntry
           :code $ quote $ defn ffi-then (promise callback) (.then promise callback)
-          :examples $ []
           :schema $ quote $ Fn PromiseHost
             Fn JsObject $ -> Unit
             -> JsObject
             :features :js-ffi
-        'ffi-ticker $ %{} 'CodeEntry (:doc |)
+        'ffi-ticker $ %{} 'CodeEntry
           :code $ quote $ defn ffi-ticker (app) (app :ticker)
-          :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> PixiTickerHost) (:features :js-ffi)
-        'ffi-uniforms $ %{} 'CodeEntry (:doc |)
+        'ffi-uniforms $ %{} 'CodeEntry
           :code $ quote $ defn ffi-uniforms (shader) (shader :uniforms)
-          :examples $ []
           :schema $ quote $ Fn PixiShaderHost (-> JsObject) (:features :js-ffi)
-        'ffi-view $ %{} 'CodeEntry (:doc |)
+        'ffi-view $ %{} 'CodeEntry
           :code $ quote $ defn ffi-view (app) (app :view)
-          :examples $ []
           :schema $ quote $ Fn PixiAppHost (-> JsObject) (:features :js-ffi)
-        'ffi-window-height $ %{} 'CodeEntry (:doc |)
+        'ffi-window-height $ %{} 'CodeEntry
           :code $ quote $ defn ffi-window-height ()
             let
                 viewport $ browser/viewport
               viewport :height
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'ffi-window-target $ %{} 'CodeEntry (:doc |)
+        'ffi-window-target $ %{} 'CodeEntry
           :code $ quote $ defn ffi-window-target () (js-cast js/window 'phlox.core/EventTargetHost)
-          :examples $ []
           :schema $ quote $ Fn (-> EventTargetHost) (:features :js-ffi)
-        'ffi-window-width $ %{} 'CodeEntry (:doc |)
+        'ffi-window-width $ %{} 'CodeEntry
           :code $ quote $ defn ffi-window-width ()
             let
                 viewport $ browser/viewport
               viewport :width
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'g $ %{} 'CodeEntry (:doc |)
+        'g $ %{} 'CodeEntry
           :code $ quote $ defmacro g (op & args)
             quasiquote $ phlox.core/g-list ~op $ [] ~@args
-          :examples $ []
           :schema $ quote $ Macro (Expr Tag)
             & $ Expr schema/PhloxPropValue
             -> $ Expr $ List schema/PhloxPropValue
-        'g-list $ %{} 'CodeEntry (:doc |)
+        'g-list $ %{} 'CodeEntry
           :code $ quote $ defn g-list (op args)
             match (first args)
               (:none)
@@ -2474,7 +2254,6 @@
                   let
                       op-val $ assert-type op schema/PhloxPropValue
                     [] op-val data
-          :examples $ []
           :schema $ quote $ Fn Tag (List schema/PhloxPropValue)
             -> $ List schema/PhloxPropValue
             :features :js-ffi
@@ -2484,34 +2263,29 @@
             match @*app
               (:some app) app
               (:none) (raise "|Phlox app not initialized before get-app")
-          :examples $ []
           :schema $ quote $ Fn (-> PixiAppHost) (:features :js-ffi :state)
-        'graphics $ %{} 'CodeEntry (:doc |)
+        'graphics $ %{} 'CodeEntry
           :code $ quote $ defmacro graphics (props & children)
             quasiquote $ phlox.core/graphics-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'graphics-list $ %{} 'CodeEntry (:doc |)
+        'graphics-list $ %{} 'CodeEntry
           :code $ quote $ defn graphics-list (props children) (dev-check props lilac-graphics) (create-element :graphics props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'group $ %{} 'CodeEntry (:doc |)
+        'group $ %{} 'CodeEntry
           :code $ quote $ defmacro group (props & children)
             quasiquote $ phlox.core/group-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'group-list $ %{} 'CodeEntry (:doc |)
+        'group-list $ %{} 'CodeEntry
           :code $ quote $ defn group-list (props children) (dev-check props lilac-container)
             noted "|which is an alias of container" $ create-element :container props children
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'handle-drag-moving $ %{} 'CodeEntry (:doc |)
+        'handle-drag-moving $ %{} 'CodeEntry
           :code $ quote $ defn handle-drag-moving (el)
             let
                 target $ js-cast el 'phlox.core/EventTargetHost
@@ -2563,16 +2337,14 @@
                         render-stage-for-viewer!
                   , &unit
                 js-object $ :passive true
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi :state)
-        'hclx $ %{} 'CodeEntry (:doc |)
+        'hclx $ %{} 'CodeEntry
           :code $ quote $ defn hclx (h c l)
             let
                 to-hex $ js-cast hcl_to_hex $ Fn Number Number Number (-> String)
               color->number $ calcit.js/new Color $ to-hex h c l
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
-        'hsluvx $ %{} 'CodeEntry (:doc |)
+        'hsluvx $ %{} 'CodeEntry
           :code $ quote $ defn hsluvx (h c l)
             let
                 conv $ js-cast (calcit.js/new Hsluv) 'phlox.core/HsluvHost
@@ -2581,26 +2353,22 @@
               calcit.js/js-set conv :hsluv_l l
               .hsluvToRgb conv
               color->number $ calcit.js/new Color $ calcit.js/js-array (conv :rgb_r) (conv :rgb_g) (conv :rgb_b)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
-        'hslx $ %{} 'CodeEntry (:doc |)
+        'hslx $ %{} 'CodeEntry
           :code $ quote $ defn hslx (h s l)
             color->number $ calcit.js/new Color $ js-object (:h h) (:s s) (:l l) (:a 1)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
-        'image $ %{} 'CodeEntry (:doc |)
+        'image $ %{} 'CodeEntry
           :code $ quote $ defmacro image (props & children)
             quasiquote $ phlox.core/image-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'image-list $ %{} 'CodeEntry (:doc |)
+        'image-list $ %{} 'CodeEntry
           :code $ quote $ defn image-list (props children) (dev-check props lilac-image) (create-element :image props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'init-pixi-app! $ %{} 'CodeEntry (:doc |)
+        'init-pixi-app! $ %{} 'CodeEntry
           :code $ quote $ defn init-pixi-app! (options)
             let
                 raw-app $ calcit.js/new PIXI/Application $ js-object (:antialias true) (:autoDensity true) (:autoStart false) (:resolution 2)
@@ -2624,37 +2392,29 @@
                 -> pixi-app ffi-renderer $ ffi-resize (ffi-window-width) (ffi-window-height)
                 render-stage-for-viewer!
               , pixi-app
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (-> PixiAppHost) (:features :js-ffi :state)
-        'lilac-arc $ %{} 'CodeEntry (:doc |)
+        'lilac-arc $ %{} 'CodeEntry
           :code $ quote $ def lilac-arc &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-arc-to $ %{} 'CodeEntry (:doc |)
+        'lilac-arc-to $ %{} 'CodeEntry
           :code $ quote $ def lilac-arc-to &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-begin-fill $ %{} 'CodeEntry (:doc |)
+        'lilac-begin-fill $ %{} 'CodeEntry
           :code $ quote $ def lilac-begin-fill &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-bezier-to $ %{} 'CodeEntry (:doc |)
+        'lilac-bezier-to $ %{} 'CodeEntry
           :code $ quote $ def lilac-bezier-to &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-image $ %{} 'CodeEntry (:doc |)
+        'lilac-image $ %{} 'CodeEntry
           :code $ quote $ def lilac-image &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-mesh $ %{} 'CodeEntry (:doc |)
+        'lilac-mesh $ %{} 'CodeEntry
           :code $ quote $ def lilac-mesh &unit
-          :examples $ []
           :schema $ quote Unit
-        'lilac-quadratic-to $ %{} 'CodeEntry (:doc |)
+        'lilac-quadratic-to $ %{} 'CodeEntry
           :code $ quote $ def lilac-quadratic-to &unit
-          :examples $ []
           :schema $ quote Unit
-        'line-segment->ops $ %{} 'CodeEntry (:doc |)
+        'line-segment->ops $ %{} 'CodeEntry
           :code $ quote $ defn line-segment->ops (pair)
             match pair
               (List pair0)
@@ -2666,19 +2426,17 @@
                       (:none) ([])
                   (:none) ([])
               _ $ []
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ List $ List schema/PhloxPropValue
             :features :js-ffi
-        'line-segments $ %{} 'CodeEntry (:doc |)
+        'line-segments $ %{} 'CodeEntry
           :code $ quote $ defmacro line-segments (props & children)
             quasiquote $ phlox.core/line-segments-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'line-segments-list $ %{} 'CodeEntry (:doc |)
+        'line-segments-list $ %{} 'CodeEntry
           :code $ quote $ defn line-segments-list (props children) (dev-check props lilac-line-segments)
             let
                 line-style $ phlox.util/prop props :style
@@ -2690,21 +2448,18 @@
               create-element :graphics
                 assoc props :ops $ concat head-ops $ mapcat segments line-segment->ops
                 , children
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
-        'mesh $ %{} 'CodeEntry (:doc |)
+        'mesh $ %{} 'CodeEntry
           :code $ quote $ defmacro mesh (props & children)
             quasiquote $ phlox.core/mesh-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'mesh-list $ %{} 'CodeEntry (:doc |)
+        'mesh-list $ %{} 'CodeEntry
           :code $ quote $ defn mesh-list (props children) (dev-check props lilac-mesh) (create-element :mesh props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'mount-app! $ %{} 'CodeEntry (:doc |)
+        'mount-app! $ %{} 'CodeEntry
           :code $ quote $ defn mount-app! (app dispatch!)
             let
                 element-tree $ render-element app dispatch!
@@ -2712,9 +2467,8 @@
                 ffi-stage $ get-app
                 , element-tree
               , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxElement schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'on-control-event $ %{} 'CodeEntry (:doc |)
+        'on-control-event $ %{} 'CodeEntry
           :code $ quote $ defn on-control-event (elapsed states delta)
             if (:left-b? states) (reset-stage-config!)
               let
@@ -2724,18 +2478,15 @@
                   map move $ fn (x)
                     * x (ffi-abs x) 0.02
                   nth scales 1
-          :examples $ []
           :schema $ quote $ Fn Number touch-control.core/ControlState touch-control.core/ControlDelta (-> Unit) (:features :js-ffi :state)
-        'on-fn $ %{} 'CodeEntry (:doc |)
+        'on-fn $ %{} 'CodeEntry
           :code $ quote $ defn on-fn (f) f
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxEventHandler (-> schema/PhloxEventHandler)
-        'path-graphics $ %{} 'CodeEntry (:doc |)
+        'path-graphics $ %{} 'CodeEntry
           :code $ quote $ defn path-graphics (position ops)
             path-graphics-with
               {} $ :position position
               , ops
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List schema/PathOp) (-> schema/PhloxElement) (:features :js-ffi)
           :tests $ [] $ %{} 'TestEntry (:name |directed-arc-and-quadratic-payloads)
             :code $ quote $ let
@@ -2788,7 +2539,6 @@
                         (:butt) :butt
                         (:round) :round
                         (:square) :square
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PathOp) (-> schema/PhloxElement) (:features :js-ffi)
           :tests $ []
             %{} 'TestEntry (:name |preserves-graphics-props)
@@ -2834,15 +2584,14 @@
                     g :move-to $ [] 1 2
                     g :end-fill
                   .unwrap $ get (:props shape) :ops
-        'polyline $ %{} 'CodeEntry (:doc |)
+        'polyline $ %{} 'CodeEntry
           :code $ quote $ defmacro polyline (props & children)
             quasiquote $ phlox.core/polyline-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'polyline-list $ %{} 'CodeEntry (:doc |)
+        'polyline-list $ %{} 'CodeEntry
           :code $ quote $ defn polyline-list (props children) (dev-check props lilac-polyline)
             let
                 line-style $ phlox.util/prop props :style
@@ -2860,21 +2609,18 @@
               create-element :graphics
                 assoc props :ops $ concat head-ops move-ops line-ops
                 , children
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement) (:features :js-ffi)
-        'rect $ %{} 'CodeEntry (:doc |)
+        'rect $ %{} 'CodeEntry
           :code $ quote $ defmacro rect (props & children)
             quasiquote $ phlox.core/rect-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'rect-list $ %{} 'CodeEntry (:doc |)
+        'rect-list $ %{} 'CodeEntry
           :code $ quote $ defn rect-list (props children) (dev-check props lilac-rect) (create-element :rect props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'render! $ %{} 'CodeEntry (:doc |)
+        'render! $ %{} 'CodeEntry
           :code $ quote $ defn render! (expanded-app dispatch! options)
             match @*app
               (:some _app) &unit
@@ -2903,13 +2649,12 @@
                 (:some _) (rerender-app! expanded-app wrap-dispatch options)
               reset! *tree-element $ Some expanded-app
             render-stage-for-viewer!
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxElement
             Fn schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
             Map Tag schema/PhloxPropValue
             -> Unit
             :features :io :js-ffi :state
-        'render-stage-for-viewer! $ %{} 'CodeEntry (:doc |)
+        'render-stage-for-viewer! $ %{} 'CodeEntry
           :code $ quote $ defn render-stage-for-viewer! ()
             let
                 config @*stage-config
@@ -2927,9 +2672,8 @@
                   .unwrap-or (nth move 1) 0
               -> (get-app) ffi-stage ffi-scale $ ffi-set-scale! scale scale
             -> (get-app) ffi-renderer $ ffi-render $ ffi-stage (get-app)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'rerender-app! $ %{} 'CodeEntry (:doc |)
+        'rerender-app! $ %{} 'CodeEntry
           :code $ quote $ defn rerender-app! (app dispatch! options) (; js/console.log "|rerender tree" app @*tree-element)
             match @*tree-element
               (:some prev-tree)
@@ -2940,9 +2684,8 @@
                   , dispatch! options
               (:none)
                 raise "|Phlox tree element not initialized before rerender-app!"
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxElement schema/PhloxDispatch (Map Tag schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
-        'reset-stage-config! $ %{} 'CodeEntry (:doc |)
+        'reset-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn reset-stage-config! ()
             let
                 config @*stage-config
@@ -2964,21 +2707,18 @@
                   reset! *stage-config $ StageConfig :move move :scale scale
                 render-stage-for-viewer!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'text $ %{} 'CodeEntry (:doc |)
+        'text $ %{} 'CodeEntry
           :code $ quote $ defmacro text (props & children)
             quasiquote $ phlox.core/text-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag schema/PhloxPropValue
             & $ Expr schema/PhloxChild
             -> $ Expr schema/PhloxElement
-        'text-list $ %{} 'CodeEntry (:doc |)
+        'text-list $ %{} 'CodeEntry
           :code $ quote $ defn text-list (props children) (dev-check props lilac-text) (create-element :text props children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag schema/PhloxPropValue) (List schema/PhloxChild) (-> schema/PhloxElement)
-        'update-stage-config! $ %{} 'CodeEntry (:doc |)
+        'update-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn update-stage-config! (move scale-change)
             let
                 config @*stage-config
@@ -2998,24 +2738,22 @@
                   reset! *stage-config $ StageConfig :move next-move :scale $ &max 0.2 (&min next-scale 8)
                 render-stage-for-viewer!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number (-> Unit) (:features :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.core
-          :require (|pixi.js :as PIXI) (phlox.schema :as schema)
-            phlox.render :refer $ render-element update-element update-children
-            phlox.util :refer $ index-items remove-nil-values detect-func-in-map?
-            phlox.check :refer $ dev-check lilac-color lilac-rect lilac-text lilac-container lilac-graphics lilac-point lilac-circle dev-check-message lilac-line-style lilac-polyline lilac-line-segments lilac-event-map
-            phlox.keyboard :refer $ handle-keyboard-events
-            phlox.complex :as complex
-            phlox.math :refer $ vec-length
-            |hsluv :refer $ Hsluv
-            |pixi.js :refer $ Color
-            js-ffi.browser :as browser
-            |@quamolit/phlox-utils :refer $ hcl_to_hex
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.core $ :require (|pixi.js :as PIXI) (phlox.schema :as schema)
+          phlox.render :refer $ render-element update-element update-children
+          phlox.util :refer $ index-items remove-nil-values detect-func-in-map?
+          phlox.check :refer $ dev-check lilac-color lilac-rect lilac-text lilac-container lilac-graphics lilac-point lilac-circle dev-check-message lilac-line-style lilac-polyline lilac-line-segments lilac-event-map
+          phlox.keyboard :refer $ handle-keyboard-events
+          phlox.complex :as complex
+          phlox.math :refer $ vec-length
+          |hsluv :refer $ Hsluv
+          |pixi.js :refer $ Color
+          js-ffi.browser :as browser
+          |@quamolit/phlox-utils :refer $ hcl_to_hex
     'phlox.cursor $ %{} 'FileEntry
       :defs $ {}
-        'assoc-state-path $ %{} 'CodeEntry (:doc |)
+        'assoc-state-path $ %{} 'CodeEntry
           :code $ quote $ defn assoc-state-path (tree path data)
             match (first path)
               (:none) tree
@@ -3026,52 +2764,45 @@
                     let
                         branch $ phlox.util/prop-map-or tree k $ {}
                       assoc tree k $ assoc-state-path branch rest-path data
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (List phlox.schema/PhloxChildKey) phlox.schema/PhloxPropValue
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
-        'update-states $ %{} 'CodeEntry (:doc |)
+        'update-states $ %{} 'CodeEntry
           :code $ quote $ defn update-states (store cursor data)
             assoc store :states $ assoc-state-path
               phlox.util/prop-map-or store :states $ {}
               conj cursor :data
               , data
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (List phlox.schema/PhloxChildKey) phlox.schema/PhloxPropValue
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.cursor
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.cursor
     'phlox.input $ %{} 'FileEntry
       :defs $ {}
-        'lilac-input $ %{} 'CodeEntry (:doc |)
+        'lilac-input $ %{} 'CodeEntry
           :code $ quote $ def lilac-input &unit
-          :examples $ []
           :schema $ quote Unit
-        'request-text! $ %{} 'CodeEntry (:doc |)
+        'request-text! $ %{} 'CodeEntry
           :code $ quote $ defn request-text! (e options cb) (dev-check options lilac-input)
             prompt-at!
               [] (-> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-x) (-> e phlox.core/ffi-event-data phlox.core/ffi-global phlox.core/ffi-object-y)
               , options cb
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxPropValue (Map Tag phlox.schema/PhloxPropValue)
             Fn String $ -> Unit
             -> Unit
             :features :js-ffi :state
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.input
-          :require
-            phlox.check :refer $ dev-check
-            pointed-prompt.core :refer $ prompt-at!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.input $ :require
+          phlox.check :refer $ dev-check
+          pointed-prompt.core :refer $ prompt-at!
     'phlox.keyboard $ %{} 'FileEntry
       :defs $ {}
-        'KeyboardEventValue $ %{} 'CodeEntry (:doc |)
+        'KeyboardEventValue $ %{} 'CodeEntry
           :code $ quote $ defunion KeyboardEventValue String Number Bool phlox.schema/PhloxHostObject
-          :examples $ []
           :schema $ quote UnionDef
-        'get-value $ %{} 'CodeEntry (:doc |)
+        'get-value $ %{} 'CodeEntry
           :code $ quote $ defn get-value (*x) @*x
-          :examples $ []
           :schema $ quote $ Fn (Ref T) (-> T) (:generics T) (:features :state)
-        'handle-event $ %{} 'CodeEntry (:doc |)
+        'handle-event $ %{} 'CodeEntry
           :code $ quote $ defn handle-event (kind tree event dispatch!)
             match
               phlox.util/prop-map (:props tree) :on-keyboard
@@ -3084,7 +2815,6 @@
               pair $ :children tree
               let[] (k child) pair $ handle-event kind child event dispatch!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Tag phlox.schema/PhloxElement (Map Tag phlox.schema/PhloxPropValue) phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
           :tests $ [] $ %{} 'TestEntry (:name |struct-tree-parent-child-keyboard-dispatch)
             :code $ quote $ let
@@ -3112,7 +2842,7 @@
               assert= &unit $ handle-event :down root event dispatch!
               assert= ([] :start :root :child) @calls
             :tags $ #{} :unit
-        'handle-keyboard-events $ %{} 'CodeEntry (:doc |)
+        'handle-keyboard-events $ %{} 'CodeEntry
           :code $ quote $ defn handle-keyboard-events (*tree-element dispatch!)
             let
                 target $ phlox.core/ffi-window-target
@@ -3125,11 +2855,10 @@
               phlox.core/ffi-add-event-listener target |keydown $ fn (event) (handle! :down event)
               phlox.core/ffi-add-event-listener target |keyup $ fn (event) (handle! :up event)
               phlox.core/ffi-add-event-listener target |keypress $ fn (event) (handle! :press event)
-          :examples $ []
           :schema $ quote $ Fn
             Ref $ Option phlox.schema/PhloxElement
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'wrap-event $ %{} 'CodeEntry (:doc |)
+        'wrap-event $ %{} 'CodeEntry
           :code $ quote $ defn wrap-event (event)
             {}
               :event $ phlox.core/as-host-object event
@@ -3138,54 +2867,47 @@
               :ctrl? $ phlox.core/ffi-event-ctrl? event
               :meta? $ phlox.core/ffi-event-meta? event
               :shift? $ phlox.core/ffi-event-shift? event
-          :examples $ []
           :schema $ quote $ Fn phlox.core/DomEventHost
             -> $ Map Tag KeyboardEventValue
             :features :js-ffi
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.keyboard
-          :require $ phlox.util :refer $ element?
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.keyboard $ :require
+          phlox.util :refer $ element?
     'phlox.math $ %{} 'FileEntry
       :defs $ {}
-        'angle->radian $ %{} 'CodeEntry (:doc |)
+        'angle->radian $ %{} 'CodeEntry
           :code $ quote $ defn angle->radian (x) (* x radian-ratio)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'bound-x $ %{} 'CodeEntry (:doc |)
+        'bound-x $ %{} 'CodeEntry
           :code $ quote $ defn bound-x (x lower higher)
             js-ffi.contract/expect-number |Math.min $ js/Math.min
               .unwrap-or higher $ / 1 0
               js/Math.max
                 .unwrap-or lower $ / -1 0
                 , x
-          :examples $ []
           :schema $ quote $ Fn Number (Option Number) (Option Number) (-> Number) (:features :js-ffi)
-        'ffi-pi $ %{} 'CodeEntry (:doc |)
+        'ffi-pi $ %{} 'CodeEntry
           :code $ quote $ def ffi-pi 3.141592653589793
-          :examples $ []
           :schema $ quote Number
-        'radian-ratio $ %{} 'CodeEntry (:doc |)
+        'radian-ratio $ %{} 'CodeEntry
           :code $ quote $ def radian-ratio (/ ffi-pi 180)
-          :examples $ []
           :schema $ quote Number
-        'vec-length $ %{} 'CodeEntry (:doc |)
+        'vec-length $ %{} 'CodeEntry
           :code $ quote $ defn vec-length (point)
             let[] (x y) point $ js-ffi.contract/expect-number |Math.sqrt $ js/Math.sqrt
               &+ (&* x x) (&* y y)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (-> Number) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.math
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.math
     'phlox.render $ %{} 'FileEntry
       :defs $ {}
-        'first-value $ %{} 'CodeEntry (:doc |)
+        'first-value $ %{} 'CodeEntry
           :code $ quote $ defn first-value (items)
             match (first items)
               (:some x) x
               (:none) (raise "|Expected non-empty list in first-value")
-          :examples $ []
           :schema $ quote $ Fn (List T) (-> T) (:generics T)
-        'init-box-size $ %{} 'CodeEntry (:doc |)
+        'init-box-size $ %{} 'CodeEntry
           :code $ quote $ defn init-box-size (target size-option)
             match size-option
               (:some size)
@@ -3196,12 +2918,11 @@
                     .unwrap-or (nth size 1) 0
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'init-fill $ %{} 'CodeEntry (:doc |)
+        'init-fill $ %{} 'CodeEntry
           :code $ quote $ defn init-fill (target color-option)
             let
                 g $ phlox.core/as-pixi-graphics target
@@ -3210,9 +2931,8 @@
                 (:some color) (.beginFill g color 1)
                 (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
-        'init-filters $ %{} 'CodeEntry (:doc |)
+        'init-filters $ %{} 'CodeEntry
           :code $ quote $ defn init-filters (target filters-option)
             let
                 filters $ .unwrap-or filters-option $ []
@@ -3233,12 +2953,11 @@
                       (:none) (js/console.warn "|Unknown filter:" ft)
                   calcit.js/set! (.-filters target) filters-arr
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List phlox.schema/PhloxPropValue
             -> Unit
             :features :js-ffi
-        'init-geometry $ %{} 'CodeEntry (:doc |)
+        'init-geometry $ %{} 'CodeEntry
           :code $ quote $ defn init-geometry (data)
             let
                 geo $ calcit.js/new PIXI/Geometry
@@ -3253,7 +2972,6 @@
               phlox.core/ffi-geometry-add-index! geo $ js-ffi.contract/expect-object |PIXI.Geometry.index $ calcit.js/to-js-data
                 phlox.util/prop-list-or data :index $ []
               , geo
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> JsObject) (:features :js-ffi)
         'init-scale $ %{} 'CodeEntry
           :doc "|Apply an optional `:scale` prop; none leaves the PIXI default."
@@ -3262,9 +2980,8 @@
               (:some scale) (set-scale! target scale)
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option phlox.schema/PhloxPropValue) (-> Unit) (:features :js-ffi)
-        'init-shader $ %{} 'CodeEntry (:doc |)
+        'init-shader $ %{} 'CodeEntry
           :code $ quote $ defn init-shader (data uniforms-option)
             let
                 vert $ phlox.util/prop-string-or data :vertex-source |
@@ -3274,14 +2991,12 @@
                 (:some uniforms) (.from shader-class vert frag uniforms)
                 (:none)
                   .from shader-class vert frag $ assert-type nil $ JsNullish phlox.schema/PhloxHostObject
-          :examples $ []
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxHostObject) (-> JsObject) (:features :js-ffi)
-        'last-value $ %{} 'CodeEntry (:doc |)
+        'last-value $ %{} 'CodeEntry
           :code $ quote $ defn last-value (items)
             match (last items)
               (:some x) x
               (:none) (raise "|Expected non-empty list in last-value")
-          :examples $ []
           :schema $ quote $ Fn (List T) (-> T) (:generics T)
         'read-draw-mode-alias $ %{} 'CodeEntry
           :doc "|Read a mesh `:draw-mode` prop: a tag alias or a PIXI draw mode number."
@@ -3299,20 +3014,18 @@
                   _ $ do (js/console.warn "|Unknown draw mode:" draw-mode) None
               (Number n) (Some n)
               _ $ do (js/console.warn "|Unknown draw mode:" draw-mode) None
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxPropValue
             -> $ Option Number
             :features :js-ffi
-        'render-children $ %{} 'CodeEntry (:doc |)
+        'render-children $ %{} 'CodeEntry
           :code $ quote $ defn render-children (target children dispatch!)
             &doseq (pair children)
               let[] (_k child) pair $ .addChild target $ render-element child dispatch!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'render-circle $ %{} 'CodeEntry (:doc |)
+        'render-circle $ %{} 'CodeEntry
           :code $ quote $ defn render-circle (element dispatch!)
             let
                 target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
@@ -3330,9 +3043,8 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-container $ %{} 'CodeEntry (:doc |)
+        'render-container $ %{} 'CodeEntry
           :code $ quote $ defn render-container (element dispatch!)
             let
                 target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Container
@@ -3346,9 +3058,8 @@
               init-alpha target $ phlox.util/prop-number props :alpha
               init-filters target $ phlox.util/prop-list props :filters
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-element $ %{} 'CodeEntry (:doc |)
+        'render-element $ %{} 'CodeEntry
           :code $ quote $ defn render-element (node dispatch!)
             match (:name node)
               :container $ render-container node dispatch!
@@ -3361,9 +3072,8 @@
               _ $ do
                 println "|unknown tag:" $ :name node
                 phlox.core/as-pixi-display $ calcit.js/new PIXI/Container
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-graphics $ %{} 'CodeEntry (:doc |)
+        'render-graphics $ %{} 'CodeEntry
           :code $ quote $ defn render-graphics (element dispatch!)
             let
                 target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
@@ -3379,9 +3089,8 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-image $ %{} 'CodeEntry (:doc |)
+        'render-image $ %{} 'CodeEntry
           :code $ quote $ defn render-image (element dispatch!)
             let
                 props $ :props element
@@ -3399,9 +3108,8 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-mesh $ %{} 'CodeEntry (:doc |)
+        'render-mesh $ %{} 'CodeEntry
           :code $ quote $ defn render-mesh (element dispatch!)
             let
                 props $ :props element
@@ -3434,9 +3142,8 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-rect $ %{} 'CodeEntry (:doc |)
+        'render-rect $ %{} 'CodeEntry
           :code $ quote $ defn render-rect (element dispatch!)
             let
                 target $ phlox.core/as-pixi-display $ calcit.js/new PIXI/Graphics
@@ -3454,9 +3161,8 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
-        'render-text $ %{} 'CodeEntry (:doc |)
+        'render-text $ %{} 'CodeEntry
           :code $ quote $ defn render-text (element dispatch!)
             let
                 props $ :props element
@@ -3477,7 +3183,6 @@
               init-filters target $ phlox.util/prop-list props :filters
               render-children target (:children element) dispatch!
               , target
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxDispatch (-> phlox.core/PixiDisplayHost) (:features :io :js-ffi :state)
         'set-scale! $ %{} 'CodeEntry
           :doc "|Set a PIXI scale from a `:scale` prop: one factor for both axes, or `[] x y`."
@@ -3496,9 +3201,8 @@
                     .unwrap-or (last nums) 1
               _ $ js/console.error "|unknown scale:" raw
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost phlox.schema/PhloxPropValue (-> Unit) (:features :js-ffi)
-        'update-angle $ %{} 'CodeEntry (:doc |)
+        'update-angle $ %{} 'CodeEntry
           :code $ quote $ defn update-angle (target value-option value-option0)
             when
               not $ &= value-option value-option0
@@ -3507,9 +3211,8 @@
                   (:some value) value
                   (:none) 0
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (Option Number) (-> Unit) (:features :js-ffi)
-        'update-box-size $ %{} 'CodeEntry (:doc |)
+        'update-box-size $ %{} 'CodeEntry
           :code $ quote $ defn update-box-size (target size-option size-option0)
             if
               not $ &= size-option size-option0
@@ -3525,13 +3228,12 @@
                     calcit.js/set! (.-width target) js/undefined
                     calcit.js/set! (.-height target) js/undefined
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'update-children $ %{} 'CodeEntry (:doc |)
+        'update-children $ %{} 'CodeEntry
           :code $ quote $ defn update-children (children-dict old-children-dict parent-container dispatch! options)
             let
                 old-keys $ map old-children-dict $ fn (pair)
@@ -3566,12 +3268,11 @@
                       recur idx (rest ops) xs $ rest ys
                     _ $ println "|Unknown op:" op
             , &unit
-          :examples $ []
           :schema $ quote $ Fn
             List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
             List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
             , phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (Map Tag phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
-        'update-circle $ %{} 'CodeEntry (:doc |)
+        'update-circle $ %{} 'CodeEntry
           :code $ quote $ defn update-circle (element old-element target dispatch!)
             let
                 props $ :props element
@@ -3596,9 +3297,8 @@
               update-pivot target (phlox.util/prop-numbers props :pivot) (phlox.util/prop-numbers props' :pivot)
               update-events target (phlox.util/prop-map props :on) (phlox.util/prop-map props' :on) dispatch!
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'update-container $ %{} 'CodeEntry (:doc |)
+        'update-container $ %{} 'CodeEntry
           :code $ quote $ defn update-container (element old-element target)
             let
                 props $ :props element
@@ -3610,9 +3310,8 @@
               update-pivot target (phlox.util/prop-numbers props :pivot) (phlox.util/prop-numbers props' :pivot)
               update-alpha target (phlox.util/prop-number props :alpha) (phlox.util/prop-number props' :alpha)
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost (-> Unit) (:features :js-ffi)
-        'update-draw-mode $ %{} 'CodeEntry (:doc |)
+        'update-draw-mode $ %{} 'CodeEntry
           :code $ quote $ defn update-draw-mode (target draw-mode-option draw-mode-option0)
             when (not= draw-mode-option draw-mode-option0)
               match draw-mode-option
@@ -3624,9 +3323,8 @@
                       calcit.js/set! (.-drawMode target) js/undefined
                 (:none) (eprintln "|updating draw-mode to nil")
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi)
-        'update-element $ %{} 'CodeEntry (:doc |)
+        'update-element $ %{} 'CodeEntry
           :code $ quote $ defn update-element (element old-element parent-element idx dispatch! options)
             if
               &= (:name element) (:name old-element)
@@ -3645,9 +3343,8 @@
               do (.removeChildAt parent-element idx)
                 .addChildAt parent-element (render-element element dispatch!) idx
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost Number phlox.schema/PhloxDispatch (Map Tag phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi :state)
-        'update-filters $ %{} 'CodeEntry (:doc |)
+        'update-filters $ %{} 'CodeEntry
           :code $ quote $ defn update-filters (target filters-option filters-option0)
             let
                 next-filters $ .unwrap-or filters-option $ []
@@ -3666,13 +3363,12 @@
                     assert-type nil $ JsNullish JsObject
                   init-filters target $ Some next-filters
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List phlox.schema/PhloxPropValue
             Option $ List phlox.schema/PhloxPropValue
             -> Unit
             :features :js-ffi
-        'update-geometry $ %{} 'CodeEntry (:doc |)
+        'update-geometry $ %{} 'CodeEntry
           :code $ quote $ defn update-geometry (target geo-option geo-option0)
             when
               not $ &= geo-option geo-option0
@@ -3681,13 +3377,12 @@
                   -> target .-geometry $ calcit.js/set! $ init-geometry geo
                 (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             -> Unit
             :features :js-ffi
-        'update-graphics $ %{} 'CodeEntry (:doc |)
+        'update-graphics $ %{} 'CodeEntry
           :code $ quote $ defn update-graphics (element old-element target dispatch!)
             let
                 props $ :props element
@@ -3704,9 +3399,8 @@
               update-alpha target (phlox.util/prop-number props :alpha) (phlox.util/prop-number props' :alpha)
               update-events target (phlox.util/prop-map props :on) (phlox.util/prop-map props' :on) dispatch!
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'update-image $ %{} 'CodeEntry (:doc |)
+        'update-image $ %{} 'CodeEntry
           :code $ quote $ defn update-image (element old-element target dispatch!)
             let
                 props $ :props element
@@ -3723,9 +3417,8 @@
               update-box-size target (phlox.util/prop-numbers props :size) (phlox.util/prop-numbers props' :size)
               update-events target (phlox.util/prop-map props :on) (phlox.util/prop-map props' :on) dispatch!
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'update-mesh $ %{} 'CodeEntry (:doc |)
+        'update-mesh $ %{} 'CodeEntry
           :code $ quote $ defn update-mesh (element old-element target dispatch!)
             let
                 props $ :props element
@@ -3759,9 +3452,8 @@
               update-alpha target (phlox.util/prop-number props :alpha) (phlox.util/prop-number props' :alpha)
               update-events target (phlox.util/prop-map props :on) (phlox.util/prop-map props' :on) dispatch!
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'update-rect $ %{} 'CodeEntry (:doc |)
+        'update-rect $ %{} 'CodeEntry
           :code $ quote $ defn update-rect (element old-element target dispatch!)
             let
                 props $ :props element
@@ -3788,7 +3480,6 @@
               update-alpha target (phlox.util/prop-number props :alpha) (phlox.util/prop-number props' :alpha)
               update-events target (phlox.util/prop-map props :on) (phlox.util/prop-map props' :on) dispatch!
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
         'update-scale $ %{} 'CodeEntry
           :doc "|Apply a changed `:scale` prop; a removed prop resets the scale to 1."
@@ -3798,9 +3489,8 @@
                 (:some value) value
                 (:none) 1
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue) (-> Unit) (:features :js-ffi)
-        'update-shader $ %{} 'CodeEntry (:doc |)
+        'update-shader $ %{} 'CodeEntry
           :code $ quote $ defn update-shader (target shader-option shader-option0 uniforms-option)
             when
               not $ &= shader-option shader-option0
@@ -3809,14 +3499,13 @@
                   -> target .-shader $ calcit.js/set! $ init-shader shader uniforms-option
                 (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             Option phlox.schema/PhloxHostObject
             -> Unit
             :features :js-ffi
-        'update-text $ %{} 'CodeEntry (:doc |)
+        'update-text $ %{} 'CodeEntry
           :code $ quote $ defn update-text (element old-element target)
             let
                 props $ :props element
@@ -3845,19 +3534,17 @@
                     &= :center $ phlox.util/prop-tag-or props :align :left
                     , 0.5 0
               update-filters target (phlox.util/prop-list props :filters) (phlox.util/prop-list props' :filters)
-          :examples $ []
           :schema $ quote $ Fn phlox.schema/PhloxElement phlox.schema/PhloxElement phlox.core/PixiDisplayHost (-> Unit) (:features :io :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.render
-          :require (|pixi.js :as PIXI)
-            phlox.util :refer $ use-number element? remove-nil-values index-items convert-line-style
-            phlox.util.lcs :refer $ find-minimal-ops lcs-state-0
-            phlox.render.draw :refer $ call-graphics-ops update-position update-pivot update-rotation update-alpha update-events draw-circle draw-rect init-events init-position init-pivot init-angle init-rotation init-alpha init-line-style
-            phlox.check :refer $ dev-check lilac-color lilac-rect lilac-text lilac-container lilac-graphics lilac-circle
-            phlox.config :refer $ dev?
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.render $ :require (|pixi.js :as PIXI)
+          phlox.util :refer $ use-number element? remove-nil-values index-items convert-line-style
+          phlox.util.lcs :refer $ find-minimal-ops lcs-state-0
+          phlox.render.draw :refer $ call-graphics-ops update-position update-pivot update-rotation update-alpha update-events draw-circle draw-rect init-events init-position init-pivot init-angle init-rotation init-alpha init-line-style
+          phlox.check :refer $ dev-check lilac-color lilac-rect lilac-text lilac-container lilac-graphics lilac-circle
+          phlox.config :refer $ dev?
     'phlox.render.draw $ %{} 'FileEntry
       :defs $ {}
-        'call-graphics-ops $ %{} 'CodeEntry (:doc |)
+        'call-graphics-ops $ %{} 'CodeEntry
           :code $ quote $ defn call-graphics-ops (target ops)
             let
                 g $ phlox.core/as-pixi-graphics target
@@ -3955,18 +3642,16 @@
                       (:none) &unit
                   (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (List phlox.schema/PhloxPropValue) (-> Unit) (:features :io :js-ffi)
-        'draw-circle $ %{} 'CodeEntry (:doc |)
+        'draw-circle $ %{} 'CodeEntry
           :code $ quote $ defn draw-circle (target radius-option)
             match radius-option
               (:some n)
                 .drawCircle (phlox.core/as-pixi-graphics target) 0 0 $ use-number n
               (:none) (js/console.warn "|Unknown radius" radius-option)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
-        'draw-rect $ %{} 'CodeEntry (:doc |)
+        'draw-rect $ %{} 'CodeEntry
           :code $ quote $ defn draw-rect (target size-option radius-option)
             match size-option
               (:some xs)
@@ -3984,31 +3669,28 @@
                         use-number $ .unwrap-or (last xs) 0
               (:none) (js/console.warn "|Unknown size" size-option)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             Option Number
             -> Unit
             :features :js-ffi
-        'init-alpha $ %{} 'CodeEntry (:doc |)
+        'init-alpha $ %{} 'CodeEntry
           :code $ quote $ defn init-alpha (target value-option)
             match value-option
               (:some value)
                 calcit.js/set! (.-alpha target) value
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
-        'init-angle $ %{} 'CodeEntry (:doc |)
+        'init-angle $ %{} 'CodeEntry
           :code $ quote $ defn init-angle (target value-option)
             match value-option
               (:some value)
                 calcit.js/set! (.-angle target) value
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
-        'init-events $ %{} 'CodeEntry (:doc |)
+        'init-events $ %{} 'CodeEntry
           :code $ quote $ defn init-events (target events-option dispatch!)
             match events-option
               (:some events)
@@ -4031,11 +3713,10 @@
                       (:none) &unit
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'init-line-style $ %{} 'CodeEntry (:doc |)
+        'init-line-style $ %{} 'CodeEntry
           :code $ quote $ defn init-line-style (target line-style-option)
             match line-style-option
               (:some line-style)
@@ -4048,45 +3729,41 @@
                     :cap $ read-line-cap $ phlox.util/prop-tag-or line-style :cap :butt
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             -> Unit
             :features :io :js-ffi
-        'init-pivot $ %{} 'CodeEntry (:doc |)
+        'init-pivot $ %{} 'CodeEntry
           :code $ quote $ defn init-pivot (target point-option)
             match point-option
               (:some point)
                 set-point-vector! (phlox.core/ffi-pivot target) point
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'init-position $ %{} 'CodeEntry (:doc |)
+        'init-position $ %{} 'CodeEntry
           :code $ quote $ defn init-position (target point-option)
             match point-option
               (:some point)
                 set-point-vector! (phlox.core/ffi-position target) point
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'init-rotation $ %{} 'CodeEntry (:doc |)
+        'init-rotation $ %{} 'CodeEntry
           :code $ quote $ defn init-rotation (target value-option)
             match value-option
               (:some value)
                 calcit.js/set! (.-rotation target) value
               (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (-> Unit) (:features :js-ffi)
-        'read-line-cap $ %{} 'CodeEntry (:doc |)
+        'read-line-cap $ %{} 'CodeEntry
           :code $ quote $ defn read-line-cap (x)
             let
                 line-cap $ js-cast PIXI/LINE_CAP 'phlox.core/PixiLineCapHost
@@ -4095,11 +3772,10 @@
                 :round $ line-cap :ROUND
                 :square $ line-cap :SQUARE
                 _ $ do (println "|unknown line-cap:" x) (line-cap :BUTT)
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ JsNullish JsObject
             :features :io :js-ffi
-        'read-line-join $ %{} 'CodeEntry (:doc |)
+        'read-line-join $ %{} 'CodeEntry
           :code $ quote $ defn read-line-join (x)
             let
                 line-join $ js-cast PIXI/LINE_JOIN 'phlox.core/PixiLineJoinHost
@@ -4108,18 +3784,16 @@
                 :miter $ line-join :MITER
                 :round $ line-join :ROUND
                 _ $ do (println "|unknown line-join value:" x) (line-join :MITER)
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ JsNullish JsObject
             :features :io :js-ffi
-        'set-point-vector! $ %{} 'CodeEntry (:doc |)
+        'set-point-vector! $ %{} 'CodeEntry
           :code $ quote $ defn set-point-vector! (vec xs)
             phlox.core/ffi-set-x! vec $ .unwrap-or (first xs) 0
             phlox.core/ffi-set-y! vec $ .unwrap-or (last xs) 0
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiVectorHost (List Number) (-> Unit) (:features :js-ffi)
-        'update-alpha $ %{} 'CodeEntry (:doc |)
+        'update-alpha $ %{} 'CodeEntry
           :code $ quote $ defn update-alpha (target value-option value-option0)
             when
               not $ &= value-option value-option0
@@ -4128,9 +3802,8 @@
                   (:some value) value
                   (:none) 1
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (Option Number) (-> Unit) (:features :js-ffi)
-        'update-events $ %{} 'CodeEntry (:doc |)
+        'update-events $ %{} 'CodeEntry
           :code $ quote $ defn update-events (target events-option old-events-option dispatch!)
             match old-events-option
               (:some old-events)
@@ -4166,12 +3839,11 @@
                   calcit.js/set! (.-buttonMode target) false
                   calcit.js/set! (.-eventMode target) |none
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             Option $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
             , phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-        'update-pivot $ %{} 'CodeEntry (:doc |)
+        'update-pivot $ %{} 'CodeEntry
           :code $ quote $ defn update-pivot (target point-option point-option0)
             when
               not $ &= point-option point-option0
@@ -4181,13 +3853,12 @@
                     (:none) ([] 0 0)
                 set-point-vector! (phlox.core/ffi-pivot target) point
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'update-position $ %{} 'CodeEntry (:doc |)
+        'update-position $ %{} 'CodeEntry
           :code $ quote $ defn update-position (target point-option point-option0)
             when
               not $ &= point-option point-option0
@@ -4197,13 +3868,12 @@
                     (:none) ([] 0 0)
                 set-point-vector! (phlox.core/ffi-position target) point
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
             Option $ List Number
             Option $ List Number
             -> Unit
             :features :js-ffi
-        'update-rotation $ %{} 'CodeEntry (:doc |)
+        'update-rotation $ %{} 'CodeEntry
           :code $ quote $ defn update-rotation (target value-option value-option0)
             when
               not $ &= value-option value-option0
@@ -4212,44 +3882,36 @@
                   (:some value) value
                   (:none) 0
             , &unit
-          :examples $ []
           :schema $ quote $ Fn phlox.core/PixiDisplayHost (Option Number) (Option Number) (-> Unit) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.render.draw
-          :require
-            phlox.util :refer $ use-number
-            phlox.check :refer $ dev-check dev-check-message lilac-point lilac-line-style lilac-color
-            phlox.math :refer $ angle->radian
-            phlox.render.draw :refer $ init-line-style
-            |pixi.js :as PIXI
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.render.draw $ :require
+          phlox.util :refer $ use-number
+          phlox.check :refer $ dev-check dev-check-message lilac-point lilac-line-style lilac-color
+          phlox.math :refer $ angle->radian
+          phlox.render.draw :refer $ init-line-style
+          |pixi.js :as PIXI
     'phlox.schema $ %{} 'FileEntry
       :defs $ {}
         'DrawMode $ %{} 'CodeEntry
           :doc "|A mesh `:draw-mode` prop: a tag alias such as :triangles, or a PIXI draw mode number."
           :code $ quote $ defunion DrawMode Tag Number
-          :examples $ []
           :schema $ quote UnionDef
-        'LineCap $ %{} 'CodeEntry (:doc |)
+        'LineCap $ %{} 'CodeEntry
           :code $ quote $ defenum LineCap (:butt) (:round) (:square)
-          :examples $ []
           :schema $ quote EnumDef
-        'LineJoin $ %{} 'CodeEntry (:doc |)
+        'LineJoin $ %{} 'CodeEntry
           :code $ quote $ defenum LineJoin (:miter) (:bevel) (:round)
-          :examples $ []
           :schema $ quote EnumDef
-        'LineStyleKey $ %{} 'CodeEntry (:doc |)
+        'LineStyleKey $ %{} 'CodeEntry
           :code $ quote $ defunion LineStyleKey Tag String
-          :examples $ []
           :schema $ quote UnionDef
-        'LineStyleScalar $ %{} 'CodeEntry (:doc |)
+        'LineStyleScalar $ %{} 'CodeEntry
           :code $ quote $ defunion LineStyleScalar Tag String Number Bool
-          :examples $ []
           :schema $ quote UnionDef
-        'LineStyleValue $ %{} 'CodeEntry (:doc |)
+        'LineStyleValue $ %{} 'CodeEntry
           :code $ quote $ defunion LineStyleValue Tag String Number Bool (List LineStyleScalar)
-          :examples $ []
           :schema $ quote UnionDef
-        'PathOp $ %{} 'CodeEntry (:doc |)
+        'PathOp $ %{} 'CodeEntry
           :code $ quote $ defenum PathOp
             :move-to $ List Number
             :line-to $ List Number
@@ -4263,71 +3925,56 @@
             :end-fill
             :line-style Number Number Number
             :line-style-with Number Number Number phlox.schema/LineJoin phlox.schema/LineCap
-          :examples $ []
           :schema $ quote EnumDef
-        'PhloxChild $ %{} 'CodeEntry (:doc |)
+        'PhloxChild $ %{} 'CodeEntry
           :code $ quote $ defunion PhloxChild phlox.schema/PhloxElement (Option phlox.schema/PhloxElement)
-          :examples $ []
           :schema $ quote UnionDef
-        'PhloxChildKey $ %{} 'CodeEntry (:doc |)
+        'PhloxChildKey $ %{} 'CodeEntry
           :code $ quote $ defunion PhloxChildKey Number String Tag Bool
-          :examples $ []
           :schema $ quote UnionDef
-        'PhloxDispatch $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ deftype PhloxDispatch
-            Fn phlox.schema/PhloxDispatchOp phlox.schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
-          :examples $ []
-        'PhloxDispatchOp $ %{} 'CodeEntry (:doc |)
+        'PhloxDispatch $ %{} 'CodeEntry $ :code
+          quote $ deftype PhloxDispatch $ Fn phlox.schema/PhloxDispatchOp phlox.schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
+        'PhloxDispatchOp $ %{} 'CodeEntry
           :code $ quote $ defunion PhloxDispatchOp Tag (List phlox.schema/PhloxChildKey) phlox.schema/PhloxOp
-          :examples $ []
           :schema $ quote UnionDef
-        'PhloxElement $ %{} 'CodeEntry (:doc |)
+        'PhloxElement $ %{} 'CodeEntry
           :code $ quote $ defstruct PhloxElement (:name Tag)
             :props $ Map Tag phlox.schema/PhloxPropValue
             :children $ List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
-          :examples $ []
           :schema $ quote StructDef
-        'PhloxEventHandler $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ deftype PhloxEventHandler
-            Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-          :examples $ []
-        'PhloxHostObject $ %{} 'CodeEntry (:doc |)
+        'PhloxEventHandler $ %{} 'CodeEntry $ :code
+          quote $ deftype PhloxEventHandler $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+        'PhloxHostObject $ %{} 'CodeEntry
           :code $ quote $ deftrait PhloxHostObject
             .to-string $ Fn phlox.schema/PhloxHostObject $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} $ :to-string |toString
           :schema $ quote Trait
-        'PhloxOp $ %{} 'CodeEntry (:doc |)
+        'PhloxOp $ %{} 'CodeEntry
           :code $ quote $ defenum PhloxOp
             :states (List phlox.schema/PhloxChildKey) (Option phlox.schema/PhloxPropValue)
             :op Tag $ Option phlox.schema/PhloxPropValue
-          :examples $ []
           :schema $ quote EnumDef
-        'PhloxPropValue $ %{} 'CodeEntry (:doc |)
+        'PhloxPropValue $ %{} 'CodeEntry
           :code $ quote $ defunion PhloxPropValue Bool Number String Tag phlox.schema/PhloxHostObject (List phlox.schema/PhloxPropValue) (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue)
             Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
-          :examples $ []
           :schema $ quote UnionDef
         'Scale $ %{} 'CodeEntry
           :doc "|A `:scale` prop: one factor for both axes, or `[] x y`."
           :code $ quote $ defunion Scale Number (List Number)
-          :examples $ []
           :schema $ quote UnionDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.schema
     'phlox.util $ %{} 'FileEntry
       :defs $ {}
-        '*ctx-instance $ %{} 'CodeEntry (:doc |)
+        '*ctx-instance $ %{} 'CodeEntry
           :code $ quote $ defref *ctx-instance None
-          :examples $ []
           :schema $ quote $ Ref (Option phlox.core/CanvasContextHost)
-        'as-element $ %{} 'CodeEntry (:doc |)
+        'as-element $ %{} 'CodeEntry
           :code $ quote $ defn as-element (x)
             match x
               (schema/PhloxElement el) (Some el)
               (Option opt) opt
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxChild
             -> $ Option schema/PhloxElement
         'as-option $ %{} 'CodeEntry
@@ -4336,10 +3983,9 @@
             match value
               (Option opt) opt
               _ $ Some value
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option schema/PhloxPropValue
-        'camel-case $ %{} 'CodeEntry (:doc |)
+        'camel-case $ %{} 'CodeEntry
           :code $ quote $ defn camel-case (x)
             let
                 parts $ split x |-
@@ -4360,18 +4006,16 @@
                                   .to-upper-case $ js-string ch
                                   &str:slice part 1
                           recur (rest xs) next-acc
-          :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
-        'canvas-center! $ %{} 'CodeEntry (:doc |)
+        'canvas-center! $ %{} 'CodeEntry
           :code $ quote $ defn canvas-center! ()
             []
               &* 0.5 $ phlox.core/ffi-window-width
               &* 0.5 $ phlox.core/ffi-window-height
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
             :features :js-ffi
-        'convert-line-style $ %{} 'CodeEntry (:doc |)
+        'convert-line-style $ %{} 'CodeEntry
           :code $ quote $ defn convert-line-style (props)
             let
                 gradient $ js-cast PIXI/TEXT_GRADIENT 'phlox.core/PixiTextGradientHost
@@ -4417,9 +4061,8 @@
                               _ $ do (println "|Unknown style value:" v) acc
                         recur (rest xs) next-acc
               js-ffi.contract/expect-object |PIXI.TextStyle $ calcit.js/to-js-data entries
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) (-> JsObject) (:features :io :js-ffi)
-        'detect-func-in-map? $ %{} 'CodeEntry (:doc |)
+        'detect-func-in-map? $ %{} 'CodeEntry
           :code $ quote $ defn detect-func-in-map? (params)
             match (first params)
               (:none) false
@@ -4432,14 +4075,12 @@
                           (:some v) (fn? v)
                           (:none) false
                   , true $ recur $ rest params
-          :examples $ []
           :schema $ quote $ Fn (List T) (-> Bool) (:generics T) (:open :reflect)
-        'element? $ %{} 'CodeEntry (:doc |)
+        'element? $ %{} 'CodeEntry
           :code $ quote $ defn element? (x)
             .some? $ as-element x
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxChild (-> Bool)
-        'filter-children $ %{} 'CodeEntry (:doc |)
+        'filter-children $ %{} 'CodeEntry
           :code $ quote $ defn filter-children (pairs)
             loop
                 xs pairs
@@ -4456,11 +4097,10 @@
                             append acc pair
                         (:none) acc
                     recur (rest xs) next-acc
-          :examples $ []
           :schema $ quote $ Fn
             List $ Tuple schema/PhloxChildKey schema/PhloxChild
             -> $ List $ Tuple schema/PhloxChildKey schema/PhloxElement
-        'index-children $ %{} 'CodeEntry (:doc |)
+        'index-children $ %{} 'CodeEntry
           :code $ quote $ defn index-children (children)
             loop
                 idx 0
@@ -4478,18 +4118,16 @@
                             append acc pair
                         (:none) acc
                     recur (inc idx) (rest xs) next-acc
-          :examples $ []
           :schema $ quote $ Fn (List schema/PhloxChild)
             -> $ List $ Tuple schema/PhloxChildKey schema/PhloxElement
-        'index-items $ %{} 'CodeEntry (:doc |)
+        'index-items $ %{} 'CodeEntry
           :code $ quote $ defn index-items (xs)
             -> xs $ map-indexed $ fn (idx x) ([] idx x)
-          :examples $ []
           :schema $ quote $ Fn (List T)
             -> $ List $ List Dynamic
             :generics T
             :open :decode
-        'measure-text-width! $ %{} 'CodeEntry (:doc |)
+        'measure-text-width! $ %{} 'CodeEntry
           :code $ quote $ defn measure-text-width! (text size font-family)
             let
                 ctx $ match @*ctx-instance
@@ -4503,7 +4141,6 @@
                       , created
               phlox.core/ffi-set-font! ctx $ str size "|px " font-family
               phlox.core/ffi-text-width $ phlox.core/ffi-measure-text ctx text
-          :examples $ []
           :schema $ quote $ Fn String Number String (-> Number) (:features :js-ffi :state)
         'prop $ %{} 'CodeEntry
           :doc "|Read a prop of an untyped map as an Option: a nil map, a missing key, a nil value and a none value are all none; an Option value is used as it is."
@@ -4511,100 +4148,86 @@
             match (get props key)
               (:some value) (as-option value)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option schema/PhloxPropValue
-        'prop-bool $ %{} 'CodeEntry (:doc |)
+        'prop-bool $ %{} 'CodeEntry
           :code $ quote $ defn prop-bool (props key)
             match (prop props key)
               (:some v) (val->bool v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option Bool
-        'prop-bool-or $ %{} 'CodeEntry (:doc |)
+        'prop-bool-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-bool-or (props key default)
             .unwrap-or (prop-bool props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey Bool (-> Bool)
-        'prop-cursor $ %{} 'CodeEntry (:doc |)
+        'prop-cursor $ %{} 'CodeEntry
           :code $ quote $ defn prop-cursor (states)
             match (prop states :cursor)
               (:some v)
                 .unwrap-or (val->cursor v) ([])
               (:none) ([])
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue)
             -> $ List schema/PhloxChildKey
-        'prop-fn $ %{} 'CodeEntry (:doc |)
+        'prop-fn $ %{} 'CodeEntry
           :code $ quote $ defn prop-fn (props key)
             match (prop props key)
               (:some v) (val->fn v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option schema/PhloxEventHandler
-        'prop-host $ %{} 'CodeEntry (:doc |)
+        'prop-host $ %{} 'CodeEntry
           :code $ quote $ defn prop-host (props key)
             match (prop props key)
               (:some v) (val->host v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option schema/PhloxHostObject
-        'prop-list $ %{} 'CodeEntry (:doc |)
+        'prop-list $ %{} 'CodeEntry
           :code $ quote $ defn prop-list (props key)
             match (prop props key)
               (:some v) (val->list v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option $ List schema/PhloxPropValue
-        'prop-list-or $ %{} 'CodeEntry (:doc |)
+        'prop-list-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-list-or (props key default)
             .unwrap-or (prop-list props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey (List schema/PhloxPropValue)
             -> $ List schema/PhloxPropValue
-        'prop-map $ %{} 'CodeEntry (:doc |)
+        'prop-map $ %{} 'CodeEntry
           :code $ quote $ defn prop-map (props key)
             match (prop props key)
               (:some v) (val->map v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option $ Map schema/PhloxChildKey schema/PhloxPropValue
-        'prop-map-or $ %{} 'CodeEntry (:doc |)
+        'prop-map-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-map-or (props key default)
             .unwrap-or (prop-map props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey (Map schema/PhloxChildKey schema/PhloxPropValue)
             -> $ Map schema/PhloxChildKey schema/PhloxPropValue
-        'prop-number $ %{} 'CodeEntry (:doc |)
+        'prop-number $ %{} 'CodeEntry
           :code $ quote $ defn prop-number (props key)
             match (prop props key)
               (:some v) (val->number v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option Number
-        'prop-number-or $ %{} 'CodeEntry (:doc |)
+        'prop-number-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-number-or (props key default)
             .unwrap-or (prop-number props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey Number (-> Number)
-        'prop-numbers $ %{} 'CodeEntry (:doc |)
+        'prop-numbers $ %{} 'CodeEntry
           :code $ quote $ defn prop-numbers (props key)
             match (prop props key)
               (:some v) (val->numbers v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option $ List Number
-        'prop-numbers-or $ %{} 'CodeEntry (:doc |)
+        'prop-numbers-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-numbers-or (props key default)
             .unwrap-or (prop-numbers props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey (List Number)
             -> $ List Number
         'prop-or $ %{} 'CodeEntry
@@ -4613,46 +4236,39 @@
             match (prop props key)
               (:some value) value
               (:none) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey schema/PhloxPropValue (-> schema/PhloxPropValue)
-        'prop-string $ %{} 'CodeEntry (:doc |)
+        'prop-string $ %{} 'CodeEntry
           :code $ quote $ defn prop-string (props key)
             match (prop props key)
               (:some v) (val->string v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option String
-        'prop-string-or $ %{} 'CodeEntry (:doc |)
+        'prop-string-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-string-or (props key default)
             .unwrap-or (prop-string props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey String (-> String)
-        'prop-tag $ %{} 'CodeEntry (:doc |)
+        'prop-tag $ %{} 'CodeEntry
           :code $ quote $ defn prop-tag (props key)
             match (prop props key)
               (:some v) (val->tag v)
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey
             -> $ Option Tag
-        'prop-tag-or $ %{} 'CodeEntry (:doc |)
+        'prop-tag-or $ %{} 'CodeEntry
           :code $ quote $ defn prop-tag-or (props key default)
             .unwrap-or (prop-tag props key) default
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey Tag (-> Tag)
-        'rand-color $ %{} 'CodeEntry (:doc |)
+        'rand-color $ %{} 'CodeEntry
           :code $ quote $ defn rand-color ()
             floor $ * (random) 0xffffff
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'remove-nil-values $ %{} 'CodeEntry (:doc |)
+        'remove-nil-values $ %{} 'CodeEntry
           :code $ quote $ defn remove-nil-values (dict)
             -> dict $ filter $ fn (pair)
               match (last pair)
                 (:some v) (non-nil? v)
                 (:none) false
-          :examples $ []
           :schema $ quote $ Fn
             List $ List T
             -> $ List $ List T
@@ -4673,25 +4289,22 @@
                   (String s) s
                   (Number n) (str n)
                   (Bool b) (str b)
-          :examples $ []
           :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey (-> schema/PhloxPropValue)
-        'use-number $ %{} 'CodeEntry (:doc |)
+        'use-number $ %{} 'CodeEntry
           :code $ quote $ defn use-number (n)
             if
               js-ffi.contract/expect-bool |isNaN $ js/isNaN n
               do (js/console.error "|Invalid number:" n) 0
               , n
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-        'val->bool $ %{} 'CodeEntry (:doc |)
+        'val->bool $ %{} 'CodeEntry
           :code $ quote $ defn val->bool (v)
             match v
               (Bool b) (Some b)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option Bool
-        'val->child-key $ %{} 'CodeEntry (:doc |)
+        'val->child-key $ %{} 'CodeEntry
           :code $ quote $ defn val->child-key (v)
             match v
               (Number n)
@@ -4711,10 +4324,9 @@
                     k $ assert-type b schema/PhloxChildKey
                   Some k
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option schema/PhloxChildKey
-        'val->cursor $ %{} 'CodeEntry (:doc |)
+        'val->cursor $ %{} 'CodeEntry
           :code $ quote $ defn val->cursor (v)
             match v
               (List xs)
@@ -4726,50 +4338,44 @@
                         (:none) acc
                   Some out
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option $ List schema/PhloxChildKey
-        'val->fn $ %{} 'CodeEntry (:doc |)
+        'val->fn $ %{} 'CodeEntry
           :code $ quote $ defn val->fn (v)
             match v
               (Fn f) (Some f)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option schema/PhloxEventHandler
-        'val->host $ %{} 'CodeEntry (:doc |)
+        'val->host $ %{} 'CodeEntry
           :code $ quote $ defn val->host (v)
             match v
               (schema/PhloxHostObject h) (Some h)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option schema/PhloxHostObject
-        'val->list $ %{} 'CodeEntry (:doc |)
+        'val->list $ %{} 'CodeEntry
           :code $ quote $ defn val->list (v)
             match v
               (List xs) (Some xs)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option $ List schema/PhloxPropValue
-        'val->map $ %{} 'CodeEntry (:doc |)
+        'val->map $ %{} 'CodeEntry
           :code $ quote $ defn val->map (v)
             match v
               (Map m) (Some m)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option $ Map schema/PhloxChildKey schema/PhloxPropValue
-        'val->number $ %{} 'CodeEntry (:doc |)
+        'val->number $ %{} 'CodeEntry
           :code $ quote $ defn val->number (v)
             match v
               (Number n) (Some n)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option Number
-        'val->numbers $ %{} 'CodeEntry (:doc |)
+        'val->numbers $ %{} 'CodeEntry
           :code $ quote $ defn val->numbers (v)
             match v
               (List xs)
@@ -4781,52 +4387,45 @@
                         _ acc
                   Some nums
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option $ List Number
-        'val->string $ %{} 'CodeEntry (:doc |)
+        'val->string $ %{} 'CodeEntry
           :code $ quote $ defn val->string (v)
             match v
               (String s) (Some s)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option String
-        'val->tag $ %{} 'CodeEntry (:doc |)
+        'val->tag $ %{} 'CodeEntry
           :code $ quote $ defn val->tag (v)
             match v
               (Tag t) (Some t)
               _ None
-          :examples $ []
           :schema $ quote $ Fn schema/PhloxPropValue
             -> $ Option Tag
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.util
-          :require
-            js-ffi.browser :refer $ random
-            |pixi.js :as PIXI
-            phlox.schema :as schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.util $ :require
+          js-ffi.browser :refer $ random
+          |pixi.js :as PIXI
+          phlox.schema :as schema
     'phlox.util.lcs $ %{} 'FileEntry
       :defs $ {}
-        'ChildChange $ %{} 'CodeEntry (:doc |)
+        'ChildChange $ %{} 'CodeEntry
           :code $ quote $ defstruct ChildChange (:generics K) (:kind Tag) (:key K)
-          :examples $ []
           :schema $ quote StructDef
-        'LcsState $ %{} 'CodeEntry (:doc |)
+        'LcsState $ %{} 'CodeEntry
           :code $ quote $ defstruct LcsState (:generics K) (:step Number)
             :acc $ List $ ChildChange K
-          :examples $ []
           :schema $ quote StructDef
-        'append-op $ %{} 'CodeEntry (:doc |)
+        'append-op $ %{} 'CodeEntry
           :code $ quote $ defn append-op (state kind key cost)
             LcsState :step
               + (:step state) cost
               , :acc $ append (:acc state) (ChildChange :kind kind :key key)
-          :examples $ []
           :schema $ quote $ Fn (LcsState K) Tag K Number
             -> $ LcsState K
             :generics K
-        'find-minimal-ops $ %{} 'CodeEntry (:doc |)
+        'find-minimal-ops $ %{} 'CodeEntry
           :code $ quote $ defn find-minimal-ops (state xs ys)
             match (first xs)
               (:none)
@@ -4852,7 +4451,6 @@
                         if
                           <= (:step solution-a) (:step solution-b)
                           , solution-a solution-b
-          :examples $ []
           :schema $ quote $ Fn (LcsState K) (List K) (List K)
             -> $ LcsState K
             :generics K
@@ -4877,43 +4475,36 @@
                 LcsState :step 3 :acc $ [] (ChildChange :kind :remains :key |a) (ChildChange :kind :add :key |b1) (ChildChange :kind :add :key |b2) (ChildChange :kind :add :key |b3) (ChildChange :kind :remains :key |c)
                 find-minimal-ops (lcs-state-0) ([] |a |c) ([] |a |b1 |b2 |b3 |c)
             :tags $ #{} :unit
-        'lcs-state-0 $ %{} 'CodeEntry (:doc |)
+        'lcs-state-0 $ %{} 'CodeEntry
           :code $ quote $ defn lcs-state-0 ()
             LcsState :step 0 :acc $ []
-          :examples $ []
           :schema $ quote $ Fn
             -> $ LcsState K
             :generics K
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.util.lcs
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.util.lcs
     'phlox.util.styles $ %{} 'FileEntry
       :defs $ {}
-        'LayoutValue $ %{} 'CodeEntry (:doc |)
+        'LayoutValue $ %{} 'CodeEntry
           :code $ quote $ defunion LayoutValue Number Tag
-          :examples $ []
           :schema $ quote UnionDef
-        'font-code $ %{} 'CodeEntry (:doc |)
+        'font-code $ %{} 'CodeEntry
           :code $ quote $ def font-code "|Source Code Pro, Menlo, Ubuntu Mono, Consolas, monospace"
-          :examples $ []
           :schema $ quote String
-        'font-normal $ %{} 'CodeEntry (:doc |)
+        'font-normal $ %{} 'CodeEntry
           :code $ quote $ def font-normal "|Hind, Helvetica, Arial, sans-serif"
-          :examples $ []
           :schema $ quote String
-        'layout-column $ %{} 'CodeEntry (:doc |)
+        'layout-column $ %{} 'CodeEntry
           :code $ quote $ def layout-column
             {} (:display |flex) (:align-items |stretch) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'layout-expand $ %{} 'CodeEntry (:doc |)
+        'layout-expand $ %{} 'CodeEntry
           :code $ quote $ def layout-expand
             {} (:flex 1) (:overflow :auto)
-          :examples $ []
           :schema $ quote $ Map Tag LayoutValue
-        'layout-row $ %{} 'CodeEntry (:doc |)
+        'layout-row $ %{} 'CodeEntry
           :code $ quote $ def layout-row
             {} (:display |flex) (:align-items |stretch) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns phlox.util.styles
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.util.styles
