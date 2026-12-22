@@ -1,5 +1,5 @@
 
-{} (:calcit-version |0.69.1)
+{} (:calcit-version |0.75.0)
   :version |0.13.19
   :dependencies $ {} (|Triadica/touch-control |0.0.67)
     |calcit-lang/js-ffi |0.2.52
