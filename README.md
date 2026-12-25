@@ -6,6 +6,8 @@ Phlox in calcit-js
 
 Previews http://r.tiye.me/Phlox-GL/phlox/ .
 
+Browse `calcit.cirru` online in <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Phlox-GL/phlox" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>.
+
 ### 0.13.0 使用者影响
 
 `PathOp` 新增 `:begin-fill`，接收数字颜色和透明度，用于构造类型化填充路径。直接穷尽匹配 `PathOp` 的调用方需要增加此分支；原 `g :begin-fill` 行为不变。
@@ -20,7 +22,7 @@ Previews http://r.tiye.me/Phlox-GL/phlox/ .
 
 ### 当前工具链与使用者影响
 
-0.13.9 配对 Calcit CLI / `@calcit/procs` **0.62.0-alpha.5**、Touch Control 0.0.57、Pointed Prompt 0.0.44 和 JS-FFI 0.2.44；Touch Control 和 Pointed Prompt 均已发布正式标签。已发布 0.13.8 配对 Calcit 0.61.0，0.13.7 配对 Calcit 0.60.1，0.13.0 继续配对 Calcit 0.45.1、Touch Control 0.0.45、Pointed Prompt 0.0.32 和 JS-FFI 0.2.24。旋转滑块在未提供标签时保持无文字，有标签时正常显示，避免启动时报错。升级后重新安装依赖、生成 JS 并刷新。无参数的 `close-path`、`end-fill`、`begin-hole`、`end-hole` 可直接通过 `g` 使用。
+0.13.20 配对 Calcit CLI / `@calcit/procs` **0.79.0**、Touch Control **0.0.68**、Pointed Prompt **0.0.56** 和 JS-FFI **0.2.55**；上述依赖均已发布正式标签。已发布 0.13.8 配对 Calcit 0.61.0，0.13.7 配对 Calcit 0.60.1，0.13.0 继续配对 Calcit 0.45.1、Touch Control 0.0.45、Pointed Prompt 0.0.32 和 JS-FFI 0.2.24。旋转滑块在未提供标签时保持无文字，有标签时正常显示，避免启动时报错。升级后重新安装依赖、生成 JS 并刷新。无参数的 `close-path`、`end-fill`、`begin-hole`、`end-hole` 可直接通过 `g` 使用。
 
 `phlox.keyboard/wrap-event` 的 Map 值改为 `KeyboardEventValue` union：原始 DOM 事件、String、Number 或 Bool。`handle-event` 用泛型保留调用方传入的 Map 值类型；字段与运行行为不变，直接使用这些函数的调用方可按实际类型处理值。
 
