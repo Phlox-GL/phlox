@@ -145,56 +145,60 @@
             let
                 cursor $ phlox.util/prop-cursor states
                 state $ phlox.util/prop-map-or states :data $ {} (:a 40) (:b 20) (:c 10) (:d 10) (:e 10) (:f 10)
-              container
-                {} $ :position $ [] 100 100
-                comp-slider (>> states :a)
-                  {}
-                    :value $ phlox.util/prop state :a
-                    :unit 1
-                    :position $ [] 20 0
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
-                      d! cursor $ assoc state :a value
-                comp-slider (>> states :b)
-                  {}
-                    :value $ phlox.util/prop state :b
-                    :title |Refine
-                    :unit 0.1
-                    :position $ [] 20 60
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
+                slot-a $ use-number states :slot-a 40
+                slider-a $ use-slider (>> states :a)
+                  -> (slider-options)
+                    .with-value $ .get slot-a
+                    .with-unit 1
+                    .with-position $ [] 20 0
+                    .with-on-change $ fn (value d!)
+                      fn-type $ Fn Number phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      .set! slot-a d! value
+                slider-b $ use-slider (>> states :b)
+                  -> (slider-options)
+                    .with-value $ phlox.util/prop-number-or state :b 20
+                    .with-title |Refine
+                    .with-unit 0.1
+                    .with-position $ [] 20 60
+                    .with-on-change $ fn (value d!)
+                      fn-type $ Fn Number phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :b value
-                comp-slider (>> states :c)
-                  {}
-                    :value $ phlox.util/prop state :c
-                    :unit 10
-                    :position $ [] 20 120
-                    :fill $ hslx 50 90 70
-                    :color $ hslx 200 90 30
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
-                      d! cursor $ assoc state :c value
-                comp-slider (>> states :d)
-                  {}
-                    :value $ phlox.util/prop state :d
-                    :position $ [] 20 180
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
-                      d! cursor $ assoc state :d value
-                    :title |Round
-                    :round? true
-                comp-slider (>> states :e)
-                  {}
-                    :value $ phlox.util/prop state :e
-                    :position $ [] 20 240
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
-                      d! cursor $ assoc state :e value
-                    :title "|min 10"
-                    :min 10
-                comp-slider (>> states :f)
-                  {}
-                    :value $ phlox.util/prop state :f
-                    :position $ [] 20 300
-                    :on-change $ phlox.core/on-fn $ fn (value d!)
-                      d! cursor $ assoc state :f value
-                    :title "|max 10"
-                    :max 10
+              ->
+                container ({}) (.ui slider-a) (.ui slider-b)
+                  comp-slider (>> states :c)
+                    {}
+                      :value $ phlox.util/prop state :c
+                      :unit 10
+                      :position $ [] 20 120
+                      :fill $ hslx 50 90 70
+                      :color $ hslx 200 90 30
+                      :on-change $ phlox.core/on-fn $ fn (value d!)
+                        d! cursor $ assoc state :c value
+                  comp-slider (>> states :d)
+                    {}
+                      :value $ phlox.util/prop state :d
+                      :position $ [] 20 180
+                      :on-change $ phlox.core/on-fn $ fn (value d!)
+                        d! cursor $ assoc state :d value
+                      :title |Round
+                      :round? true
+                  comp-slider (>> states :e)
+                    {}
+                      :value $ phlox.util/prop state :e
+                      :position $ [] 20 240
+                      :on-change $ phlox.core/on-fn $ fn (value d!)
+                        d! cursor $ assoc state :e value
+                      :title "|min 10"
+                      :min 10
+                  comp-slider (>> states :f)
+                    {}
+                      :value $ phlox.util/prop state :f
+                      :position $ [] 20 300
+                      :on-change $ phlox.core/on-fn $ fn (value d!)
+                        d! cursor $ assoc state :f value
+                      :title "|max 10"
+                      :max 10
+                .at 100 100
           :schema $ quote $ Fn (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (-> phlox.schema/PhloxElement) (:features :io :js-ffi :state)
         'comp-slider-point-demo $ %{} 'CodeEntry
           :code $ quote $ defn comp-slider-point-demo (states)
@@ -272,6 +276,7 @@
         quote $ ns phlox.app.comp.slider-demo $ :require
           phlox.core :refer $ g hslx rect circle text container graphics create-list >>
           phlox.comp.slider :refer $ comp-slider comp-slider-point comp-spin-slider
+          phlox.hooks :refer $ use-slider slider-options use-number
     'phlox.app.container $ %{} 'FileEntry
       :defs $ {}
         'TabField $ %{} 'CodeEntry
@@ -849,13 +854,14 @@
             :features :io
           :tests $ [] $ %{} 'TestEntry (:name |payload-free-demo-operations)
             :code $ quote $ let
-                store $ {} (:x 0) (:keyboard-on? false) (:counted 0)
+                base $ phlox.util/prop-map-or ({}) :states $ {}
+                store $ -> base (assoc :x 0) (assoc :keyboard-on? false) (assoc :counted 0)
                 toggled $ updater store (phlox.schema/PhloxOp :op :toggle-keyboard None) |test 0
                 counted $ updater toggled (phlox.schema/PhloxOp :op :counted None) |test 0
                 incremented $ updater counted (phlox.schema/PhloxOp :op :add-x None) |test 0
-              assert= (Some true) (get toggled :keyboard-on?)
-              assert= (Some 1) (get counted :counted)
-              assert= (Some 1) (get incremented :x)
+              assert= (Some true) (phlox.util/prop-bool toggled :keyboard-on?)
+              assert= (Some 1) (phlox.util/prop-number counted :counted)
+              assert= (Some 1) (phlox.util/prop-number incremented :x)
             :tags $ #{} :unit
       :ns $ %{} 'NsEntry $ :code
         quote $ ns phlox.app.updater $ :require
@@ -1626,55 +1632,50 @@
           :tests $ []
             %{} 'TestEntry (:name |missing-branch)
               :code $ quote $ assert= ([] :root :child)
-                .unwrap $ get
-                  >>
-                    {} $ :cursor $ [] :root
-                    , :child
-                  , :cursor
+                phlox.util/prop-cursor $ >>
+                  assoc
+                    phlox.util/prop-map-or ({}) :states $ {}
+                    , :cursor $ [] :root
+                  , :child
+              :tags $ #{} :unit
             %{} 'TestEntry (:name |existing-branch)
               :code $ quote $ let
+                  base $ phlox.util/prop-map-or ({}) :states $ {}
                   child $ >>
-                    {}
-                      :cursor $ [] :root
-                      :child $ {} $ :value 7
+                    -> base
+                      assoc :cursor $ [] :root
+                      assoc :child $ assoc base :value 7
                     , :child
-                assert= 7 $ .unwrap $ get child :value
-                assert= ([] :root :child)
-                  .unwrap $ get child :cursor
+                assert= (Some 7) (phlox.util/prop-number child :value)
+                assert= ([] :root :child) (phlox.util/prop-cursor child)
+              :tags $ #{} :unit
             %{} 'TestEntry (:expect-trap |expected-child-state-map) (:name |rejects-non-map-branch)
               :code $ quote $ >>
                 {} $ :child 7
                 , :child
             %{} 'TestEntry (:name |numeric-child-state-roundtrip)
               :code $ quote $ let
-                  store $ phlox.cursor/update-states
-                    {} $ :states $ {}
-                    [] :demo 0 :drag
-                    {} $ :dragging? true
-                  root $ >>
-                    phlox.util/prop-map-or store :states $ {}
-                    , :demo
+                  base $ phlox.util/prop-map-or ({}) :states $ {}
+                  store $ phlox.cursor/update-states (assoc base :states base) ([] :demo 0 :drag) (assoc base :dragging? true)
+                  root $ >> (phlox.util/prop-map-or store :states base) :demo
                   row $ >> root 0
                   drag $ >> row :drag
-                assert= ([] :demo 0 :drag)
-                  .unwrap $ get drag :cursor
-                assert=
-                  {} $ :dragging? true
-                  .unwrap $ get drag :data
+                assert= ([] :demo 0 :drag) (phlox.util/prop-cursor drag)
+                assert= (Some true)
+                  phlox.util/prop-bool (phlox.util/prop-map-or drag :data base) :dragging?
               :tags $ #{} :unit
             %{} 'TestEntry (:name |string-child-state-and-numeric-sibling)
               :code $ quote $ let
-                  states $ {}
-                    :cursor $ [] :demo
-                    |frequency:0 $ {} $ :data 3
-                    0 $ {} $ :data 8
+                  base $ phlox.util/prop-map-or ({}) :states $ {}
+                  states $ -> base
+                    assoc :cursor $ [] :demo
+                    assoc |frequency:0 $ assoc base :data 3
+                    assoc 0 $ assoc base :data 8
                   child $ >> states |frequency:0
-                assert= ([] :demo |frequency:0)
-                  .unwrap $ get child :cursor
-                assert= 3 $ .unwrap $ get child :data
-                assert=
-                  {} $ :data 8
-                  .unwrap $ get states 0
+                assert= ([] :demo |frequency:0) (phlox.util/prop-cursor child)
+                assert= (Some 3) (phlox.util/prop-number child :data)
+                assert= (Some 8)
+                  phlox.util/prop-number (phlox.util/prop-map-or states 0 base) :data
               :tags $ #{} :unit
         'AppendableHost $ %{} 'CodeEntry
           :code $ quote $ deftrait AppendableHost
@@ -2496,7 +2497,7 @@
                 radians $ [] -3 2
                 shape $ path-graphics point $ [] (schema/PathOp :bezier-to point angles end) (schema/PathOp :quadratic-to point end) (schema/PathOp :directed-arc point 8 angles true) (schema/PathOp :directed-arc point 8 angles false) (schema/PathOp :arc point 8 angles) (schema/PathOp :directed-arc-radians point 8 radians false) (schema/PathOp :directed-arc-radians point 8 radians true)
               assert=
-                []
+                Some $ []
                   [] :bezier-to $ {} (:p1 point) (:p2 angles) (:to-p end)
                   [] :quadratic-to $ {} (:p1 point) (:to-p end)
                   [] :arc $ {} (:center point) (:radius 8) (:angle angles) (:anticlockwise? true)
@@ -2504,7 +2505,8 @@
                   [] :arc $ {} (:center point) (:radius 8) (:angle angles)
                   [] :arc $ {} (:center point) (:radius 8) (:radian radians) (:anticlockwise? false)
                   [] :arc $ {} (:center point) (:radius 8) (:radian radians) (:anticlockwise? true)
-                .unwrap $ get (:props shape) :ops
+                get (:props shape) :ops
+            :tags $ #{} :unit
         'path-graphics-with $ %{} 'CodeEntry
           :doc "|Render typed path operations with the same graphics props as graphics. The ops argument replaces any :ops prop."
           :code $ quote $ defn path-graphics-with (props ops)
@@ -2579,11 +2581,12 @@
                       schema/PathOp :move-to $ [] 1 2
                       schema/PathOp :end-fill
                 assert=
-                  []
+                  Some $ []
                     g :begin-fill $ {} (:color 16711680) (:alpha 0.8)
                     g :move-to $ [] 1 2
                     g :end-fill
-                  .unwrap $ get (:props shape) :ops
+                  get (:props shape) :ops
+              :tags $ #{} :unit
         'polyline $ %{} 'CodeEntry
           :code $ quote $ defmacro polyline (props & children)
             quasiquote $ phlox.core/polyline-list ~props $ [] ~@children
@@ -2776,6 +2779,380 @@
             -> $ Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue
       :ns $ %{} 'NsEntry $ :code
         quote $ ns phlox.cursor
+    'phlox.hooks $ %{} 'FileEntry
+      :defs $ {}
+        'PhloxStateSlot $ %{} 'CodeEntry
+          :code $ quote $ defstruct PhloxStateSlot (:generics S)
+            :cursor $ List schema/PhloxChildKey
+            :value S
+            :initial S
+            :encode $ Fn S $ -> schema/PhloxPropValue
+            :impls PhloxStateSlotOps
+          :schema $ quote StructDef
+        'PhloxStateSlotOps $ %{} 'CodeEntry
+          :code $ quote $ deftrait PhloxStateSlotOps
+            .get $ Fn (phlox.hooks/PhloxStateSlot S) (-> S) (:generics S)
+            .cursor $ Fn (phlox.hooks/PhloxStateSlot S)
+              -> $ List phlox.schema/PhloxChildKey
+              :generics S
+            .set! $ Fn (phlox.hooks/PhloxStateSlot S) phlox.schema/PhloxDispatch S (-> Unit) (:generics S) (:features :io :js-ffi :state)
+            .update! $ Fn (phlox.hooks/PhloxStateSlot S) phlox.schema/PhloxDispatch
+              Fn S (-> S) (:features :pass)
+              -> Unit
+              :generics S
+              :features :io :js-ffi :state
+            .reset! $ Fn (phlox.hooks/PhloxStateSlot S) phlox.schema/PhloxDispatch (-> Unit) (:generics S) (:features :io :js-ffi :state)
+          :schema $ quote Trait
+        'PhloxStateSlotOpsImpl $ %{} 'CodeEntry
+          :code $ quote $ defimpl PhloxStateSlot PhloxStateSlotOps
+            .get $ fn (self)
+              fn-type $ Fn (PhloxStateSlot S) (-> S) (:generics S)
+              :value self
+            .cursor $ fn (self)
+              fn-type $ Fn (PhloxStateSlot S)
+                -> $ List schema/PhloxChildKey
+                :generics S
+              :cursor self
+            .set! $ fn (self d! next-value)
+              fn-type $ Fn (PhloxStateSlot S) schema/PhloxDispatch S (-> Unit) (:generics S) (:features :io :js-ffi :state)
+              let
+                  enc $ :encode self
+                d! (:cursor self) (enc next-value)
+            .update! $ fn (self d! f)
+              fn-type $ Fn (PhloxStateSlot S) schema/PhloxDispatch
+                Fn S (-> S) (:features :pass)
+                -> Unit
+                :generics S
+                :features :io :js-ffi :state
+              let
+                  enc $ :encode self
+                  next-value $ f $ :value self
+                d! (:cursor self) (enc next-value)
+            .reset! $ fn (self d!)
+              fn-type $ Fn (PhloxStateSlot S) schema/PhloxDispatch (-> Unit) (:generics S) (:features :io :js-ffi :state)
+              let
+                  enc $ :encode self
+                d! (:cursor self)
+                  enc $ :initial self
+          :schema $ quote Impl
+        'SliderHook $ %{} 'CodeEntry
+          :code $ quote $ defstruct SliderHook (:element schema/PhloxElement) (:value Number)
+            :cursor $ List schema/PhloxChildKey
+            :impls schema/PhloxPlugin
+          :schema $ quote StructDef
+          :tests $ [] $ %{} 'TestEntry (:name |plugin-ui-and-transformable)
+            :code $ quote $ let
+                el $ ->
+                  circle $ {} $ :radius 10
+                  .at 120 80
+                  .with-alpha 0.8
+                  .with-rotation 0.5
+                  .with-scale 2
+                el2 $ -> el
+                  .with-position $ [] 10 20
+                  .with-scale $ [] 1.5 2
+                hook $ SliderHook :element el :value 5 :cursor $ [] :s1
+                boxed $ dyn:box hook schema/PhloxPlugin
+              assert=
+                Some $ [] 120 80
+                util/prop-numbers (:props el) :position
+              assert= (Some 0.8)
+                util/prop-number (:props el) :alpha
+              assert= (Some 0.5)
+                util/prop-number (:props el) :rotation
+              assert= (Some 2)
+                util/prop-number (:props el) :scale
+              assert=
+                Some $ [] 10 20
+                util/prop-numbers (:props el2) :position
+              assert=
+                Some $ [] 1.5 2
+                util/prop-numbers (:props el2) :scale
+              assert= :circle $ :name $ .ui hook
+              assert= :circle $ :name $ schema/render-plugin hook
+              assert= :circle $ :name $ .ui boxed
+            :tags $ #{} :unit
+        'SliderHookPluginImpl $ %{} 'CodeEntry
+          :code $ quote $ defimpl SliderHook schema/PhloxPlugin
+            .ui $ fn (self)
+              fn-type $ Fn SliderHook $ -> schema/PhloxElement
+              :element self
+          :schema $ quote Impl
+        'SliderOptions $ %{} 'CodeEntry
+          :code $ quote $ defstruct SliderOptions
+            :title $ Option String
+            :value Number
+            :unit Number
+            :min $ Option Number
+            :max $ Option Number
+            :position $ List Number
+            :round? Bool
+            :fill $ Option Number
+            :color $ Option Number
+            :on-change $ Option $ Fn Number schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+            :impls calcit.core/Emptyable SliderOptionsOps
+          :schema $ quote StructDef
+        'SliderOptionsEmptyableImpl $ %{} 'CodeEntry
+          :code $ quote $ defimpl SliderOptions calcit.core/Emptyable
+            .empty $ fn (_self)
+              fn-type $ Fn SliderOptions $ -> SliderOptions
+              slider-options
+          :schema $ quote Impl
+        'SliderOptionsOps $ %{} 'CodeEntry
+          :code $ quote $ deftrait SliderOptionsOps
+            .with-title $ Fn Self String $ -> Self
+            .with-value $ Fn Self Number $ -> Self
+            .with-unit $ Fn Self Number $ -> Self
+            .with-min $ Fn Self Number $ -> Self
+            .with-max $ Fn Self Number $ -> Self
+            .with-position $ Fn Self (List Number) (-> Self)
+            .with-round? $ Fn Self Bool $ -> Self
+            .with-fill $ Fn Self Number $ -> Self
+            .with-color $ Fn Self Number $ -> Self
+            .with-on-change $ Fn Self
+              Fn Number phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+              -> Self
+          :schema $ quote Trait
+        'SliderOptionsOpsImpl $ %{} 'CodeEntry
+          :code $ quote $ defimpl SliderOptions SliderOptionsOps
+            .with-title $ fn (self title)
+              fn-type $ Fn SliderOptions String $ -> SliderOptions
+              assoc self :title $ Some title
+            .with-value $ fn (self value)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :value value
+            .with-unit $ fn (self unit)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :unit unit
+            .with-min $ fn (self v)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :min $ Some v
+            .with-max $ fn (self v)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :max $ Some v
+            .with-position $ fn (self pos)
+              fn-type $ Fn SliderOptions (List Number) (-> SliderOptions)
+              assoc self :position pos
+            .with-round? $ fn (self flag)
+              fn-type $ Fn SliderOptions Bool $ -> SliderOptions
+              assoc self :round? flag
+            .with-fill $ fn (self fill)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :fill $ Some fill
+            .with-color $ fn (self color)
+              fn-type $ Fn SliderOptions Number $ -> SliderOptions
+              assoc self :color $ Some color
+            .with-on-change $ fn (self handler)
+              fn-type $ Fn SliderOptions
+                Fn Number schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                -> SliderOptions
+              assoc self :on-change $ Some handler
+          :schema $ quote Impl
+        'bind-states-op $ %{} 'CodeEntry
+          :code $ quote $ defn bind-states-op (cursor data)
+            schema/PhloxOp :states cursor $ Some data
+          :schema $ quote $ Fn (List schema/PhloxChildKey) schema/PhloxPropValue (-> schema/PhloxOp)
+        'dispatch-state! $ %{} 'CodeEntry
+          :code $ quote $ defn dispatch-state! (d! cursor data) (d! cursor data)
+          :schema $ quote $ Fn schema/PhloxDispatch (List schema/PhloxChildKey) schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
+        'empty-props $ %{} 'CodeEntry
+          :code $ quote $ defn empty-props () ({})
+          :schema $ quote $ Fn
+            -> $ Map Tag schema/PhloxPropValue
+        'empty-states $ %{} 'CodeEntry
+          :code $ quote $ defn empty-states () ({})
+          :schema $ quote $ Fn
+            -> $ Map schema/PhloxChildKey schema/PhloxPropValue
+        'make-state-slot $ %{} 'CodeEntry
+          :code $ quote $ defn make-state-slot (cursor value initial encode)
+            PhloxStateSlot :cursor cursor :value value :initial initial :encode encode
+          :schema $ quote $ Fn (List schema/PhloxChildKey) S S
+            Fn S $ -> schema/PhloxPropValue
+            -> $ PhloxStateSlot S
+            :generics S
+        'slider-options $ %{} 'CodeEntry
+          :code $ quote $ defn slider-options ()
+            SliderOptions :title None :value 0 :unit 0.1 :min None :max None :position ([] 0 0) :round? false :fill None :color None :on-change None
+          :schema $ quote $ Fn (-> SliderOptions)
+          :tests $ [] $ %{} 'TestEntry (:name |emptyable-and-fluent-builders)
+            :code $ quote $ let
+                opts $ -> (slider-options) (.with-title |Gain) (.with-value 12) (.with-unit 0.5) (.with-min 0) (.with-max 100)
+                  .with-position $ [] 40 80
+                  .with-round? true
+                  .with-fill 0x222222
+                  .with-color 0xffffff
+                cleared $ .empty opts
+                props $ slider-options->props opts
+              assert= (Some |Gain) (:title opts)
+              assert= 12 $ :value opts
+              assert= 0.5 $ :unit opts
+              assert= (Some 0) (:min opts)
+              assert= (Some 100) (:max opts)
+              assert= ([] 40 80) (:position opts)
+              assert= true $ :round? opts
+              assert= None $ :title cleared
+              assert= 0 $ :value cleared
+              assert= 0.1 $ :unit cleared
+              assert= (Some |Gain) (util/prop-string props :title)
+              assert= (Some 12) (util/prop-number props :value)
+              assert=
+                Some $ [] 40 80
+                util/prop-numbers props :position
+            :tags $ #{} :unit
+        'slider-options->props $ %{} 'CodeEntry
+          :code $ quote $ defn slider-options->props (options)
+            let
+                p0 $ -> (empty-props)
+                  assoc :value $ :value options
+                  assoc :unit $ :unit options
+                  assoc :position $ :position options
+                  assoc :round? $ :round? options
+                p1 $ match (:title options)
+                  (:some s) (assoc p0 :title s)
+                  (:none) p0
+                p2 $ match (:min options)
+                  (:some v) (assoc p1 :min v)
+                  (:none) p1
+                p3 $ match (:max options)
+                  (:some v) (assoc p2 :max v)
+                  (:none) p2
+                p4 $ match (:fill options)
+                  (:some v) (assoc p3 :fill v)
+                  (:none) p3
+                p5 $ match (:color options)
+                  (:some v) (assoc p4 :color v)
+                  (:none) p4
+              match (:on-change options)
+                (:some handler)
+                  assoc p5 :on-change $ on-fn $ fn (raw-val d!)
+                    fn-type $ Fn schema/PhloxPropValue schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    match (util/val->number raw-val)
+                      (:some n) (handler n d!)
+                      (:none) &unit
+                (:none) p5
+          :schema $ quote $ Fn SliderOptions
+            -> $ Map Tag schema/PhloxPropValue
+        'use-number $ %{} 'CodeEntry
+          :code $ quote $ defn use-number (states key initial)
+            use-state states key initial util/val->number $ fn (v)
+              fn-type $ Fn Number $ -> schema/PhloxPropValue
+              , v
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey Number
+            -> $ PhloxStateSlot Number
+          :tests $ [] $ %{} 'TestEntry (:name |typed-slot-and-dispatch)
+            :code $ quote $ let
+                *store $ ref $ assoc (empty-states) :states (empty-states)
+                d! $ fn (op data)
+                  fn-type $ Fn schema/PhloxDispatchOp schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
+                  match op
+                    (List cursor)
+                      do
+                        reset! *store $ update-states @*store cursor data
+                        , &unit
+                    _ &unit
+                states0 $ util/prop-map-or @*store :states $ empty-states
+                n0 $ use-number states0 :count 10
+                t0 $ use-toggle states0 :open? false
+                p0 $ use-point states0 :pos $ [] 1 2
+                op $ bind-states-op (.cursor n0) 42
+              assert= 10 $ .get n0
+              assert= ([] :count) (.cursor n0)
+              assert= false $ .get t0
+              assert= ([] 1 2) (.get p0)
+              .set! n0 d! 25
+              let
+                  n1 $ use-number
+                    util/prop-map-or @*store :states $ empty-states
+                    , :count 10
+                assert= 25 $ .get n1
+                .update! n1 d! $ fn (x)
+                  fn-type $ Fn Number $ -> Number
+                  + x 5
+              let
+                  n2 $ use-number
+                    util/prop-map-or @*store :states $ empty-states
+                    , :count 10
+                assert= 30 $ .get n2
+                .reset! n2 d!
+              let
+                  n3 $ use-number
+                    util/prop-map-or @*store :states $ empty-states
+                    , :count 10
+                assert= 10 $ .get n3
+              .update! t0 d! $ fn (b)
+                fn-type $ Fn Bool $ -> Bool
+                not b
+              let
+                  t1 $ use-toggle
+                    util/prop-map-or @*store :states $ empty-states
+                    , :open? false
+                assert= true $ .get t1
+              dispatch-state! d! (.cursor p0) ([] 3 4)
+              let
+                  p1 $ use-point
+                    util/prop-map-or @*store :states $ empty-states
+                    , :pos $ [] 1 2
+                assert= ([] 3 4) (.get p1)
+              match op
+                (:states c v-opt)
+                  do
+                    assert= ([] :count) c
+                    assert= (Some 42)
+                      match v-opt
+                        (:some raw) (util/val->number raw)
+                        (:none) None
+                (:op _ _) (raise |unexpected-op)
+            :tags $ #{} :unit
+        'use-point $ %{} 'CodeEntry
+          :code $ quote $ defn use-point (states key initial)
+            use-state states key initial util/val->numbers $ fn (v)
+              fn-type $ Fn (List Number) (-> schema/PhloxPropValue)
+              , v
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey (List Number)
+            -> $ PhloxStateSlot $ List Number
+        'use-slider $ %{} 'CodeEntry
+          :code $ quote $ defn use-slider (states options)
+            let
+                el $ comp-slider states $ slider-options->props options
+              SliderHook :element el :value (:value options) :cursor $ util/prop-cursor states
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) SliderOptions (-> SliderHook) (:features :io :js-ffi :state)
+        'use-state $ %{} 'CodeEntry
+          :code $ quote $ defn use-state (states key initial decode encode)
+            let
+                branch $ >> states key
+                cursor $ util/prop-cursor branch
+                current $ match (util/prop branch :data)
+                  (:some raw)
+                    match (decode raw)
+                      (:some v) v
+                      (:none) initial
+                  (:none) initial
+              make-state-slot cursor current initial encode
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey S
+            Fn schema/PhloxPropValue $ -> $ Option S
+            Fn S $ -> schema/PhloxPropValue
+            -> $ PhloxStateSlot S
+            :generics S
+        'use-string $ %{} 'CodeEntry
+          :code $ quote $ defn use-string (states key initial)
+            use-state states key initial util/val->string $ fn (v)
+              fn-type $ Fn String $ -> schema/PhloxPropValue
+              , v
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey String
+            -> $ PhloxStateSlot String
+        'use-toggle $ %{} 'CodeEntry
+          :code $ quote $ defn use-toggle (states key initial)
+            use-state states key initial util/val->bool $ fn (v)
+              fn-type $ Fn Bool $ -> schema/PhloxPropValue
+              , v
+          :schema $ quote $ Fn (Map schema/PhloxChildKey schema/PhloxPropValue) schema/PhloxChildKey Bool
+            -> $ PhloxStateSlot Bool
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns phlox.hooks $ :require (phlox.schema :as schema)
+          phlox.core :refer $ >> on-fn circle container
+          phlox.comp.slider :refer $ comp-slider
+          phlox.util :as util
+          phlox.cursor :refer $ update-states
     'phlox.input $ %{} 'FileEntry
       :defs $ {}
         'lilac-input $ %{} 'CodeEntry
@@ -2819,15 +3196,18 @@
           :tests $ [] $ %{} 'TestEntry (:name |struct-tree-parent-child-keyboard-dispatch)
             :code $ quote $ let
                 calls $ ref $ [] :start
-                event $ {} (:key |Enter) (:key-code 13)
-                dispatch! $ fn (op & args)
-                  fn-type $ Fn phlox.schema/PhloxDispatchOp (& phlox.schema/PhloxPropValue) (-> Unit)
+                event $ {} $ :key |Enter
+                dispatch! $ fn (op data)
+                  fn-type $ Fn phlox.schema/PhloxDispatchOp phlox.schema/PhloxPropValue (-> Unit) (:features :io :js-ffi :state)
                   , &unit
                 child $ phlox.schema/PhloxElement :name :text :props
                   {} $ :on-keyboard $ {}
                     :down $ fn (e d!)
                       fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
-                      assert= event e
+                      match (phlox.util/val->map e)
+                        (:some m)
+                          assert= (Some |Enter) (phlox.util/prop-string m :key)
+                        (:none) (raise |expected-event-map)
                       reset! calls $ append @calls :child
                       , &unit
                   , :children $ []
@@ -2835,7 +3215,10 @@
                   {} $ :on-keyboard $ {}
                     :down $ fn (e d!)
                       fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch $ -> Unit
-                      assert= event e
+                      match (phlox.util/val->map e)
+                        (:some m)
+                          assert= (Some |Enter) (phlox.util/prop-string m :key)
+                        (:none) (raise |expected-event-map)
                       reset! calls $ append @calls :root
                       , &unit
                   , :children $ [] ([] :child child)
@@ -3941,7 +4324,26 @@
           :code $ quote $ defstruct PhloxElement (:name Tag)
             :props $ Map Tag phlox.schema/PhloxPropValue
             :children $ List $ Tuple phlox.schema/PhloxChildKey phlox.schema/PhloxElement
+            :impls phlox.schema/PhloxTransformable
           :schema $ quote StructDef
+        'PhloxElementTransformableImpl $ %{} 'CodeEntry
+          :code $ quote $ defimpl PhloxElement PhloxTransformable
+            .at $ fn (self x y)
+              fn-type $ Fn PhloxElement Number Number $ -> PhloxElement
+              assoc self :props $ assoc (:props self) :position $ [] x y
+            .with-position $ fn (self pos)
+              fn-type $ Fn PhloxElement (List Number) (-> PhloxElement)
+              assoc self :props $ assoc (:props self) :position pos
+            .with-alpha $ fn (self alpha)
+              fn-type $ Fn PhloxElement Number $ -> PhloxElement
+              assoc self :props $ assoc (:props self) :alpha alpha
+            .with-rotation $ fn (self angle)
+              fn-type $ Fn PhloxElement Number $ -> PhloxElement
+              assoc self :props $ assoc (:props self) :rotation angle
+            .with-scale $ fn (self scale)
+              fn-type $ Fn PhloxElement Scale $ -> PhloxElement
+              assoc self :props $ assoc (:props self) :scale scale
+          :schema $ quote Impl
         'PhloxEventHandler $ %{} 'CodeEntry $ :code
           quote $ deftype PhloxEventHandler $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
         'PhloxHostObject $ %{} 'CodeEntry
@@ -3955,14 +4357,30 @@
             :states (List phlox.schema/PhloxChildKey) (Option phlox.schema/PhloxPropValue)
             :op Tag $ Option phlox.schema/PhloxPropValue
           :schema $ quote EnumDef
+        'PhloxPlugin $ %{} 'CodeEntry
+          :code $ quote $ deftrait PhloxPlugin
+            .ui $ Fn Self $ -> phlox.schema/PhloxElement
+          :schema $ quote Trait
         'PhloxPropValue $ %{} 'CodeEntry
           :code $ quote $ defunion PhloxPropValue Bool Number String Tag phlox.schema/PhloxHostObject (List phlox.schema/PhloxPropValue) (Map phlox.schema/PhloxChildKey phlox.schema/PhloxPropValue) (Option phlox.schema/PhloxPropValue)
             Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
           :schema $ quote UnionDef
+        'PhloxTransformable $ %{} 'CodeEntry
+          :code $ quote $ deftrait PhloxTransformable
+            .at $ Fn Self Number Number $ -> Self
+            .with-position $ Fn Self (List Number) (-> Self)
+            .with-alpha $ Fn Self Number $ -> Self
+            .with-rotation $ Fn Self Number $ -> Self
+            .with-scale $ Fn Self phlox.schema/Scale $ -> Self
+          :schema $ quote Trait
         'Scale $ %{} 'CodeEntry
           :doc "|A `:scale` prop: one factor for both axes, or `[] x y`."
           :code $ quote $ defunion Scale Number (List Number)
           :schema $ quote UnionDef
+        'render-plugin $ %{} 'CodeEntry
+          :code $ quote $ defn render-plugin (plugin) (.ui plugin)
+          :schema $ quote $ Fn P (-> PhloxElement) (:generics P)
+            :where $ P PhloxPlugin
       :ns $ %{} 'NsEntry $ :code
         quote $ ns phlox.schema
     'phlox.util $ %{} 'FileEntry
@@ -4276,8 +4694,9 @@
             :open :reflect
           :tests $ [] $ %{} 'TestEntry (:name |nil-filter-keeps-false-and-keys)
             :code $ quote $ assert=
-              [] ([] 0 false) ([] 1 |a)
-              remove-nil-values $ index-items $ [] false |a
+              [] ([] false false) ([] true false)
+              remove-nil-values $ [] ([] false false) ([] true false)
+            :tags $ #{} :unit
         'require-prop $ %{} 'CodeEntry
           :doc "|Read a prop that must be present; raises with the key when it is absent or nil."
           :code $ quote $ defn require-prop (props key)

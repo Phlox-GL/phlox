@@ -8,6 +8,14 @@ Previews http://r.tiye.me/Phlox-GL/phlox/ .
 
 Browse `calcit.cirru` online in <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Phlox-GL/phlox" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>.
 
+### 0.14.0 使用者影响
+
+升级至 Calcit **`>=0.80.6`**（本地配对 `@calcit/procs` **0.80.7**），引入基于名义 Trait 的多态接口与本地状态 Hook，并保持全部既有 Phlox API 100% 向后兼容：
+
+- **`phlox.schema/PhloxTransformable`**（已为 `PhloxElement` 实现）：支持链式不可变变换方法 `.at`、`.with-position`、`.with-alpha`、`.with-rotation`、`.with-scale`，可直接用 `-> (circle ...) (.at 120 80) (.with-alpha 0.8)` 组合图元。
+- **`phlox.schema/PhloxPlugin`**（`.ui`）与 `render-plugin`：统一交互式画布 Hook 与自定义插件的视图投影契约（对象安全，支持 `:where` 单态化及 `dyn:box` 异构集合）。
+- **`phlox.hooks`**：新增类型化本地状态槽 `PhloxStateSlot<S>`（实现 `PhloxStateSlotOps`：`.get` / `.cursor` / `.set!` / `.update!` / `.reset!`）、`make-state-slot`、`use-state`、`use-number`、`use-toggle`、`use-point`、`use-string`、`bind-states-op`、`dispatch-state!`，以及名义选项构建器 `SliderOptions`（实现 `Emptyable` 与 `.with-*` 链式方法）、`slider-options`、`SliderHook`（实现 `PhloxPlugin`）与 `use-slider`。
+
 ### 0.13.0 使用者影响
 
 `PathOp` 新增 `:begin-fill`，接收数字颜色和透明度，用于构造类型化填充路径。直接穷尽匹配 `PathOp` 的调用方需要增加此分支；原 `g :begin-fill` 行为不变。
@@ -330,6 +338,44 @@ comp-arrow (>> states :demo1)
     :arm-length 8
     :on-change $ fn (from to d!)
       d! cursor $ assoc state :from from :to to
+```
+
+### Polymorphic Hooks & Transformable (`phlox.hooks` & `phlox.schema`)
+
+Fluent immutable transforms on `PhloxElement` via `PhloxTransformable`:
+
+```cirru
+->
+  circle $ {} (:radius 12) (:fill (hslx 200 80 60))
+  .at 120 80
+  .with-alpha 0.8
+  .with-rotation 0.5
+  .with-scale 1.2
+```
+
+Typed local state slots and nominal `SliderOptions` + `use-slider` (`PhloxPlugin`):
+
+```cirru
+ns app.demo
+  :require
+    phlox.core :refer $ >> container
+    phlox.hooks :refer $ use-number use-toggle use-slider slider-options
+
+defn comp-panel (states)
+  let
+      gain $ use-number states :gain 40
+      slider $ use-slider (>> states :gain-slider)
+        -> (slider-options)
+          .with-title |Gain
+          .with-value (.get gain)
+          .with-unit 0.5
+          .with-min 0
+          .with-max 100
+          .with-position $ [] 20 0
+          .with-on-change $ fn (v d!)
+            .set! gain d! v
+    -> (container ({}) (.ui slider))
+      .at 100 100
 ```
 
 ### Cursor and states
