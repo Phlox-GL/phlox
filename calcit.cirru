@@ -1771,6 +1771,17 @@
           :code $ quote $ deftrait JsEntryHost (:0 'String) (:1 'JsObject)
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
+        'JsReflectHost $ %{} 'CodeEntry
+          :code $ quote $ deftrait JsReflectHost
+            .get $ Fn JsReflectHost JsObject String $ -> JsObject
+            .set $ Fn JsReflectHost JsObject String JsObject $ -> Bool
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PhloxWindowHost $ %{} 'CodeEntry
+          :code $ quote $ deftrait PhloxWindowHost (:_phloxTree 'PixiAppHost)
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :_phloxTree
+          :schema $ quote Trait
         'PixiAnchorHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiAnchorHost
             .set $ Fn PixiAnchorHost Number $ -> Unit
@@ -1853,8 +1864,9 @@
           :schema $ quote Trait
         'PixiMeshHost $ %{} 'CodeEntry
           :doc "|A Pixi Mesh: a display object that also carries its shader."
-          :code $ quote $ deftrait PixiMeshHost (:shader 'PixiShaderHost)
+          :code $ quote $ deftrait PixiMeshHost (:geometry 'JsObject) (:shader 'PixiShaderHost)
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :geometry :shader
           :schema $ quote Trait
         'PixiPluginsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PixiPluginsHost (:accessibility 'DestroyableHost)
@@ -2349,9 +2361,9 @@
           :code $ quote $ defn hsluvx (h c l)
             let
                 conv $ js-cast (calcit.js/new Hsluv) 'phlox.core/HsluvHost
-              calcit.js/js-set conv :hsluv_h h
-              calcit.js/js-set conv :hsluv_s c
-              calcit.js/js-set conv :hsluv_l l
+              calcit.js/set! (.-hsluv_h conv) h
+              calcit.js/set! (.-hsluv_s conv) c
+              calcit.js/set! (.-hsluv_l conv) l
               .hsluvToRgb conv
               color->number $ calcit.js/new Color $ calcit.js/js-array (conv :rgb_r) (conv :rgb_g) (conv :rgb_b)
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
@@ -2630,7 +2642,9 @@
               (:none)
                 let
                     app $ init-pixi-app! options
-                  calcit.js/aset js/window |_phloxTree app
+                  calcit.js/set!
+                    .-_phloxTree $ js-cast js/window 'phlox.core/PhloxWindowHost
+                    , app
                   , &unit
             reset! *dispatch-fn dispatch!
             let
@@ -3757,7 +3771,9 @@
               not $ &= geo-option geo-option0
               match geo-option
                 (:some geo)
-                  -> target .-geometry $ calcit.js/set! $ init-geometry geo
+                  let
+                      mesh $ js-cast target 'phlox.core/PixiMeshHost
+                    calcit.js/set! (.-geometry mesh) (init-geometry geo)
                 (:none) &unit
             , &unit
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
@@ -3823,9 +3839,12 @@
                   let
                       key $ phlox.core/ffi-entry-key entry
                       value $ phlox.core/ffi-entry-value entry
-                    if
-                      not $ identical? value $ calcit.js/aget pointer key
-                      calcit.js/aset pointer key value
+                    let
+                        reflect $ js-cast js/Reflect 'phlox.core/JsReflectHost
+                      when
+                        not $ identical? value $ .get reflect pointer key
+                        .set reflect pointer key value
+                        , &unit
                   , &unit
               update-position target (phlox.util/prop-numbers props :position) (phlox.util/prop-numbers props' :position)
               update-scale target (phlox.util/prop props :scale) (phlox.util/prop props' :scale)
@@ -3879,7 +3898,10 @@
               not $ &= shader-option shader-option0
               match shader-option
                 (:some shader)
-                  -> target .-shader $ calcit.js/set! $ init-shader shader uniforms-option
+                  let
+                      mesh $ js-cast target 'phlox.core/PixiMeshHost
+                    calcit.js/set! (.-shader mesh)
+                      js-cast (init-shader shader uniforms-option) 'phlox.core/PixiShaderHost
                 (:none) &unit
             , &unit
           :schema $ quote $ Fn phlox.core/PixiDisplayHost
