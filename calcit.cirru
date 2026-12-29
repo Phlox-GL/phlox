@@ -1771,12 +1771,6 @@
           :code $ quote $ deftrait JsEntryHost (:0 'String) (:1 'JsObject)
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'JsReflectHost $ %{} 'CodeEntry
-          :code $ quote $ deftrait JsReflectHost
-            .get $ Fn JsReflectHost JsObject String $ -> JsObject
-            .set $ Fn JsReflectHost JsObject String JsObject $ -> Bool
-          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
-          :schema $ quote Trait
         'PhloxWindowHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PhloxWindowHost (:_phloxTree 'PixiAppHost)
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
@@ -3840,7 +3834,7 @@
                       key $ phlox.core/ffi-entry-key entry
                       value $ phlox.core/ffi-entry-value entry
                     let
-                        reflect $ js-cast js/Reflect 'phlox.core/JsReflectHost
+                        reflect $ reflect-host
                       when
                         not $ identical? value $ .get reflect pointer key
                         .set reflect pointer key value
@@ -3947,6 +3941,7 @@
           phlox.render.draw :refer $ call-graphics-ops update-position update-pivot update-rotation update-alpha update-events draw-circle draw-rect init-events init-position init-pivot init-angle init-rotation init-alpha init-line-style
           phlox.check :refer $ dev-check lilac-color lilac-rect lilac-text lilac-container lilac-graphics lilac-circle
           phlox.config :refer $ dev?
+          js-ffi.shared :refer $ reflect-host
     'phlox.render.draw $ %{} 'FileEntry
       :defs $ {}
         'call-graphics-ops $ %{} 'CodeEntry
